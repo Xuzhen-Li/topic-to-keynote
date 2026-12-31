@@ -1,60 +1,62 @@
 # topic-to-keynote
 
-A repeatable way to go from a talk topic to a clean Apple Keynote deck, with the science written down before anything is styled.
+A repeatable way to go from a talk topic to a clean Apple Keynote deck, enforced by four hard quality gates so the sources, script, figures, and final layout are each verified before moving on.
 
 ## Why Apple Classic White, not hand-made layouts
 
-Classic White is a built-in Keynote master theme. Its typography, spacing, and contrast are already set, so your time goes into the talk rather than nudging boxes around. Its named layouts (Title, Title + Bullets, Section, Statement, Big Fact, Quote, Photo, Blank, and demo image layouts) map almost one-to-one onto the Markdown block types below, which makes turning a script into slides mechanical.
+Classic White is a built-in Keynote master theme. Its typography, spacing, and contrast are already set, so your time goes into the science rather than nudging boxes around. Its named layouts (Title, Title & Bullets, Title, Bullets & Photo, Section, Statement, Big Fact, Quote, Photo, Blank) map cleanly onto the Markdown block types below.
 
-Each layout holds a fixed amount of text. When words do not fit, that is a signal to cut words, not shrink the font. Following that rule keeps every deck legible from the back of a room. The theme also stays neutral and clean, which suits a scientific audience, and figures drop into defined image regions instead of floating on the page.
+Each layout holds a fixed amount of text. When words do not fit, that is a signal to cut words, not shrink the font. Following that rule keeps every slide readable from the back of a room, and figures drop into defined image regions instead of floating on the page.
 
-## The four steps
+## The four gates
 
-**Step 1. Topic and questions**
-Name the talk and write down the questions the opening slides must answer: who this is for, what the one claim is, and what would change their mind.
+Work moves forward one gate at a time. Each gate produces a checked file in the deck folder, and a failure sends the deck back rather than papering over the problem.
 
-**Step 2. Research prep**
-Collect the real sources, dataset accessions, and numbers you will cite. Write unknowns as `[待确认]` rather than guessing. Nothing gets invented.
+**Gate 1. Material dossier (`materials.md`)**
+Before writing slides, lock the evidence for every page: verified DOIs and accessions (unknowns marked `[待确认]`), plus the exact figure type. Slides about a published paper use a real figure from that paper; person slides use a real photo; data slides use script plots; conceptual slides get a concrete drawing brief with zero invented numbers.
 
-**Step 3. Markdown script**
-Write one block of Markdown per slide using the five block types: Title, Subtitle, Key Bullets, Footer / Boundary, and Speaker Notes. The science lives here and is reviewed here, before any styling.
+**Gate 2. Content review (`deck.md` + `review_log.md`)**
+Write the five-block Markdown script (Title, Subtitle, Key Bullets <= 110 chars, Footer, Speaker Notes) and run at least three review rounds from three perspectives: scientific accuracy, audience logic, and plain human language without AI filler or em dashes. Gate 2 passes only when Round 3 closes with zero blocker issues.
 
-**Step 4. Build in Keynote**
-Map each slide's blocks onto a Classic White layout. If text overflows, go back to Step 3 and cut words; do not shrink the font. Size each figure to match its share of the slide's content.
+**Gate 3. Figure QA (`figure_qa.md`)**
+Check every figure on its own before touching Keynote. Real paper figures and script plots come first; any drawn schematic must look like a published journal diagram (white background, flat 2D, thin lines, muted palette, clean sans-serif labels, no dark backgrounds, glow, gradients, or 3D). Reject and redraw any figure with illegible text, invented numbers, or wrong aspect ratio.
+
+**Gate 4. Render QA (`render_qa.md`)**
+Build the deck in Apple Classic White, export PDF, render every page to PNG, and inspect slide by slide for overlap, overflow, clipped titles, or wasted space. If text overflows, go back to Gate 2 and cut words; never shrink the font.
 
 ## Four occasions this fits
 
-**Person introduction.** Useful for introducing a visiting speaker or presenting a lab's focus in a few minutes without crowding slides with walls of text.
+**Person introduction.** Introduce a visiting speaker or lab focus clearly with verified photos and concise framing.
 
-**Literature talk.** Works well for walking through a single paper or a body of work, keeping each claim tied directly to its figures and citations.
+**Literature talk.** Walk through a paper or body of work with every claim tied to its real published figures and citations.
 
-**Project proposal.** Fits short pitches for a research direction or grant outline where the audience needs to see the question, the evidence, and the next step quickly.
+**Project proposal.** Present a research question, public data plan, quantitative gates, and stop rules without clutter.
 
-**Teaching.** Suits a lecture or seminar where clear pacing, readable diagrams, and prepared speaker notes matter more than custom slide design.
+**Teaching.** Build lectures and methods seminars where pacing, clear diagrams, and spoken notes matter most.
 
-## Run a demo
+## Demos
 
-Two worked demos sit under `demos/`, both built from open research directions in grapevine genomics:
+Two worked demos sit under `demos/`, both drawn from open research directions in grapevine genomics:
 
-- [`demos/31-str/deck.md`](demos/31-str/deck.md): genome-wide short tandem repeat (STR) variation, about 13 slides
-- [`demos/17-inversions/deck.md`](demos/17-inversions/deck.md): large chromosomal inversions, about 14 slides
+- `demos/31-str/`: genome-wide short tandem repeat (STR) variation (13 slides)
+- `demos/17-inversions/`: large chromosomal inversions in grapevine populations (13 slides)
 
-Each file is the Step 3 script. Read the Speaker Notes for the full argument, then lay each page into Classic White as described in [USAGE.md](USAGE.md). Rendered PDFs will be added next to each script.
+Each demo directory holds `deck.md` plus the four gate files (`materials.md`, `review_log.md`, `figure_qa.md`, `render_qa.md`) and rendered `deck.pdf`.
 
 ## Use it as an agent skill
 
-[`skill/SKILL.md`](skill/SKILL.md) is the same workflow written for an AI agent (Cursor, Claude, Gemini, or any assistant that reads skill files). It does not assume a particular model: at the start it asks who writes, who researches, and who draws.
+[`skill/SKILL.md`](skill/SKILL.md) defines the four gates, checklists, and Classic White geometry for any AI agent (Cursor, Claude, Gemini, or any assistant that reads skill files). Every role (researcher, writer, reviewer, illustrator, layout) is model-agnostic and can be assigned to any model, bot, script, or person.
 
 ## Repository layout
 
 ```
 topic-to-keynote/
 ├── README.md                 this file
-├── USAGE.md / USAGE.zh.md    how to use the workflow, English and Chinese
-├── skill/SKILL.md            the agent skill
+├── USAGE.md / USAGE.zh.md    how to run the four gates, English and Chinese
+├── skill/SKILL.md            the gated agent skill
 ├── templates/                one-slide script template and Classic White master geometry
-├── scripts/                  notes for the Markdown to Keynote build script
-├── demos/                    worked examples (31-str, 17-inversions)
+├── scripts/                  Markdown to Keynote validator and builder
+├── demos/                    worked examples (31-str, 17-inversions) with 4 gate files each
 └── docs/DESIGN_NOTES.md      why these rules exist
 ```
 

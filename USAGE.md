@@ -1,75 +1,57 @@
 # Usage Guide
 
-How to run `topic-to-keynote` from initial questions to a finished Classic White Keynote deck. For Chinese, see `USAGE.zh.md`.
+How to run `topic-to-keynote` through its four hard quality gates to produce an Apple Keynote Classic White deck. For full checklists and master geometry, see [skill/SKILL.md](skill/SKILL.md) and [templates/classic_white_masters.md](templates/classic_white_masters.md). For Chinese, see [USAGE.zh.md](USAGE.zh.md).
 
-## 1. Opening questions (answer before drafting)
+## 1. Pre-gate scoping (6 questions)
 
-Settle six items with the speaker before searching literature or writing slides:
+Before Gate 1, settle six items with the speaker (or log pre-authorized defaults):
+1. **Occasion:** Person introduction, literature talk, project proposal, or teaching.
+2. **Audience and single claim:** Who is in the room and the one claim they should remember.
+3. **Page count (default = A):** A. Time-based (55 to 60 s/slide); B. Exact count; C. Tier (8 to 10 / 12 to 16 / 25 to 35); D. Open length.
+4. **Language mode:** Default is English slides + Chinese Speaker Notes (technical terms kept in English).
+5. **Role assignment:** Assign `researcher`, `writer`, `reviewer`, `illustrator`, and `layout` across any models, bots, scripts, or humans.
+6. **Hard boundaries:** Private vs public scope, read-only paths, and excluded topics (such as target journals or authorship order in scientific proposals).
 
-1. **Occasion:** Person introduction, literature talk, project proposal, or teaching lecture.
-2. **Audience and goal:** Who is in the room, what they already know, and the one claim they should remember.
-3. **Page count:** Pick one of four options (default is A):
-   - A. Time based: 55 to 60 seconds per slide (for example, 12 to 15 slides for a 12 to 15 minute talk).
-   - B. Fixed slide count given directly by the speaker.
-   - C. Three tier preset: short (8 to 10 slides), standard (12 to 16 slides), or seminar (25 to 35 slides).
-   - D. Open length, capped only by section clarity.
-4. **Language mode:** Default is English slides with Chinese Speaker Notes, keeping technical terms in English. Other options: all English, all Chinese, or bilingual titles with English bullets.
-5. **Role assignment:** Decide who writes text, verifies references, makes or collects figures, and runs Keynote layout. No single model is hard coded.
-6. **Hard boundaries:** Private vs public use, files not to modify, and topics to keep out (such as target journals or authorship in scientific proposals).
+## 2. The four hard gates
 
-## 2. The five Markdown blocks per slide
+Do not move to the next gate until the current gate's output file passes its checklist (full rules in [skill/SKILL.md](skill/SKILL.md)):
 
-`deck.md` is the source of truth. Every slide uses five fixed blocks:
-
-1. **Title:** Short, concrete headline (under 10 words).
-2. **Subtitle:** One line stating the main takeaway or scope.
-3. **Key Bullets:** 2 to 4 short points (aim for 12 to 18 words each). Leave these out on full photo, quote, or big fact masters.
-4. **Footer:** Source citations (Author Year, DOI, or BioProject accession) and scope boundary.
-5. **Speaker Notes:** Spoken script in natural language. Put detailed numbers, caveats, and transitions here instead of on the slide.
-
-See `templates/deck_page.md.example` for a copy paste block.
-
-## 3. Overflow rule: cut text, never shrink fonts
-
-Classic White masters set exact font sizes, line heights, and placeholder bounds. During Stage 4 (layout):
-
-- Never reduce body font size below the master default.
-- Never add hand positioned text boxes to squeeze in extra lines.
-- If bullets wrap past the placeholder boundary, stop, go back to `deck.md`, tighten the bullets or split the slide into two, and rebuild.
-
-## 4. Figure slots and aspect ratios
-
-Match every figure's aspect ratio to its slot before generating or exporting it. Do not distort or heavily crop figures inside Keynote.
-
-| Slot type | Master / placement | Target ratio | Recommended pixel size | When to use |
-|---|---|---|---|---|
-| Square master photo | `Title, Bullets & Photo` built-in frame `(960, 100)`, `860 x 880` | 1:1 | 1600 x 1600 | Balanced text on left, single panel on right |
-| Right vertical slot | `Title & Bullets` with narrowed bullet box + new frame inside right margin | 3:4 | 1200 x 1600 | Dense left bullets (3 to 4 points) + tall schematic or workflow |
-| Bottom horizontal slot | `Title & Bullets` with short top bullets + new frame inside bottom margin | 3:1 | 2400 x 800 | Short top summary (2 points) + wide timeline, locus track, or pipeline |
-| Wide photo master | `Photo` or `Title & Photo` built-in frame | 2:1 | 2400 x 1200 | Wide multi-panel data figure with minimal text |
-| Full-canvas figure | `Blank` or `Title Only` inside safe margins | 16:9 | 2688 x 1512 | High-information overview diagram or full-screen data plot |
-
-Figure sourcing order:
-
-1. **Quantitative data plots:** Generate from real data with scripts (Python, R, or reproducible code).
-2. **Published results or real photos:** Use verified open access paper figures or verified real photographs with attribution.
-3. **Conceptual schematics:** Generate with your chosen image model in its native style. Do not pause for a style sample before batch generation. Enforce three checks only: legible text, real data, and zero fabrication.
-
-## 5. Role assignment (model agnostic)
-
-Split tasks by role so you can combine web models, local agents, and scripts without vendor lock in:
-
-| Role | Responsibility | Typical runner |
+| Gate | Output file | What must pass before moving on |
 |---|---|---|
-| Researcher | Literature search, DOI/PMID/BioProject verification, scoop check, real figure gathering | Search-capable agent or human researcher |
-| Writer | Draft deck.md, tighten bullets, write natural Speaker Notes without AI filler | Web Gemini, another strong writing model, or human |
-| Illustrator | Produce data plots (scripts) and conceptual schematics (image model) at exact slot ratios | Python/R scripts + web Gemini image generation or other image model |
-| Layout builder | Validate deck.md, populate Classic White masters in Keynote, export PDF, verify visual fit | Local macOS JXA script (build_keynote.py) or manual Keynote pass |
+| **Gate 1: Materials** | `materials.md` | Every slide has verified DOI/accession sources (or `[待确认]`), a declared figure type (paper figure / script plot / real photo / schematic), and either a source URL/path or a concrete schematic brief. |
+| **Gate 2: Content** | `deck.md` + `review_log.md` | Five blocks per slide, Key Bullets <= 110 chars, natural spoken notes, zero AI filler or em dashes. At least 3 review rounds across 3 perspectives (scientific, audience/logic, language); Round 3 closes with zero `①` blockers. |
+| **Gate 3: Figures** | `figure_qa.md` | Every figure checked individually: real paper figures or script plots first; schematics strictly journal-style (white background, flat, thin lines, muted palette, sans-serif labels; no dark backgrounds, glow, gradients, or 3D); legible text, zero fabricated numbers, exact slot ratio. |
+| **Gate 4: Render** | `render_qa.md` | Built in Classic White, exported to PDF, every page rendered to PNG and inspected for overlap, overflow, clipped titles, or dead whitespace. SHA-256 hashes logged. |
 
-## 6. Verification before delivery
+Every demo or finished deck directory must contain all four gate files (`materials.md`, `review_log.md`, `figure_qa.md`, `render_qa.md`) alongside `deck.md`.
 
-Before calling a deck done:
+## 3. Five Markdown blocks per slide
 
-- Confirm every DOI, PMID, BioProject, and genome accession in `deck.md` resolves or is marked `[待确认]`.
-- Check that no slide overflows its Classic White text placeholder.
-- Record SHA-256 hashes of `deck.md`, generated figures, `.key`, and exported `.pdf`.
+See [templates/deck_page.md.example](templates/deck_page.md.example). Every slide in `deck.md` has:
+1. **Title** (<= 10 English words)
+2. **Subtitle** (one takeaway or scope line)
+3. **Key Bullets** (2 to 4 concrete scientific bullets, <= 110 characters each)
+4. **Footer / Boundary** (verified citations, accessions, and scope boundary)
+5. **Speaker Notes** (natural spoken script with numbers, caveats, and transitions)
+
+## 4. Figure slots and Classic White rules
+
+Match each figure to its slot before inserting into Keynote:
+
+| Slot type | Master / placement | Target ratio | Pixels |
+|---|---|---|---|
+| Native square photo | `Title, Bullets & Photo` built-in frame | 1:1 | 1600 x 1600 |
+| Right vertical slot | `Title & Bullets` + margin-safe right frame | 3:4 | 1200 x 1600 |
+| Bottom horizontal slot | `Title & Bullets` + margin-safe bottom frame | 3:1 | 2400 x 800 |
+| Wide photo master | `Photo` or `Title & Photo` built-in frame | 2:1 | 2400 x 1200 |
+| Full-canvas figure | `Blank` or `Title Only` inside margins | 16:9 | 2688 x 1512 |
+
+**Overflow rule:** Never shrink fonts or add hand-placed text boxes to squeeze text in. If a slide overflows in Gate 4, return to Gate 2, tighten `deck.md` or split the slide, and rebuild.
+
+## 5. Validation command
+
+Run the cross-platform validator after Gate 2:
+
+```bash
+python3 scripts/build_keynote.py --check demos/31-str/deck.md
+```

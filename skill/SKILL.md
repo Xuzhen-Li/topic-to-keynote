@@ -1,51 +1,75 @@
 ---
 name: topic-to-keynote
-description: End-to-end research talk workflow that turns a topic into a verified Markdown slide script and an Apple Keynote Classic White deck. Use when preparing a person introduction, literature talk, research proposal, or teaching lecture.
+description: End-to-end research talk workflow with four hard quality gates (materials, 3-round content review, figure QA, and render QA) that turns a topic into a verified Markdown slide script and an Apple Keynote Classic White deck.
 ---
 
 # topic-to-keynote
 
-Turn a talk topic into a verified Markdown slide script (`deck.md`) and a clean Apple Keynote deck built strictly on the built-in Classic White theme.
+Turn a talk topic into a verified Markdown slide script (`deck.md`) and a clean Apple Keynote deck built strictly on the built-in **Classic White** theme. Work proceeds through four hard gates. Do not enter the next gate until the current gate passes its checklist.
 
 ## When to use
 
-Use this skill whenever a user wants to go from a talk topic or rough notes to a finished Keynote presentation across four common academic and technical occasions:
-- Person introduction (introducing a speaker, candidate, or lab)
-- Literature talk (journal club, paper walkthrough, or topical review)
-- Project proposal (research direction, hypotheses, data plan, quantitative gates, and stop rules)
-- Teaching (course lecture, workshop, or methods seminar)
+Use this skill for four academic and technical talk occasions:
+- **Person introduction:** introducing a speaker, candidate, or research group
+- **Literature talk:** journal club, single-paper walkthrough, or topical synthesis
+- **Project proposal:** research direction, hypotheses, public-data plan, quantitative gates, and stop rules
+- **Teaching:** course lecture, methods workshop, or seminar
 
-Do not use this skill as a standalone visual restyler for slides whose scientific claims have not been verified.
+Do not use this skill as a cosmetic restyler for unverified slides.
 
-## Roles (model-agnostic)
+## Model-agnostic roles
 
-Assign four roles explicitly at the start of every run. Any role may be handled by a web model (such as web Gemini), a local coding agent, a script, or the user directly.
+Every gate can be executed by any combination of web models (for example, web Gemini), coding agents, local scripts, or the speaker directly. Assign roles explicitly before Gate 1:
 
-| Role | Responsibility |
-|---|---|
-| `researcher` | Verify citations, DOIs, PMIDs, dataset accessions, scoop status, and real open-access figures |
-| `writer` | Draft `deck.md`, enforce bullet conciseness, write natural Speaker Notes free of AI phrasing |
-| `illustrator` | Generate quantitative plots via code and conceptual schematics via the chosen image model at exact slot ratios |
-| `layout` | Map `deck.md` onto Apple Classic White masters in Keynote, check overflow, export PDF, and record hashes |
+| Role | Responsibility | Active gates |
+|---|---|---|
+| `researcher` | Literature search, DOI/PMID/accession verification, scoop check, real figure and photo sourcing | Gate 1 |
+| `writer` | Draft and revise `deck.md`, tighten bullets, write natural spoken Speaker Notes | Gate 2 |
+| `reviewer` | Run multi-perspective audits (scientific, audience/logic, language/anti-AI) and log dispositions | Gate 2 |
+| `illustrator` | Produce script-based data plots and academic journal-style schematics at exact slot ratios | Gate 3 |
+| `layout` | Validate `deck.md`, build Classic White `.key`, export `.pdf`, render PNGs, inspect every slide | Gate 4 |
 
-## Stage 1: Ask (mandatory scoping before work)
+## Demo and deliverable directory contract
 
-Ask six groups of questions before searching or drafting. If the user is away and pre-authorized autonomous defaults, apply the stated defaults and log them in the run header.
+Every finished deck or demo directory (for example `demos/31-str/`) must contain all four gate artifacts alongside `deck.md`:
+
+- `materials.md` (Gate 1 output)
+- `review_log.md` (Gate 2 output)
+- `figure_qa.md` (Gate 3 output)
+- `render_qa.md` (Gate 4 output)
+
+A demo without all four files is incomplete and fails acceptance.
+
+---
+
+## Pre-gate scoping (Ask before work)
+
+Settle six groups of questions before entering Gate 1. If the user is away and pre-authorized autonomous defaults, apply the stated defaults and log them at the top of `materials.md`.
 
 1. **Occasion:** Person introduction, literature talk, project proposal, or teaching.
-2. **Audience and single claim:** Who is listening, what background they have, and the one claim the deck must establish.
+2. **Audience and single claim:** Who is listening, what they already know, and the one claim the deck must establish.
 3. **Page count (4 options; default = Option A):**
    - **Option A (default):** Derive from talk length at 55 to 60 seconds per slide.
-   - **Option B:** Exact page count provided by the user.
-   - **Option C:** Preset tier: short (8 to 10 slides), standard (12 to 16 slides), seminar (25 to 35 slides).
+   - **Option B:** Exact slide count given by the speaker.
+   - **Option C:** Preset tier: short (8 to 10 slides), standard (12 to 16 slides), or seminar (25 to 35 slides).
    - **Option D:** Unconstrained length determined by logical sections.
-4. **Language mode:** Default = English on-slide text + Chinese Speaker Notes (technical terms untranslated). Alternatives: all English, all Chinese, or bilingual titles with English bullets.
-5. **Role assignment:** Confirm which model, bot, or person handles `researcher`, `writer`, `illustrator`, and `layout`.
-6. **Boundaries and exclusions:** Confirm private vs public scope, read-only paths, and forbidden content (for example, exclude journal targets and authorship-order talk in scientific proposals).
+4. **Language mode:** Default = English on-slide text + Chinese Speaker Notes (technical terms kept in English). Alternatives: all English, all Chinese, or bilingual titles with English bullets.
+5. **Role assignment:** Confirm which model, bot, script, or person fills `researcher`, `writer`, `reviewer`, `illustrator`, and `layout`.
+6. **Boundaries and exclusions:** Private vs public scope, read-only paths, and excluded topics (for example, no target-journal discussion or authorship-order talk in scientific proposals).
 
-## Stage 2: Research (source directory)
+---
 
-Collect real, verifiable material tailored to the occasion. Never fabricate a DOI, accession, statistic, or quote. Mark any unverified item explicitly as `[待确认]`.
+## Gate 1: Material Dossier (`materials.md`)
+
+**Entry criteria:** Pre-gate scoping answered or defaults logged.
+
+**Required output:** `materials.md` containing:
+1. Run metadata (occasion, audience, single claim, slide budget, language mode, role assignment).
+2. A per-slide material table with columns:
+   `| Slide | Claim | Sources (verified DOI / accession) | Figure Type | Figure Source / URL | License | Status |`
+3. For every slide whose `Figure Type` is `schematic`, an explicit drawing brief specifying visual elements, exact short labels, target slot ratio, and zero invented numbers.
+
+### Source directory by occasion
 
 | Layer / Occasion | Primary sources to check |
 |---|---|
@@ -55,39 +79,71 @@ Collect real, verifiable material tailored to the occasion. Never fabricate a DO
 | Project proposal / data | NCBI RefSeq/GenBank (`GCF_`/`GCA_`), ENA/SRA (`PRJNA`/`PRJEB`), GEO (`GSE`), ENCODE, FAOSTAT, GBIF, domain databases |
 | Teaching | HHMI BioInteractive, NCBI Bookshelf, OpenStax, Wikimedia Commons, PDB Molecule of the Month, Reactome, Our World in Data |
 
-## Stage 3: Draft `deck.md` (single source of truth)
+### Hard material rules
+- **Published paper discussed -> real paper figure:** Any slide discussing a specific published study must use a real figure from that paper (verified OA / CC BY or properly attributed source), not a redrawn placeholder.
+- **Person introduced -> real photo:** Any slide introducing a researcher must use a verified real photograph.
+- **Quantitative data -> script plot:** Any slide showing data distributions, curves, or benchmarks must be generated from real data via reproducible code (Python/R).
+- **Concepts and workflows -> schematic:** Reserve drawn schematics for conceptual mechanisms, hypotheses, or study workflows without a suitable CC BY / PD diagram.
+- **Zero fabrication:** Verify every DOI, PMID, BioProject, and assembly accession via Crossref, Europe PMC, ENA, or NCBI before recording it. Mark unverified items explicitly as `[待确认]`.
 
-Write `deck.md` completely before touching Keynote.
+### Gate 1 exit checklist
+- [ ] Every planned slide has one clear claim and verified supporting sources (or explicit `[待确认]`).
+- [ ] Every slide has a declared `Figure Type` (`real paper figure`, `real data plot`, `real photo`, or `schematic`).
+- [ ] Every `real paper figure` / `real photo` has a local path or verified URL + license recorded (or `pending` download status with exact URL).
+- [ ] Every `schematic` has a concrete, zero-invented-number drawing brief tied to its slot aspect ratio.
 
-### Required file header
-Include a Slide Index table at the top of `deck.md`:
-`| Slide | Master | Figure Slot & Ratio | Core Claim |`
+**Hard stop:** Do not write `deck.md` until Gate 1 is complete.
 
-### Required five blocks per slide
-Every slide must contain:
-1. `### Title` (concise headline, <= 10 English words)
-2. `### Subtitle` (one framing line)
-3. `### Key Bullets` (2 to 4 short bullets, ~12 to 18 words each; omit on full-photo, quote, or big-fact masters)
-4. `### Footer` (verified citations, accessions, and scope boundary)
-5. `### Speaker Notes` (natural spoken script carrying full numerical detail, caveats, and transitions)
+---
 
-### Style and anti-AI check (run before Stage 4)
-- Ban em dashes (`—`) and arrow glyphs (`->`) in prose sentences.
-- Ban AI marketing filler: `leverage`, `empower`, `seamless`, `robust`, `comprehensive`, `cutting-edge`, `unlock`, `streamline`, `one-stop`, `effortlessly`, `paradigm shift`.
-- Keep technical terms in English without forced translation.
-- No journal-target or co-first authorship talk in scientific proposals.
+## Gate 2: Content Review (`deck.md` + `review_log.md`, >= 3 rounds)
 
-## Stage 4: Build Keynote (Apple Classic White rules)
+**Entry criteria:** Gate 1 `materials.md` complete.
 
-Build the deck exclusively on the built-in Apple Keynote **Classic White** theme (1920 x 1080 canvas, 96 px safe margins). See `templates/classic_white_masters.md` for all 17 master names and geometry.
+**Required outputs:**
+- `deck.md` (single source of truth for all slide text)
+- `review_log.md` (single consolidated log of >= 3 review rounds)
 
-### Hard layout rules
-- Use only the 17 built-in Classic White masters. Preserve native theme fonts, font sizes, line spacing, and contrast.
-- **Forbidden:** shrinking body font size to fit overflow, or creating hand-placed text boxes outside master placeholders.
-- **Permitted adjustment:** slightly narrowing or shortening the native `Title & Bullets` text box inside the 96 px margins to leave clean room for an approved image frame.
-- **Permitted image-frame exception:** because Keynote locks aspect ratio on built-in photo placeholders, you may create a new image frame inside the 96 px margins for two specific layouts: right vertical image (`3:4`) and bottom horizontal image (`3:1`).
+### `deck.md` structure (five blocks per slide)
+Include a Slide Index table at the top (`| Slide | Master | Figure Slot & Ratio | Core Claim |`) or explicit slide headers compatible with `scripts/build_keynote.py`. Every slide contains:
+1. **Title:** Concrete headline (<= 10 English words).
+2. **Subtitle:** One framing line stating the takeaway or scope.
+3. **Key Bullets:** 2 to 4 concise scientific statements, **<= 110 characters per bullet** (omit on full-photo, quote, or big-fact masters).
+4. **Footer / Boundary:** Verified citations, accessions, and scope boundary.
+5. **Speaker Notes:** Natural spoken script carrying detailed numbers, caveats, and transitions.
 
-### Figure aspect ratios tied to slot
+### Anti-AI and scientific writing rules
+- No meta self-declarations ("This talk…", "Nothing invented", "Worked demo", "In this presentation we will…"). State the science directly.
+- No em dashes (`—`) or arrow glyphs (`->`) in prose sentences.
+- No AI marketing filler: `leverage`, `empower`, `seamless`, `robust`, `comprehensive`, `cutting-edge`, `unlock`, `streamline`, `one-stop`, `effortlessly`, `paradigm shift`.
+- Keep technical terms in English inside Chinese Speaker Notes; write notes as natural spoken Chinese, not translated bullet lists.
+- No target-journal or co-first/authorship-order talk in scientific proposals.
+
+### Mandatory 3-round, 3-perspective review protocol
+After drafting `deck.md`, run **at least three full review rounds**. Each round must audit from **at least three perspectives**:
+1. **Scientific reviewer (科学审稿):** Check conceptual accuracy, overclaiming, whether each cited DOI/accession actually supports the statement, and whether quantitative gates and stop rules are explicit.
+2. **Audience and logic reviewer (听众与逻辑):** Check the narrative arc across slides, one core claim per slide, slide ordering, redundancy, and pacing.
+3. **Language and conciseness reviewer (语言与去 AI 味):** Check de-AI wording, English terminology, bullet length (<= 110 chars), zero em dashes, and natural spoken Speaker Notes.
+
+Log every finding in a single `review_log.md` table with: `Round | Perspective | Slide | Severity (① Blocker / ② Polish) | Issue | Disposition (Revised / Rejected + reason)`.
+
+### Gate 2 exit checklist
+- [ ] At least 3 full review rounds logged in `review_log.md` covering all 3 perspectives in each round.
+- [ ] Round 3 closes with **zero `①` (blocker) issues** remaining.
+- [ ] Every Key Bullet is <= 110 characters; zero em dashes; zero meta self-declarations; zero unverified DOIs/accessions (unknowns marked `[待确认]`).
+- [ ] `python3 scripts/build_keynote.py --check <deck.md>` exits 0.
+
+**Hard stop:** Do not generate or finalize figures for layout until Gate 2 passes.
+
+---
+
+## Gate 3: Figure QA (`figure_qa.md`)
+
+**Entry criteria:** Gate 2 passed (`deck.md` locked, Round 3 has zero `①` issues).
+
+**Required output:** `figure_qa.md` (per-slide inspection table: `Slide | File | Figure Type | Target Ratio | Academic Style | Legibility | No Fabricated Data | Claim Match | Decision`).
+
+### Figure aspect ratios tied to Apple Classic White slots
 
 | Slot | Ratio | Target pixels | Master / placement |
 |---|---|---|---|
@@ -97,15 +153,51 @@ Build the deck exclusively on the built-in Apple Keynote **Classic White** theme
 | Wide photo master | `2:1` | `2400 x 1200` | `Photo` or `Title & Photo` |
 | Full-canvas figure | `16:9` | `2688 x 1512` | `Blank` or `Title Only` inside margins |
 
-## Figure rules
+### Academic visual standard (mandatory for all figures)
+- **Real figures first:** Use verified paper figures (with attribution) or reproducible script plots whenever available.
+- **Journal-style schematics only:** Every generated schematic must match published scientific journal style (Nature / Genome Biology / MBE):
+  - Pure white background (`#FFFFFF`), flat 2D geometry, thin crisp lines, muted academic color palette, small clean sans-serif labels.
+  - **Strictly forbidden:** dark backgrounds, neon or glowing effects, heavy gradients, 3D renders, poster-style artwork, or decorative filler imagery.
+- **Four per-figure checks:**
+  1. Academic aesthetic passes (no dark/glow/gradient/3D/decorative style).
+  2. All text labels are crisp, spelled accurately, and readable at slide scale.
+  3. Zero fabricated numbers, fake p-values, fake axes, or unverified citations.
+  4. Visual content matches the slide's claim and target slot aspect ratio without distortion.
 
-1. **Data figures via scripts:** Generate plots, distributions, and benchmarks from real data using Python, R, or reproducible scripts.
-2. **Real figures first:** When discussing a published paper or a person, use a verified open-access paper figure or verified real photograph with attribution before drawing anything new.
-3. **Schematics via image model:** For conceptual mechanisms or workflows not available as CC BY / PD diagrams, generate directly using the active image model's default style (such as web Gemini). Do not pause to ask the user to approve a style sample before batch generation.
-4. **Non-negotiable QA:** Every figure must pass three checks: legible text, real data/labels, and zero fabricated numbers or citations. Match the exact target ratio before inserting into Keynote.
+### Gate 3 exit checklist
+- [ ] Every slide's figure is inspected individually and logged in `figure_qa.md`.
+- [ ] Zero failing figures remain; any failed figure has been redrawn or replaced and re-logged as PASS.
 
-## Rework loop and audit trail
+**Hard stop:** Do not build Keynote slides with any uninspected or failed figure.
 
-- **Overflow rework loop:** If any slide overflows its Classic White text placeholder or collides with an image frame during Stage 4, do not tweak fonts. Stop layout, edit `deck.md` in Stage 3 (tighten bullets or split the slide), and rebuild.
-- **Create-only safety:** Never overwrite or delete existing user files without explicit permission. Write new versioned outputs when iterating.
-- **Audit trail:** Compute and record `sha256sum` for `deck.md`, figure assets, the built `.key` file, and the exported `.pdf` at the end of every build.
+---
+
+## Gate 4: Render QA (`render_qa.md`)
+
+**Entry criteria:** Gate 3 passed (all figures logged PASS in `figure_qa.md`).
+
+**Required outputs:**
+- Built `.key` and exported `.pdf` using Apple Keynote **Classic White** (1920 x 1080 canvas, 96 px safe margins; see `templates/classic_white_masters.md`).
+- `render_qa.md` (per-slide visual inspection table from rendered PNGs + SHA-256 checksums of `deck.md`, figures, `.key`, and `.pdf`).
+
+### Hard Apple Classic White layout rules
+- Use only the 17 built-in Classic White masters. Preserve native theme fonts, sizes, line spacing, and contrast.
+- **Forbidden:** shrinking body font size to fit overflow, or adding hand-placed text boxes outside master placeholders.
+- **Permitted adjustment:** slightly narrowing or shortening the native `Title & Bullets` text box inside the 96 px margins to leave clean room for an approved image frame.
+- **Permitted image-frame exception:** because Keynote locks aspect ratio on built-in photo placeholders, a new image frame may be placed inside the 96 px margins for right vertical (`3:4`) and bottom horizontal (`3:1`) slots.
+
+### Page-by-page PNG inspection checklist
+Render every page of the exported PDF to PNG and inspect each slide for:
+- [ ] No text overlapping any figure, title, subtitle, or footer.
+- [ ] No text overflowing its native placeholder boundary.
+- [ ] No unreadable or shrunk text.
+- [ ] No awkward dead whitespace or clipped image edges.
+- [ ] Title, subtitle, and footer fully visible inside safe margins.
+
+### Rework routing (no shortcuts)
+- **Text overflow or crowding -> return to Gate 2.** Cut words or split the slide in `deck.md`, re-verify, and rebuild. Never shrink font sizes.
+- **Figure aspect mismatch, blur, or visual clash -> return to Gate 3.** Fix or replace the figure, re-log in `figure_qa.md`, and rebuild.
+
+### Safety and audit trail
+- **Create-only safety:** Never delete or overwrite existing user files without explicit permission. Iterate inside the target repository working copy rather than creating proliferating `v1/v2/v3` folders.
+- **Audit trail:** Record `sha256sum` for `deck.md`, figure assets, `.key`, and `.pdf` at the bottom of `render_qa.md`.
