@@ -120,3 +120,11 @@ Checked `17-inversions-slide11-candidate_v2.png` at full size and in crops.
 | Slide | File | Decision |
 |---|---|---|
 | 11 | `figures/slide11.png` | PASS. Inside the inversion, the upper haplotype reads orange, teal, orange, blue, purple, with an arrow to the right. The lower haplotype reads purple, blue, orange, teal, orange, with an arrow to the left. The lower order is the reverse of the upper order. Crossing lineage ribbons are outside the inverted segment. The SINGER tree separates two haplotype groups. Right panel shows opposite arrows at the breakpoint repeats and a distance marker toward a chromatin loop. Note, not a blocker: the long-read confirmation panel still draws a mirrored sequence on one chromosome, and the reads below do not clearly span a breakpoint. This was already recorded as a suggestion on the earlier candidate. |
+
+## Slide 11 v3 review (2027-01-01, CST)
+
+Checked `17-inversions-slide11-candidate_v3.png` at full size and in crops.
+
+| Slide | File | Decision |
+|---|---|---|
+| 11 | `figures/slide11.png` | PASS. Left panel still shows the inversion: upper segment orange, teal, orange, blue, purple with a right arrow; lower segment purple, blue, orange, teal, orange with a left arrow. Crossing ribbons stay outside the inverted segment. Long-read panel: one forward reference, middle orange, teal, orange, blue, purple, dashed lines at both breakpoints. Four long reads extend past both dashed lines. Between those lines each read reads purple, blue, orange, teal, orange, the reverse of the reference middle, and a left arrow marks that reversal. The flanks of the reads match the reference flanks. The SINGER tree and the right panel match the previous accepted drawing. |

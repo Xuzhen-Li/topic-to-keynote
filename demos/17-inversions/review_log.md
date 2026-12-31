@@ -62,3 +62,9 @@ Remaining ① blockers: 0. The marked scientific unknowns still require confirma
 | Slide | Note |
 |---|---|
 | 11 | Replaced with the corrected Gemini redraw. The inversion is now visible as a reversed haplotype. Slide text was not changed. |
+
+## Slide 11 v3 figure replacement (2027-01-01, CST)
+
+| Slide | Note |
+|---|---|
+| 11 | Replaced with the v3 redraw. The long-read panel now shows reads spanning both breakpoints, with the inverted middle reversed. Slide text was not changed. |

@@ -177,3 +177,32 @@ Slide 11 changed. The figure stays in `(323.0, 268.0, 1595.9, 984.0)`. The title
   }
 }
 ```
+
+## Slide 11 v3 render review (2027-01-01, CST)
+
+The PDF was updated on Linux by replacing the embedded figure on slide 11. It is an interim PDF. A fresh Keynote build on macOS is still needed.
+
+Slide 11 changed. The figure stays in `(323.0, 268.0, 1595.9, 984.0)`. The title and subtitle stay above the figure and do not overlap it. The other 12 pages are pixel-identical to the previous PDF.
+
+```json delivery-manifest
+{
+  "version": 1,
+  "files": {
+    "deck.md": "22ebef4456a9323a479dc6d26d5b45eaad30ef86b683866b68c4b00c14289f57",
+    "figures/slide01.png": "42dce83d34e470df4ced97b1a335dfeb2828d0b1cbfb4412cf6d8b375e2287f6",
+    "figures/slide02.png": "87358d185f8201741257fed3b424d050179607343fde9ffbd1b68a1bd6527793",
+    "figures/slide03.png": "9bf06e273e85e00e4e37eb6496d5ac95b185566fa76da5adbf2e5db7b0223acc",
+    "figures/slide04.png": "e9c6cf3b7989ebb57738b4d3bcad8dd121fe8277b67c43fff0210bbce418b66e",
+    "figures/slide05.png": "a6c4a695d9c4edb1cb92f927deb9e3e58f312dce64567c301e18c84613b12203",
+    "figures/slide06.png": "100f3bee95f845a850b286dd700d4e196107dbade507059b3819ea51bcadc36e",
+    "figures/slide07.png": "98e4620611bf3434ebab5b8e8a90585455dc4fb565aba901eba642c45889b6f2",
+    "figures/slide08.png": "ff72b2323ca93a39922b87060efe43326a248a7634c17dad6a9e42d9680f467e",
+    "figures/slide09.png": "2501ee4750607b4c4e9d8a966be03fcf2f00cab3b332227c2e9921ede4f92677",
+    "figures/slide10.png": "51c629de425e384c86380563fce7469295847833dd7a32fb2d27a3ca96d01e37",
+    "figures/slide11.png": "131f57d0bd5d813f5a3eb66378128c0894a8b6009d971af8b2e4ba9e79fe6238",
+    "figures/slide12.png": "a37bc3eaa1915a5a9ce47ce5301e51622ecb4172c4966841fd2dd40c6a7cef0a",
+    "figures/slide13.png": "e39899945674092f70beb535f0a0cb0fcc67c19f47f74692f6a7208b4eea7dd1",
+    "deck.pdf": "0401301f1f21f792e651e7f1f8d75a744af78b8a5aedd9e97c02ce66e9c78243"
+  }
+}
+```
