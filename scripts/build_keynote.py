@@ -225,6 +225,24 @@ def planned_figure_frame(kind: str, path: Optional[Path]) -> Optional[Dict[str, 
     return {"x": x, "y": y, "width": w, "height": h}
 
 
+
+def photo_fallback_frame(path: Optional[Path]) -> Dict[str, float]:
+    """Right-side image starting at y=260, width 860 when it fits, scaled proportionally."""
+    slot_x, slot_y, slot_w, slot_h = 960.0, 260.0, 860.0, 724.0  # down to y=984
+    size = image_pixel_size(path) if path else None
+    iw, ih = size if size else (1.0, 1.0)
+    # Prefer width 860. If that makes the image taller than the slot, scale to the slot height.
+    w = slot_w
+    h = slot_w * (float(ih) / float(iw)) if iw else slot_w
+    if h > slot_h:
+        scale = slot_h / h
+        w = w * scale
+        h = slot_h
+    x = slot_x + (slot_w - w) / 2.0
+    y = slot_y
+    return {"x": round(x, 1), "y": round(y, 1), "width": round(w, 1), "height": round(h, 1)}
+
+
 def infer_or_normalize_master(name: str, slide_index: int, figure_kind: str) -> str:
     cleaned = name.strip().strip(chr(96)).strip()
     if cleaned:
@@ -656,6 +674,7 @@ function run(argv) {
     try { bodyItem = slide.defaultBodyItem(); } catch (e) {}
 
     let subtitleWhere = "none";
+    let subtitleItem = null;
     const notesPrefix = [];
 
     if (s.master === "Title") {
@@ -667,6 +686,7 @@ function run(argv) {
         if (bodyItem) {
           try {
             bodyItem.objectText = s.subtitle;
+            subtitleItem = bodyItem;
             subtitleWhere = "title-master defaultBodyItem (subtitle placeholder)";
           } catch (e) {
             subtitleWhere = "notes (could not write Title subtitle placeholder)";
@@ -698,6 +718,7 @@ function run(argv) {
         if (subItem) {
           try {
             subItem.objectText = s.subtitle;
+            subtitleItem = subItem;
             placed = true;
             subtitleWhere = "subtitle placeholder" + (shown.length ? " (enabled via " + shown.join(",") + ")" : "");
           } catch (e) {
@@ -711,11 +732,48 @@ function run(argv) {
       }
     }
 
-    if (s.master === "Title, Bullets & Photo" && bodyItem) {
+    // Title, Bullets & Photo with a figure: title and subtitle are full-width and centered
+    // on the master, so the right image covers them. Move both boxes into the left column
+    // (x=96, width=768) and left-align them. Keep each box's master y. Bullets already use
+    // that left column. If resizing the title or subtitle box fails, leave the header alone
+    // and move the image down to y=260 instead (see figure placement below).
+    let photoHeaderPath = "not a photo slide";
+    let photoHeaderFailed = false;
+    if (s.master === "Title, Bullets & Photo" && s.figurePath) {
+      function fitLeftColumn(item) {
+        if (!item) return false;
+        try {
+          const y = item.position().y;
+          item.position = { x: 96, y: y };
+          item.width = 768;
+          try { item.alignment = "left"; } catch (eAlign) {}
+          const p = item.position();
+          const w = item.width();
+          return Math.abs(p.x - 96) < 4 && Math.abs(w - 768) < 4;
+        } catch (e) {
+          return false;
+        }
+      }
+      const titleOk = fitLeftColumn(titleItem);
+      const subtitleOk = (!s.subtitle || !subtitleItem) ? true : fitLeftColumn(subtitleItem);
+      if (bodyItem) {
+        try {
+          bodyItem.position = { x: 96, y: bodyItem.position().y };
+          bodyItem.width = 768;
+        } catch (e) {}
+      }
+      if (titleOk && subtitleOk) {
+        photoHeaderPath = "left column: title and subtitle x=96 width=768";
+      } else {
+        photoHeaderFailed = true;
+        photoHeaderPath = "fallback: header resize failed, image moved to y=260";
+      }
+    } else if (s.master === "Title, Bullets & Photo" && bodyItem) {
       try {
         bodyItem.position = { x: 96, y: bodyItem.position().y };
         bodyItem.width = 768;
       } catch (e) {}
+      photoHeaderPath = "no figure; bullets left column only";
     }
     if (s.figureSlotKind === "right_vertical" && bodyItem) {
       try {
@@ -751,6 +809,20 @@ function run(argv) {
           } catch (e) {}
         }
         figureWhere = replaced ? "native photo placeholder (960,100 860x880)" : "failed";
+        if (replaced && photoHeaderFailed && s.figureFallbackFrame) {
+          try {
+            const imgs2 = slide.images();
+            if (imgs2 && imgs2.length > 0) {
+              const im = imgs2[0];
+              im.position = { x: s.figureFallbackFrame.x, y: s.figureFallbackFrame.y };
+              im.width = s.figureFallbackFrame.width;
+              im.height = s.figureFallbackFrame.height;
+              figureWhere = "fallback right image from y=260 (" + s.figureFallbackFrame.x + "," + s.figureFallbackFrame.y + " " + s.figureFallbackFrame.width + "x" + s.figureFallbackFrame.height + ")";
+            }
+          } catch (e) {
+            figureWhere = "fallback image move failed: " + e;
+          }
+        }
       } else if (s.figureFrame) {
         try {
           const img = app.Image({
@@ -773,7 +845,8 @@ function run(argv) {
       index: s.index,
       master: s.master,
       subtitleWhere: subtitleWhere,
-      figure: figureWhere
+      figure: figureWhere,
+      photoHeader: photoHeaderPath
     });
   }
 
@@ -880,6 +953,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "figurePath": str(p) if (p := resolve_figure(s, args.deck, args.figures)[0]) else None,
                 "figureSlotKind": classify_figure_slot(s),
                 "figureFrame": planned_figure_frame(s.figure_kind, resolve_figure(s, args.deck, args.figures)[0]),
+                "figureFallbackFrame": photo_fallback_frame(resolve_figure(s, args.deck, args.figures)[0]) if s.figure_kind == "square" else None,
             }
             for s in slides
         ],
@@ -908,7 +982,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("\nSubtitle and figure placement:")
             for row in report.get("placement", []):
                 print(
-                    f"  Slide {int(row['index']):02d} | {row.get('master')} | subtitle: {row.get('subtitleWhere')} | figure: {row.get('figure')}"
+                    f"  Slide {int(row['index']):02d} | {row.get('master')} | subtitle: {row.get('subtitleWhere')} | figure: {row.get('figure')} | photo header: {row.get('photoHeader')}"
                 )
         except Exception:
             pass
