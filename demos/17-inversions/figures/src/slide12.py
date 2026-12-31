@@ -23,5 +23,5 @@ for i, row in enumerate(rows):
     for j in range(3):
         c.rect([x0 + j * cw, yy, x0 + (j + 1) * cw, yy + rh], fill="white", outline=DGRAY, width=3)
         c.text((x0 + j * cw + cw / 2, yy + rh / 2), cells[i][j], size=40)
-text_mixed(c, (800, 1450), "Expected patterns only; coordinates [待确认]", size=40, fill=DGRAY)
+text_mixed(c, (800, 1450), "Expected patterns only; coordinates not yet verified", size=40, fill=DGRAY)
 c.save("slide12.png")

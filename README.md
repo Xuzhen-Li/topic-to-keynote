@@ -4,6 +4,16 @@ English | [中文](README.zh.md)
 
 A repeatable way to go from a talk topic to a clean Apple Keynote deck, enforced by four hard quality gates so the sources, script, figures, and final layout are each verified before moving on.
 
+## Preview
+
+Two demo decks built with this skill from grape open research topics. Each was built in Keynote with the Classic White theme, then exported to PDF.
+
+| 31 · STR variation ([PDF](demos/31-str/deck.pdf)) | 17 · Large inversions ([PDF](demos/17-inversions/deck.pdf)) |
+|---|---|
+| ![31-str title](docs/preview/31-str-slide01.png) | ![17-inversions title](docs/preview/17-inversions-slide01.png) |
+| ![31-str study design](docs/preview/31-str-slide03.png) | ![17-inversions cross-species benchmarks](docs/preview/17-inversions-slide03.png) |
+| ![31-str calibration](docs/preview/31-str-slide09.png) | ![17-inversions graph genotyping](docs/preview/17-inversions-slide09.png) |
+
 ## Why Apple Classic White, not hand-made layouts
 
 Classic White is a built-in Keynote master theme. Its typography, spacing, and contrast are already set, so your time goes into the science rather than nudging boxes around. Its named layouts (Title, Title & Bullets, Title, Bullets & Photo, Section, Statement, Big Fact, Quote, Photo, Blank) map cleanly onto the Markdown block types below.

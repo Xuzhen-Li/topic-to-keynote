@@ -28,6 +28,9 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
 
 ## SHA-256 Audit Trail
 - 第 1 轮检查的 PDF `/workspace/t2k-render/31-str.pdf`: `80d6e4e70e33ffcb129fbf17208a6450268c8578af33e3b722ed446847e5f718`
-- `deck.md`（修改后、重新渲染时）: PENDING
-- `deck.key`: PENDING
-- `deck.pdf`（第 2 轮）: PENDING
+- `deck.md`（第 2 轮渲染时）: `a720b675aba097a5560375e6170c6527d64dc69f56b5378ee543cff96f91e40c`
+- `deck.key`（第 2 轮，Mac 构建）: `c9beb655fbb68d3e8db805f6031d07433f3886357ee283e6a837e57e122655db`
+- `deck.pdf`（第 2 轮）: `bf45ef1f70a90c42e5dd38bcf55f2aeb4647fe9a522542122eb1383efada3747`
+
+## 第 2 轮（2026-12-31，Keynote 重新导出后逐页检查）
+13 页逐页看过：标题和副标题在左栏，图在右侧原生图位，没有文字压图、溢出或被遮挡；屏幕上不再有原始 DOI，符号为 ≥、≤、r²；示意图白底扁平、字可读。第 6 页 Zhang 2025 原图的小字仍偏小，作为背景图保留，讲解以左侧要点为准。结论：PASS。

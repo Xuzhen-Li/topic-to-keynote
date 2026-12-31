@@ -4,6 +4,16 @@
 
 一套可复用的方法，把一个报告主题做成干净的 Apple Keynote 幻灯片。全程设了四道硬性质量门槛，确保资料来源、讲稿、配图和最终排版每一步都核验过关，再往下推进。
 
+## 预览
+
+用这套方法做的两个示例，题目来自葡萄开放课题。都是在 Keynote 里用 Classic White 主题生成，再导出 PDF。
+
+| 31 · STR variation ([PDF](demos/31-str/deck.pdf)) | 17 · Large inversions ([PDF](demos/17-inversions/deck.pdf)) |
+|---|---|
+| ![31-str title](docs/preview/31-str-slide01.png) | ![17-inversions title](docs/preview/17-inversions-slide01.png) |
+| ![31-str study design](docs/preview/31-str-slide03.png) | ![17-inversions cross-species benchmarks](docs/preview/17-inversions-slide03.png) |
+| ![31-str calibration](docs/preview/31-str-slide09.png) | ![17-inversions graph genotyping](docs/preview/17-inversions-slide09.png) |
+
 ## 为什么用 Apple Classic White，而不是手工排版
 
 Classic White 是 Keynote 自带的母版主题。字体、间距和对比度都已经配好了，省得把时间耗在来回挪文本框上，可以专心打磨科研内容。它自带的版式（Title、Title & Bullets、Title, Bullets & Photo、Section、Statement、Big Fact、Quote、Photo、Blank）正好和下面的 Markdown 区块类型顺畅对应。

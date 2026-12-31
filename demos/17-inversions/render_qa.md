@@ -31,3 +31,9 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
 - `deck.md`（修改后、重新渲染时）: PENDING
 - `deck.key`: PENDING
 - `deck.pdf`（第 2 轮）: PENDING
+
+## 第 2 轮（2026-12-31，Keynote 重新导出后逐页检查）
+13 页逐页看过，版式无重叠和溢出。发现第 12、13 页屏幕上仍有中文标记「[待确认]」，与英文讲稿不一致，退回 Gate 2/3：要点改为 "unverified"，第 12 页示意图改为 "coordinates not yet verified" 并重画。第 3 页（Zhou 2019 预印本图）和第 7 页（Liu 2024 Fig. 1）原图小字偏小，作为背景图保留。
+
+## 第 3 轮
+重新导出后复查第 12、13 页，问题已消除，其余页不变。结论：PASS。deck.md sha256 `778329935d5ec1f9c07a9d5683dad23738830166b17de12f3b4b1ba93adbaefd`，deck.pdf sha256 `0f765f6220355f497047380ca0704576b6b8c7e2e9aecdc63a4ec56d00d7ae43`。

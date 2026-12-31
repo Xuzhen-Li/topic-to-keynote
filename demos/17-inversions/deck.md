@@ -164,7 +164,7 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 - The chr2 difference between PN_T2T and a cultivar could still be a deletion, cnLOH, or an assembly error.
 - For the chr11 candidate, we will decide among explanations using our preregistered table of read identities.
-- Until both cases are locked, their exact coordinates stay marked [待确认].
+- Until both cases are locked, their exact coordinates stay marked as unverified.
 
 **Footer / Boundary:** No single explanation assumed before spanning-read and depth validation.
 
@@ -178,7 +178,7 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 - If ≥ 80% of candidates fail validation within the same genotype, we switch to an audit of assembly artifacts.
 - European wild sylvestris has no T2T assembly yet, so its inversion frequencies rely on short reads.
-- The chr11 coordinates and the citation for the CLR threshold remain [待确认] until we verify them.
+- The chr11 coordinates and the citation for the CLR threshold remain unverified until we check them.
 
 **Footer / Boundary:** Scope ends at validated inversions, population frequency/LD, ARG suppression, and TAD breakpoint audit.
 
