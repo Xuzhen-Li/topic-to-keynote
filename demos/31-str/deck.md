@@ -4,21 +4,21 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 1 - Genome-wide STR variation in grapevine
 
-**Subtitle:** mutation spectra, population structure, and allele-specific effects
+**Subtitle:** Mutation spectra, population structure, and allele-specific effects
 
 **Key Bullets:**
 
-- This talk is a worked demo for grape open direction 31.
-- Every analysis is built strictly on public long read and short read sequencing data.
-- Nothing in this plan is invented, and every dataset identifier is listed as given.
+- Grapevine SSRs have only ever served as a few identity markers, leaving genome wide STR length variation unmapped.
+- STRs mutate fast and stay weakly linked to SNPs, so they may carry variation that SNP scans miss.
+- This talk builds a long read STR catalogue and asks how STR mutation differs between clonal and sexual reproduction.
 
 **Footer / Boundary:** Public data only; identifiers as listed.
 
-**Speaker Notes:** 大家好，今天的报告主题是葡萄全基因组短串联重复序列（STR）变异，主要围绕突变谱、群体结构和等位基因特异性效应展开。这份方案是 grape open direction 31 的一个示范案例。整个设计完全建立在公开的长读长和短读长测序数据之上，没有任何虚构内容。所有用到的数据编号和参考文献都会按原样准确列出。
+**Speaker Notes:** 大家好，今天的报告主题是葡萄全基因组短串联重复序列（STR）变异，主要围绕突变谱、群体结构和等位基因特异性效应展开。过去在葡萄研究中，SSR 一直只被当作少数几个品种鉴定标记，全基因组尺度的 STR 长度变异还没有系统绘制过。由于 STR 突变很快且与 SNP 连锁较弱，它们很可能携带了常规 SNP 扫描漏掉的变异。因此，本次报告先基于长读长数据构建 STR 目录，进而探讨无性繁殖与有性繁殖条件下 STR 突变的差异。
 
 ## Slide 2 - Why look at STRs at all
 
-**Subtitle:** a fast-mutating layer that SNP scans tend to miss
+**Subtitle:** A fast-mutating layer that SNP scans tend to miss
 
 **Key Bullets:**
 
@@ -32,7 +32,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 3 - The question
 
-**Subtitle:** catalogue, calibrate, then compare
+**Subtitle:** Catalogue, calibrate, then compare
 
 **Key Bullets:**
 
@@ -46,7 +46,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 4 - Three hypotheses
 
-**Subtitle:** one primary, two supporting
+**Subtitle:** One primary, two supporting
 
 **Key Bullets:**
 
@@ -60,7 +60,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 5 - What is already out there
 
-**Subtitle:** an open gap after an overlap check
+**Subtitle:** An open gap after an overlap check
 
 **Key Bullets:**
 
@@ -75,7 +75,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 6 - Lessons from other crops
 
-**Subtitle:** designs that already worked elsewhere
+**Subtitle:** Designs that already worked elsewhere
 
 **Key Bullets:**
 
@@ -89,7 +89,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 7 - The data
 
-**Subtitle:** one reference, one calibration set, several panels
+**Subtitle:** One reference, one calibration set, several panels
 
 **Key Bullets:**
 
@@ -105,7 +105,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 8 - Step 1, build the catalogue
 
-**Subtitle:** long reads first
+**Subtitle:** Long reads first
 
 **Key Bullets:**
 
@@ -119,7 +119,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 9 - Step 2, calibrated short-read genotyping
 
-**Subtitle:** keep only loci you can trust
+**Subtitle:** Keep only loci you can trust
 
 **Key Bullets:**
 
@@ -133,7 +133,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 10 - Step 3, clonal versus sexual mutation spectra
 
-**Subtitle:** testing H1
+**Subtitle:** Testing H1
 
 **Key Bullets:**
 
@@ -147,7 +147,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 11 - Step 4, does STR structure match SNP structure
 
-**Subtitle:** testing H2
+**Subtitle:** Testing H2
 
 **Key Bullets:**
 
@@ -161,7 +161,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 12 - Step 5, STR length and allele-specific expression
 
-**Subtitle:** testing H3
+**Subtitle:** Testing H3
 
 **Key Bullets:**
 
@@ -175,7 +175,7 @@ Worked slide script for the topic-to-keynote skill (grape open direction 31). Ab
 
 ## Slide 13 - Boundaries and next steps
 
-**Subtitle:** where this stops, and who it hands off to
+**Subtitle:** Where this stops, and who it hands off to
 
 **Key Bullets:**
 

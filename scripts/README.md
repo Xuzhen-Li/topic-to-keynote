@@ -1,68 +1,55 @@
-# Scripts Interface Specification (`build_keynote.py`)
+# Scripts (`build_keynote.py`)
 
-This folder holds the specification for `build_keynote.py`, the local macOS builder that turns a verified `deck.md` plus figure directory into an Apple Keynote Classic White `.key` deck and exported `.pdf`.
+`build_keynote.py` validates a `deck.md` slide script (`--check`) and builds an Apple Keynote Classic White `.key` deck plus exported `.pdf` on macOS via JXA (`osascript -l JavaScript`).
 
-The runnable JXA driver will be added in a follow-up commit once macOS Keynote integration tests are finalized.
+Pure Python 3 standard library. No third-party packages required.
 
-## Planned CLI interface
+## Quick start
+
+1. Validate a deck on any OS (Linux or macOS, without opening Keynote):
 
 ```bash
-python3 scripts/build_keynote.py \
-  --deck demos/31-str/deck.md \
-  --figures demos/31-str/figures/ \
-  --theme "Classic White" \
-  --out build/31-str_20261231.key \
-  --pdf build/31-str_20261231.pdf \
-  --manifest build/31-str_20261231.sha256.json
+python3 scripts/build_keynote.py demos/31-str/deck.md --check
+python3 scripts/build_keynote.py demos/17-inversions/deck_gemini.md --check
 ```
 
-## Input validation rules
+2. Build `.key` and `.pdf` on macOS:
 
-Before opening Keynote, `build_keynote.py` must fail fast if any check fails:
-1. Every slide section in `deck.md` defines a valid `Master` from the 17 names in `templates/classic_white_masters.md`.
-2. Every slide contains all five required blocks (`Title`, `Subtitle`, `Key Bullets`, `Footer`, `Speaker Notes`).
-3. Every referenced figure file exists and matches its declared slot ratio (`1:1`, `3:4`, `3:1`, `2:1`, or `16:9`) within +/- 5%.
-4. Target output paths (`--out`, `--pdf`, `--manifest`) do not already exist (create-only safety; never overwrite an existing deck).
-
-## Layout pseudocode (macOS Keynote via JXA)
-
-```python
-def build_keynote(deck_path, figures_dir, out_key, out_pdf, manifest_path):
-    assert not os.path.exists(out_key), "Refusing to overwrite existing .key"
-    assert not os.path.exists(out_pdf), "Refusing to overwrite existing .pdf"
-
-    slides = parse_and_validate_deck(deck_path, figures_dir)
-
-    # 1. Create a new Keynote document using the built-in Classic White theme
-    doc = jxa_new_document(theme="Classic White", width=1920, height=1080)
-
-    # 2. Populate each slide using native master placeholders only
-    for s in slides:
-        slide = jxa_add_slide(doc, master=s.master)
-        jxa_set_placeholder_text(slide, role="title", text=s.title)
-        jxa_set_placeholder_text(slide, role="subtitle", text=s.subtitle)
-        if s.bullets:
-            jxa_set_placeholder_bullets(slide, bullets=s.bullets)
-        jxa_set_presenter_notes(slide, notes=s.speaker_notes)
-
-        # Place figures strictly into native photo slots or approved 3:4 / 3:1 frames
-        if s.figure_path:
-            if s.slot == "native_square":
-                jxa_replace_photo_placeholder(slide, s.figure_path)
-            elif s.slot == "right_vertical_3x4":
-                jxa_narrow_bullet_box(slide, max_width=940, left_margin=96)
-                jxa_insert_image(slide, s.figure_path, x=1100, y=140, w=724, h=860)
-            elif s.slot == "bottom_horizontal_3x1":
-                jxa_shorten_bullet_box(slide, max_height=340)
-                jxa_insert_image(slide, s.figure_path, x=96, y=640, w=1728, h=340)
-            elif s.slot in ("wide_photo_2x1", "full_canvas_16x9"):
-                jxa_insert_image_margin_safe(slide, s.figure_path, margin=96)
-
-        # Overflow check: never shrink fonts
-        if jxa_detect_text_overflow(slide):
-            raise RuntimeError(f"Overflow on Slide {s.index}: return to Stage 3 and edit deck.md")
-
-    # 3. Save .key, export .pdf, and write SHA-256 manifest
-    jxa_save_and_export(doc, out_key=out_key, out_pdf=out_pdf)
-    write_sha256_manifest(manifest_path, [deck_path, out_key, out_pdf])
+```bash
+python3 scripts/build_keynote.py demos/31-str/deck.md --out out/
+python3 scripts/build_keynote.py demos/17-inversions/deck_gemini.md --out out/
 ```
+
+## Options
+
+- `--check`: Parse `deck.md`, verify all five blocks, check bullet counts (recommended 3 to 5 on bullet masters) and bullet lengths (default <= 110 chars), reject em dashes (`—`), and print all detected DOIs, BioProjects, assemblies, and `[待确认]` markers.
+- `--strict`: Exit non-zero on warnings as well as errors during `--check`.
+- `--out DIR_OR_KEY`: Output directory (default `out/`) or explicit `.key` path. Create-only: if the target `.key` or `.pdf` already exists, a `_YYYYMMDD_HHMMSS` suffix is added automatically so existing files are never overwritten.
+- `--figures DIR`: Optional directory containing `slide01.png`, `slide02.png`, etc. (defaults to `<deck_dir>/figures/`). Missing images are left as empty placeholders; fake images are never drawn.
+- `--theme NAME`: Keynote theme name (default `Classic White`).
+- `--app NAME`: Override Keynote application name. By default the script checks `/Applications/Keynote Creator Studio.app` (`Keynote Creator Studio`) and falls back to `Keynote`.
+- `--max-bullet-chars N`: Bullet length warning threshold (default `110`).
+
+## Requirements (for Keynote build)
+
+- macOS with Apple Keynote installed (`/Applications/Keynote Creator Studio.app` or `/Applications/Keynote.app`).
+- Python 3.9+.
+- **First-run Automation permission:** On the first run, macOS prompts to allow Terminal (or your shell host) to control Keynote (*System Settings > Privacy & Security > Automation*). Approve once; subsequent builds run unattended.
+
+## Supported `deck.md` formats and automatic master inference
+
+The parser accepts both:
+- Compact bold-label style (`## Slide N - Title`, `**Subtitle:**`, `**Key Bullets:**`, `**Footer / Boundary:**`, `**Speaker Notes:**`), with optional `Master:` and `Figure Slot:`.
+- Explicit subheading style (`## Slide 01`, `- **Master:**`, `- **Figure Slot:**`, `### Title`, `### Subtitle`, `### Key Bullets`, `### Footer`, `### Speaker Notes`).
+
+When `Master:` is omitted, the script infers the Classic White master automatically:
+- Slide 1 -> `Title`
+- Any later slide with a matching `figures/slideNN.png` -> `Title, Bullets & Photo`
+- Any later slide without a figure -> `Title & Bullets`
+
+## Layout rules enforced by the script
+
+- Uses only Classic White master placeholders (`defaultTitleItem`, `defaultBodyItem`, and native subtitle/photo slots). Never overrides font family or font size.
+- Right vertical figures (`3:4`) narrow the body box on the left and place the image at `x = 960..1824` (preserving the `96 px` right margin).
+- Bottom horizontal figures (`3:1`) place the image below the body box from `x = 96` across `1728 px` width (preserving `96 px` left and right margins).
+- Speaker Notes (plus Footer reference) are written into Keynote `presenterNotes`.
