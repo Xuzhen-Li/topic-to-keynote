@@ -87,6 +87,9 @@ Use information already supplied in the request; ask only for missing essentials
 - **Concepts and workflows -> schematic:** Reserve generated schematics for conceptual mechanisms, hypotheses, or study workflows without a suitable CC BY / PD diagram.
 - **Unavailable original figure:** If the paper figure cannot be used because of its licence or illegibility, record the paper, figure number, and reason in `materials.md`. A replacement schematic must explain the concept and must not be presented as the published result.
 - **Zero fabrication:** Verify every DOI, PMID, BioProject, and assembly accession via Crossref, Europe PMC, ENA, or NCBI before recording it. Mark unverified items explicitly as `[待确认]`.
+- **Collect enough to write the slides:** Before drafting `deck.md`, record the verified facts the talk needs: each number with its source, each correction to the brief, each unverified item, and the datasets or accessions in one table when the talk depends on public data. A slide claim that is not in this record is not ready to write.
+- **Write the content before the figures:** Finish the outline and the full slide text, including Speaker Notes, before writing figure prompts. Copy labels, thresholds, and accessions for each prompt from the locked `deck.md`.
+- **List forbidden figure errors:** For each schematic, add to its drawing brief what the picture must show and what it must not show. Include orientation, which object is inverted or excluded, species or haplotype identity, and whether a hypothesis could be mistaken for a measured result.
 
 ### Gate 1 exit checklist
 - [ ] Every planned slide has one clear claim and verified supporting sources (or explicit `[待确认]`).
@@ -130,6 +133,8 @@ After drafting `deck.md`, run **at least three full review rounds**. Each round 
 3. **Language and conciseness reviewer (语言与去 AI 味):** Check de-AI wording, English terminology, bullet length (<= 110 chars), zero em dashes, and natural spoken Speaker Notes.
 
 Log every finding in a single `review_log.md` table with: `Round | Perspective | Slide | Severity (① Blocker / ② Polish) | Issue | Disposition (Revised / Rejected + reason)`.
+
+Keep the three rounds separate. Round 1 finds blockers, Round 2 checks that the fixes did not introduce new ones, and Round 3 confirms that no blocker remains. If a later figure or render review finds a scientific error in the slide text, return that slide to Gate 2 and run another complete round. The latest round must close with zero blockers.
 
 ### Gate 2 exit checklist
 - [ ] At least 3 full review rounds logged in `review_log.md` covering all 3 perspectives in each round.
@@ -198,6 +203,7 @@ B: <panel heading> | <short label> | <short label>
   5. Arrows and flow direction are correct, and the content matches the slide's claim and the 16:9 ratio.
   6. Labels do not repeat across panels, and hypotheses remain visually distinct from established results.
   7. View the image at its projected size: about 1273 x 716 px in the default layout. If labels cannot be read there, reduce the text or use the optional figure-only layout.
+  8. Check the drawing itself, not only the spelling. An inversion must reverse the segment on one haplotype. An excluded dataset must be marked as excluded. Species, panels, and haplotypes must be the ones named on the slide. A hypothesis must not look like a measured chart. Crop the region when the decision depends on colour order or arrow direction. Correct spelling does not rescue a wrong drawing.
 - If a check fails, ask the model to redraw that slide in the same chat and check the new image again. Record the final follow-up correction in `figures/PROMPTS.md` so the saved history explains the delivered image.
 - Judge the image against the current white infographic standard. A neatly drawn scientific illustration is acceptable; do not reject an otherwise correct image solely because its colours differ from a fixed muted palette.
 

@@ -28,7 +28,7 @@ SHA-256 of the files in this folder:
 - `slide05.png`: `a6c4a695d9c4edb1cb92f927deb9e3e58f312dce64567c301e18c84613b12203`
 - `slide06.png`: `100f3bee95f845a850b286dd700d4e196107dbade507059b3819ea51bcadc36e`
 - `slide08.png`: `ff72b2323ca93a39922b87060efe43326a248a7634c17dad6a9e42d9680f467e`
-- `slide09.png`: `c6934f043436de0f82fa623748bb4b3957f4f604a4c89a82f0cc7e24d003a8fd`
+- `slide09.png`: `2501ee4750607b4c4e9d8a966be03fcf2f00cab3b332227c2e9921ede4f92677`
 - `slide10.png`: `51c629de425e384c86380563fce7469295847833dd7a32fb2d27a3ca96d01e37`
 - `slide11.png`: `24f79a8e3521a09e9fac3d354c8053151efe17320371d67c7b7e58df707ee781`
 - `slide12.png`: `a37bc3eaa1915a5a9ce47ce5301e51622ecb4172c4966841fd2dd40c6a7cef0a`
@@ -183,3 +183,11 @@ SHA-256 of the files in this folder:
 【右侧】The chr11 coordinates and the citation for the CLR threshold remain unverified until checked.
 【底部】Scope ends at validated inversions, population frequency/LD, ARG suppression, and TAD breakpoint audit.
 ````
+
+## Replacement figure (2027-01-01, CST)
+
+Slide 9 was replaced with a Gemini candidate that passed visual QA. The prompt text is the job text in `GEMINI_JOBS.md`. Slides 3, 7 and 11 were not replaced.
+
+| Slide | File | sha256 |
+|---|---|---|
+| 9 | `slide09.png` | `2501ee4750607b4c4e9d8a966be03fcf2f00cab3b332227c2e9921ede4f92677` |

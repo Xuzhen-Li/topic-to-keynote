@@ -48,3 +48,11 @@ The preceding follow-up record preserves the findings as first observed. No ① 
 | 9, 11 | Existing figures remain in use. Redraws are still pending in [GEMINI_JOBS.md](figures/GEMINI_JOBS.md). |
 
 Remaining ① blockers: 0. The marked scientific unknowns still require confirmation.
+
+## Figure replacement (2027-01-01, CST)
+
+| Slide | Note |
+|---|---|
+| 9 | Replaced with a Gemini candidate that passed visual QA. Slide text was not changed. The 75% to 90% action remains [待确认]. |
+| 11 | Not replaced. The candidate did not show the inversion on one haplotype. |
+| 3, 7 | Paper figures unchanged, waiting for Jason. |

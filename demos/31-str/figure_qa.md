@@ -102,3 +102,14 @@ Both demo decks were subsequently rebuilt on the Mac on 2026-12-31, and the expo
 Reviewed the current figures in the exported PDF. Existing images were retained. Pending redraw prompts and conditional replacements for CC BY-NC-ND paper figures are listed in `figures/GEMINI_JOBS.md`. See `review_log.md` for the slide-by-slide findings.
 
 All figure files were retained unchanged when the visible credits were added on 2027-01-01. CC BY-NC-ND figures awaiting a decision are listed in [FIGURE_LICENSE_DECISIONS.md](../../docs/FIGURE_LICENSE_DECISIONS.md).
+
+## Replacement review (2027-01-01, CST)
+
+Re-checked the incoming candidates at full size before replacing the files.
+
+| Slide | File | Decision |
+|---|---|---|
+| 9 | `figures/slide09.png` | PASS. ConSTRain vs HipSTR, concordance ≥ 0.90, length r² ≥ 0.90, failed strata dropped, and long reads only if fewer than 50% pass. Repeated labels from the previous figure are gone. |
+| 10 | `figures/slide10.png` | PASS. 24 Pinot noir clones, TRumut, Oxford Nanopore same-platform replicates, and H1 comparisons by step size, expansion or contraction, and motif preference. No result curves. Stop if fewer than 10 clonal samples pass QC. |
+| 11 | `figures/slide11.png` | PASS. Unrelated grapevines, one calling pipeline, pre-called data excluded at MAF 0.05, and the H2 question without ancestry bars. Jackknife blocks of 1 to 5 Mb. |
+| 6 | `figures/slide06.png` | Unchanged. CC BY-NC-ND 4.0 paper figure, waiting for Jason. |

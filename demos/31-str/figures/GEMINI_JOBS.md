@@ -1,6 +1,6 @@
 # Gemini figure jobs: demos/31-str
 
-Status: pending. No replacement image has been generated yet.
+Status: slides 9, 10 and 11 replaced on 2027-01-01 after visual QA. Slide 6 remains conditional.
 
 Use web Gemini in image mode, one prompt per image. For the first image, attach an existing Gemini figure from this demo only as a style reference, and use the same chat for the rest of the deck.
 
@@ -11,7 +11,7 @@ Use web Gemini in image mode, one prompt per image. For the first image, attach 
 
 ## Slide 9: `slide09.png`
 
-Status: **pending**. 标签反复出现，右侧四段不足 80 bp 的重复序列和两处相同说明占了空间。
+Status: **replaced** on 2027-01-01. The accepted candidate removed the repeated labels. Previous reason: 标签反复出现，右侧四段不足 80 bp 的重复序列和两处相同说明占了空间。
 
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
@@ -33,7 +33,7 @@ Right: Failed strata | Drop | Fewer than 50% pass | Long reads only
 
 ## Slide 10: `slide10.png`
 
-Status: **pending**. 右侧六条分布曲线没有坐标，但仍像是已经得到的测量结果，且没有标成假说。
+Status: **replaced** on 2027-01-01. The accepted candidate draws the H1 comparisons as repeat-unit diagrams, not result curves. Previous reason: 右侧六条分布曲线没有坐标，但仍像是已经得到的测量结果，且没有标成假说。
 
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
@@ -55,7 +55,7 @@ Bottom: Stop if fewer than 10 clonal samples pass QC
 
 ## Slide 11: `slide11.png`
 
-Status: **pending**. 右侧无标注的堆叠祖先成分条形图容易被当成真实群体结构结果。
+Status: **replaced** on 2027-01-01. The accepted candidate asks whether STR and SNP show the same population structure, without ancestry bars. Previous reason: 右侧无标注的堆叠祖先成分条形图容易被当成真实群体结构结果。
 
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
