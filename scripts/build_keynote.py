@@ -3,6 +3,7 @@
 
 Pure Python 3 standard library. Runs in two modes:
   1. --check : cross-platform validation (no Keynote required).
+  1b. --dry-run : print the per-slide layout plan (master, figure box, notes) without Keynote.
   2. build   : macOS only, drives Keynote Creator Studio / Keynote via JXA (osascript).
 
 Create-only safety: never overwrites an existing .key or .pdf output file.
@@ -109,7 +110,7 @@ def _first_existing(paths: List[Path]) -> Optional[Path]:
 
 
 def resolve_figure(slide: Slide, deck_path: Path, figures_dir: Optional[Path]) -> Tuple[Optional[Path], str]:
-    """Return (path, kind). kind is 'tall' (3:4), 'wide' (3:1), 'square' (1:1), or ''.
+    """Return (path, kind). kind is 'tall' (3:4), 'wide' (3:1), 'square' (1:1), 'full16' (16:9), or ''.
 
     Lookup order:
       1. Explicit Figure Source, if the file exists. Kind comes from a _tall/_wide suffix, else 'square'.
@@ -131,7 +132,7 @@ def resolve_figure(slide: Slide, deck_path: Path, figures_dir: Optional[Path]) -
                 return hit, "tall"
             if stem.endswith("_wide"):
                 return hit, "wide"
-            return hit, "square"
+            return hit, classify_plain_figure(hit)
 
     def variants(suffix: str) -> List[Path]:
         out: List[Path] = []
@@ -154,8 +155,23 @@ def resolve_figure(slide: Slide, deck_path: Path, figures_dir: Optional[Path]) -
     if wide:
         return wide, "wide"
     if square:
-        return square, "square"
+        return square, classify_plain_figure(square)
     return None, ""
+
+
+# A plain figures/slideNN.* file is 'full16' when its pixel aspect ratio is close to 16:9
+# (for example 2688 x 1512 Gemini infographics) and 'square' otherwise.
+FULL16_RATIO = 16.0 / 9.0
+FULL16_TOLERANCE = 0.06
+
+
+def classify_plain_figure(path: Path) -> str:
+    size = image_pixel_size(path)
+    if size and size[1] > 0:
+        ratio = size[0] / size[1]
+        if abs(ratio - FULL16_RATIO) <= FULL16_TOLERANCE:
+            return "full16"
+    return "square"
 
 
 def resolve_figure_path(slide: Slide, deck_path: Path, figures_dir: Optional[Path]) -> Optional[Path]:
@@ -210,9 +226,20 @@ def fit_in_box(img_w: float, img_h: float, box_x: float, box_y: float, box_w: fl
 RIGHT_VERTICAL_BOX = (960.0, 120.0, 864.0, 864.0)      # x 960..1824
 BOTTOM_HORIZONTAL_BOX = (96.0, 600.0, 1728.0, 384.0)   # below body, down to y=984
 NATIVE_PHOTO_BOX = (960.0, 100.0, 860.0, 880.0)
+# 16:9 full-figure slides. Content slides use Title Only: the native title stays at the top
+# and the figure fills the area below it. The cover uses Title & Bullets so the title and
+# subtitle stay at the top; its bullets are cleared from the canvas and moved to notes.
+FULL16_CONTENT_BOX = (96.0, 200.0, 1728.0, 784.0)   # x 96..1824, y 200..984
+FULL16_COVER_BOX = (96.0, 290.0, 1728.0, 694.0)     # x 96..1824, y 290..984, below the subtitle
 
 
-def planned_figure_frame(kind: str, path: Optional[Path]) -> Optional[Dict[str, float]]:
+def planned_figure_frame(kind: str, path: Optional[Path], slide_index: int = 0) -> Optional[Dict[str, float]]:
+    if path and kind == "full16":
+        box = FULL16_COVER_BOX if slide_index == 1 else FULL16_CONTENT_BOX
+        size = image_pixel_size(path)
+        iw, ih = size if size else (16.0, 9.0)
+        x, y, w, h = fit_in_box(float(iw), float(ih), *box)
+        return {"x": x, "y": y, "width": w, "height": h}
     if not path or kind not in ("tall", "wide"):
         return None
     box = RIGHT_VERTICAL_BOX if kind == "tall" else BOTTOM_HORIZONTAL_BOX
@@ -254,6 +281,17 @@ def infer_or_normalize_master(name: str, slide_index: int, figure_kind: str) -> 
                 if m.lower() == low:
                     cleaned = m
                     break
+    # A 16:9 figure carries its own title, so the slide keeps only the native master title.
+    # Cover: Title & Bullets (title + subtitle on top, bullets moved to notes).
+    # Other slides: Title Only (subtitle and bullets moved to notes).
+    if figure_kind == "full16":
+        if slide_index == 1:
+            if not cleaned or cleaned in ("Title", "Title & Bullets", "Title, Bullets & Photo"):
+                return "Title & Bullets"
+            return cleaned
+        if not cleaned or cleaned in ("Title & Bullets", "Title, Bullets & Photo", "Bullets", "Title Only"):
+            return "Title Only"
+        return cleaned
     if slide_index == 1 and (not cleaned or cleaned == "Title"):
         return "Title"
     # A square figure goes to the photo master, unless the author chose a
@@ -465,6 +503,8 @@ def check_deck(
 
 
 def classify_figure_slot(slide: Slide) -> str:
+    if slide.figure_kind == "full16":
+        return "full_16x9"
     if slide.figure_kind == "tall":
         return "right_vertical"
     if slide.figure_kind == "wide":
@@ -782,6 +822,16 @@ function run(argv) {
       } catch (e) {}
     }
 
+    // 16:9 full-figure slide: the figure fills the canvas below the title, so bullets
+    // (and, on Title Only, the subtitle when it has no placeholder) go to presenter notes.
+    const isFull16 = s.figureSlotKind === "full_16x9" && !!s.figurePath;
+    if (isFull16 && bodyItem && s.master !== "Title") {
+      try { bodyItem.objectText = ""; } catch (e) {}
+    }
+    if (isFull16 && s.bullets && s.bullets.length > 0 && s.master !== "Title") {
+      notesPrefix.push("[Slide bullets, moved to notes on 16:9 figure slide]\n- " + s.bullets.join("\n- "));
+    }
+
     const notesParts = notesPrefix.slice();
     if (s.speakerNotes) notesParts.push(s.speakerNotes);
     if (s.footer) notesParts.push("[Footer] " + s.footer);
@@ -790,7 +840,20 @@ function run(argv) {
     }
 
     let figureWhere = "none";
-    if (s.figurePath && s.master !== "Title") {
+    if (isFull16 && s.figureFrame) {
+      try {
+        const img16 = app.Image({
+          file: Path(s.figurePath),
+          position: { x: s.figureFrame.x, y: s.figureFrame.y },
+          width: s.figureFrame.width,
+          height: s.figureFrame.height
+        });
+        slide.images.push(img16);
+        figureWhere = "16:9 full figure (" + s.figureFrame.x + "," + s.figureFrame.y + " " + s.figureFrame.width + "x" + s.figureFrame.height + ")";
+      } catch (e) {
+        figureWhere = "failed: " + e;
+      }
+    } else if (s.figurePath && s.master !== "Title") {
       const imgFile = Path(s.figurePath);
       if (s.figureSlotKind === "native_photo") {
         let replaced = false;
@@ -883,6 +946,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--theme", default="Classic White", help="Keynote theme name (default: Classic White)")
     parser.add_argument("--app", default=None, help="Keynote app name override (default: auto-detect Keynote Creator Studio / Keynote)")
     parser.add_argument("--check", action="store_true", help="Validate deck.md only; do not launch Keynote")
+    parser.add_argument("--dry-run", action="store_true", help="Print the per-slide layout plan (master, figure box, text moved to notes) without launching Keynote")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on warnings as well as errors")
     parser.add_argument("--max-bullet-chars", type=int, default=110, help="Warn when a bullet exceeds N chars (default: 110)")
     args = parser.parse_args(argv)
@@ -915,6 +979,46 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"  [ERROR] {e}")
     for w in warnings:
         print(f"  [WARN]  {w}")
+
+    if args.dry_run:
+        print("\nDry-run layout plan (no Keynote):")
+        for s in slides:
+            fig, kind = resolve_figure(s, args.deck, args.figures)
+            slot = classify_figure_slot(s)
+            if fig and kind == "full16":
+                fr = planned_figure_frame(kind, fig, s.index)
+                box = f"({fr['x']},{fr['y']} {fr['width']}x{fr['height']})"
+                if s.index == 1:
+                    shown = "title + subtitle on slide"
+                    moved = "bullets" if s.bullets else "none"
+                else:
+                    shown = "title on slide"
+                    moved = "subtitle + bullets" if s.subtitle and s.bullets else ("subtitle" if s.subtitle else ("bullets" if s.bullets else "none"))
+            elif fig and kind == "square":
+                if s.master == "Title":
+                    box = "not placed (Title master)"
+                else:
+                    box = "native photo placeholder (960,100 860x880)"
+                shown = "title + subtitle + bullets" if s.index != 1 else "title + subtitle"
+                moved = "none"
+            elif fig and kind in ("tall", "wide"):
+                fr = planned_figure_frame(kind, fig, s.index)
+                box = f"{slot} ({fr['x']},{fr['y']} {fr['width']}x{fr['height']})"
+                shown = "title + subtitle + bullets"
+                moved = "none"
+            else:
+                box = "none"
+                shown = "title + subtitle" if s.master == "Title" else "title + subtitle + bullets"
+                moved = "bullets" if s.master == "Title" and s.bullets else "none"
+            size = image_pixel_size(fig) if fig else None
+            size_s = f"{size[0]}x{size[1]}" if size else "-"
+            print(
+                f"  Slide {s.index:02d} | {s.master:<24} | figure: {(fig.name if fig else 'none')} [{kind or '-'} {size_s}]"
+                f" | box: {box} | on slide: {shown} | to notes: {moved}"
+            )
+        if errors or (args.strict and warnings):
+            return 1
+        return 0
 
     if args.check:
         if errors or (args.strict and warnings):
@@ -952,7 +1056,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "speakerNotes": s.speaker_notes,
                 "figurePath": str(p) if (p := resolve_figure(s, args.deck, args.figures)[0]) else None,
                 "figureSlotKind": classify_figure_slot(s),
-                "figureFrame": planned_figure_frame(s.figure_kind, resolve_figure(s, args.deck, args.figures)[0]),
+                "figureFrame": planned_figure_frame(s.figure_kind, resolve_figure(s, args.deck, args.figures)[0], s.index),
                 "figureFallbackFrame": photo_fallback_frame(resolve_figure(s, args.deck, args.figures)[0]) if s.figure_kind == "square" else None,
             }
             for s in slides

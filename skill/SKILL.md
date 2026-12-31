@@ -26,7 +26,7 @@ Every gate can be executed by any combination of web models (for example, web Ge
 | `researcher` | Literature search, DOI/PMID/accession verification, scoop check, real figure and photo sourcing | Gate 1 |
 | `writer` | Draft and revise `deck.md`, tighten bullets, write natural spoken Speaker Notes | Gate 2 |
 | `reviewer` | Run multi-perspective audits (scientific, audience/logic, language/anti-AI) and log dispositions | Gate 2 |
-| `illustrator` | Produce script-based data plots and academic journal-style schematics at exact slot ratios | Gate 3 |
+| `illustrator` | Generate schematics directly with an image model (web Gemini by default) and prepare real paper figures at the right slot ratio | Gate 3 |
 | `layout` | Validate `deck.md`, build Classic White `.key`, export `.pdf`, render PNGs, inspect every slide | Gate 4 |
 
 ## Demo and deliverable directory contract
@@ -82,8 +82,8 @@ Settle six groups of questions before entering Gate 1. If the user is away and p
 ### Hard material rules
 - **Published paper discussed -> real paper figure:** Any slide discussing a specific published study must use a real figure from that paper (verified OA / CC BY or properly attributed source), not a redrawn placeholder.
 - **Person introduced -> real photo:** Any slide introducing a researcher must use a verified real photograph.
-- **Quantitative data -> script plot:** Any slide showing data distributions, curves, or benchmarks must be generated from real data via reproducible code (Python/R).
-- **Concepts and workflows -> schematic:** Reserve drawn schematics for conceptual mechanisms, hypotheses, or study workflows without a suitable CC BY / PD diagram.
+- **Quantitative data -> real data figure:** Any slide showing data distributions, curves, or benchmarks uses a figure made from real data (a published figure or a plot from reproducible code). An image model must never draw a data chart.
+- **Concepts and workflows -> schematic:** Reserve generated schematics for conceptual mechanisms, hypotheses, or study workflows without a suitable CC BY / PD diagram.
 - **Zero fabrication:** Verify every DOI, PMID, BioProject, and assembly accession via Crossref, Europe PMC, ENA, or NCBI before recording it. Mark unverified items explicitly as `[待确认]`.
 
 ### Gate 1 exit checklist
@@ -151,18 +151,37 @@ Log every finding in a single `review_log.md` table with: `Round | Perspective |
 | Right vertical slot | `3:4` | `1200 x 1600` | `Title & Bullets` + margin-safe right image frame |
 | Bottom horizontal slot | `3:1` | `2400 x 800` | `Title & Bullets` + margin-safe bottom image frame |
 | Wide photo master | `2:1` | `2400 x 1200` | `Photo` or `Title & Photo` |
-| Full-canvas figure | `16:9` | `2688 x 1512` | `Blank` or `Title Only` inside margins |
+| Full-figure 16:9 schematic | `16:9` | `2688 x 1512` | `Title Only` below the title; cover on `Title & Bullets` below title and subtitle |
+
+### How schematics are made
+- **Default: direct image generation.** Ask web Gemini (image mode) to generate the figure directly. Any other image model can be used the same way. Do not build schematics with draw.io and do not draw them with scripts (for example Pillow boxes and arrows).
+- **Style:** the white infographic style of the earlier spleen deck. White background, an English title at the top inside the figure, several panels or tiers, and small biology illustrations (leaves, chromosomes, reads, repeat arrays, breakpoints, alleles). The model picks the colours. Output is 16:9, `2688 x 1512 px`.
+- **Prompt template** (Chinese instruction, English labels in the figure):
+
+```text
+请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
+
+【页面主题】<English slide title>
+【绘制要求】保留下列逻辑结构与科学内容；配色和视觉设计由你自由决定。白底信息图式科研示意图，图顶放英文标题，分面板或分层，配生物学小插画（葡萄叶片、葡萄串、染色体、测序 reads、重复序列阵列、倒位断点、等位基因等）。不添加未提供的事实、数值或数据图，不复制已发表的论文图。图内所有标题、标注和文字一律使用英文。
+
+<layout and panel contents for this slide, using only terms and numbers from deck.md and materials.md>
+【底部】<footer line of the slide, optional>
+```
+
+- Save each figure as `figures/slideNN.png`, and record the prompt and the model chat link for each slide in `figures/PROMPTS.md`.
+- **Real paper figures:** when a slide discusses a published paper, use the real figure from that paper (square `1600 x 1600` canvas is fine). These stay on the square photo layout.
 
 ### Academic visual standard (mandatory for all figures)
-- **Real figures first:** Use verified paper figures (with attribution) or reproducible script plots whenever available.
-- **Journal-style schematics only:** Every generated schematic must match published scientific journal style (Nature / Genome Biology / MBE):
-  - Pure white background (`#FFFFFF`), flat 2D geometry, thin crisp lines, muted academic color palette, small clean sans-serif labels.
-  - **Strictly forbidden:** dark backgrounds, neon or glowing effects, heavy gradients, 3D renders, poster-style artwork, or decorative filler imagery.
-- **Four per-figure checks:**
-  1. Academic aesthetic passes (no dark/glow/gradient/3D/decorative style).
-  2. All text labels are crisp, spelled accurately, and readable at slide scale.
-  3. Zero fabricated numbers, fake p-values, fake axes, or unverified citations.
-  4. Visual content matches the slide's claim and target slot aspect ratio without distortion.
+- **Real figures first:** Use verified paper figures (with attribution) whenever a slide discusses a paper or shows published results.
+- **Schematic style:** Every generated schematic follows the infographic style above: white background, flat drawing, readable labels, no poster or decorative look.
+  - **Avoid:** dark full-slide backgrounds, neon or glowing effects, 3D renders, and decorative filler imagery.
+- **Per-figure checks (open every image at full size):**
+  1. Style matches the infographic standard (no dark, glow, 3D, or decorative look).
+  2. All text is spelled correctly and readable at slide scale, and no prompt wording or stray caption is drawn into the image.
+  3. Every number, accession, gene, species, and threshold matches `deck.md`; nothing is invented.
+  4. No fake data chart: curves, bars, or axes that could be read as measured values are not allowed unless they are a published figure.
+  5. Arrows and flow direction are correct, and the content matches the slide's claim and the 16:9 ratio.
+- If a check fails, ask the model to redraw that slide in the same chat and check the new image again.
 
 ### Gate 3 exit checklist
 - [ ] Every slide's figure is inspected individually and logged in `figure_qa.md`.
@@ -184,7 +203,8 @@ Log every finding in a single `review_log.md` table with: `Round | Perspective |
 - Use only the 17 built-in Classic White masters. Preserve native theme fonts, sizes, line spacing, and contrast.
 - **Forbidden:** shrinking body font size to fit overflow, or adding hand-placed text boxes outside master placeholders.
 - **Permitted adjustment:** slightly narrowing or shortening the native `Title & Bullets` text box inside the 96 px margins to leave clean room for an approved image frame.
-- **Permitted image-frame exception:** because Keynote locks aspect ratio on built-in photo placeholders, a new image frame may be placed inside the 96 px margins for right vertical (`3:4`) and bottom horizontal (`3:1`) slots.
+- **Permitted image-frame exception:** because Keynote locks aspect ratio on built-in photo placeholders, a new image frame may be placed inside the 96 px margins for right vertical (`3:4`) and bottom horizontal (`3:1`) slots, and for a 16:9 figure below the title.
+- **16:9 figures:** `scripts/build_keynote.py` detects a 16:9 `figures/slideNN.png` by its pixel ratio. Content slides use `Title Only` with the native title kept and the figure below it (x 96 to 1824, y 200 to 984, fitted and centred). The cover uses `Title & Bullets` with title and subtitle on top and the figure below (y 290 to 984). Bullets, and the subtitle on `Title Only`, go to presenter notes. The figure already has its own title, so the slide title is not enlarged or repeated. Square paper figures keep `Title, Bullets & Photo`. Run `--dry-run` to print this plan without Keynote.
 
 ### Page-by-page PNG inspection checklist
 Render every page of the exported PDF to PNG and inspect each slide for:

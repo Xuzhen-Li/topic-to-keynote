@@ -25,13 +25,13 @@ Each layout holds a fixed amount of text. When words do not fit, that is a signa
 Work moves forward one gate at a time. Each gate produces a checked file in the deck folder, and a failure sends the deck back rather than papering over the problem.
 
 **Gate 1. Material dossier (`materials.md`)**
-Before writing slides, lock the evidence for every page: verified DOIs and accessions (unknowns marked `[待确认]`), plus the exact figure type. Slides about a published paper use a real figure from that paper; person slides use a real photo; data slides use script plots; conceptual slides get a concrete drawing brief with zero invented numbers.
+Before writing slides, lock the evidence for every page: verified DOIs and accessions (unknowns marked `[待确认]`), plus the exact figure type. Slides about a published paper use a real figure from that paper; person slides use a real photo; data slides use a figure made from real data; conceptual slides get a concrete drawing brief with zero invented numbers.
 
 **Gate 2. Content review (`deck.md` + `review_log.md`)**
 Write the five-block Markdown script (Title, Subtitle, Key Bullets <= 110 chars, Footer, Speaker Notes) and run at least three review rounds from three perspectives: scientific accuracy, audience logic, and plain human language without AI filler or em dashes. Gate 2 passes only when Round 3 closes with zero blocker issues.
 
 **Gate 3. Figure QA (`figure_qa.md`)**
-Check every figure on its own before touching Keynote. Real paper figures and script plots come first; any drawn schematic must look like a published journal diagram (white background, flat 2D, thin lines, muted palette, clean sans-serif labels, no dark backgrounds, glow, gradients, or 3D). Reject and redraw any figure with illegible text, invented numbers, or wrong aspect ratio.
+Check every figure on its own before touching Keynote. Slides about a paper use the real paper figure. Schematics are generated directly by an image model (web Gemini by default) as white infographics with an English title, several panels, and biology illustrations, at 16:9; draw.io and script-drawn boxes are not used. Reject and redraw any figure with illegible text, invented numbers, or wrong aspect ratio.
 
 **Gate 4. Render QA (`render_qa.md`)**
 Build the deck in Apple Classic White, export PDF, render every page to PNG, and inspect slide by slide for overlap, overflow, clipped titles, or wasted space. If text overflows, go back to Gate 2 and cut words; never shrink the font.

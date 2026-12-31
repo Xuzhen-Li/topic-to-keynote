@@ -43,4 +43,18 @@ Because Keynote locks the aspect ratio of native photo placeholders, two margin-
 | Right vertical slot | `3:4` | `1200 x 1600 px` | `Title & Bullets` + margin-safe right frame |
 | Bottom horizontal slot | `3:1` | `2400 x 800 px` | `Title & Bullets` + margin-safe bottom frame |
 | Wide photo master | `2:1` | `2400 x 1200 px` | `Photo` or `Title & Photo` |
-| Full-canvas figure | `16:9` | `2688 x 1512 px` | `Blank` or `Title Only` inside margins |
+| Full-figure 16:9 schematic | `16:9` | `2688 x 1512 px` | `Title Only` below the title; cover on `Title & Bullets` below title and subtitle |
+
+## 16:9 full-figure slot (generated infographics)
+
+Generated schematics are 16:9 (`2688 x 1512 px`) and carry their own English title, so they need most of the canvas. `scripts/build_keynote.py` picks this slot when a plain `figures/slideNN.png` has an aspect ratio within 0.06 of 16:9.
+
+| Slide | Master | Text on the slide | Figure box (fitted, aspect kept, centred) | Moved to presenter notes |
+|---|---|---|---|---|
+| Cover (slide 1) | `Title & Bullets` | Native title and subtitle at the top; bullet placeholder cleared | Inside `x 96..1824`, `y 290..984` (1728 x 694). A 16:9 image fits as about `1234 x 694` | Key Bullets |
+| Other slides | `Title Only` | Native title at the top, unchanged size | Inside `x 96..1824`, `y 200..984` (1728 x 784). A 16:9 image fits as about `1394 x 784` | Subtitle and Key Bullets |
+
+The slide title stays at its native master size and position. It is not enlarged, and no second title is added, because the figure already shows its own title. Square figures (real paper figures, `1600 x 1600`) keep the `Title, Bullets & Photo` layout with bullets on the left.
+
+The y positions 200 and 290 are estimates from the sampled title and subtitle bands (title near y 61, subtitle near y 188 with height 66). Check them on the first Mac render and adjust the two constants in the script if the title or subtitle touches the figure.
+

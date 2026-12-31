@@ -18,9 +18,9 @@ Do not move to the next gate until the current gate's output file passes its che
 
 | Gate | Output file | What must pass before moving on |
 |---|---|---|
-| **Gate 1: Materials** | `materials.md` | Every slide has verified DOI/accession sources (or `[待确认]`), a declared figure type (paper figure / script plot / real photo / schematic), and either a source URL/path or a concrete schematic brief. |
+| **Gate 1: Materials** | `materials.md` | Every slide has verified DOI/accession sources (or `[待确认]`), a declared figure type (paper figure / real data plot / real photo / schematic), and either a source URL/path or a concrete schematic brief. |
 | **Gate 2: Content** | `deck.md` + `review_log.md` | Five blocks per slide, Key Bullets <= 110 chars, natural spoken notes, zero AI filler or em dashes. At least 3 review rounds across 3 perspectives (scientific, audience/logic, language); Round 3 closes with zero `①` blockers. |
-| **Gate 3: Figures** | `figure_qa.md` | Every figure checked individually: real paper figures or script plots first; schematics strictly journal-style (white background, flat, thin lines, muted palette, sans-serif labels; no dark backgrounds, glow, gradients, or 3D); legible text, zero fabricated numbers, exact slot ratio. |
+| **Gate 3: Figures** | `figure_qa.md` | Every figure checked individually. Schematics are generated directly by an image model (web Gemini by default) in the white infographic style: English title inside the figure, several panels, biology illustrations, 16:9. No draw.io and no script-drawn boxes. Real paper figures are used where a paper is discussed. Check spelling, numbers against `deck.md`, invented data, and fake charts. |
 | **Gate 4: Render** | `render_qa.md` | Built in Classic White, exported to PDF, every page rendered to PNG and inspected for overlap, overflow, clipped titles, or dead whitespace. SHA-256 hashes logged. |
 
 Every demo or finished deck directory must contain all four gate files (`materials.md`, `review_log.md`, `figure_qa.md`, `render_qa.md`) alongside `deck.md`.
@@ -44,7 +44,7 @@ Match each figure to its slot before inserting into Keynote:
 | Right vertical slot | `Title & Bullets` + margin-safe right frame | 3:4 | 1200 x 1600 |
 | Bottom horizontal slot | `Title & Bullets` + margin-safe bottom frame | 3:1 | 2400 x 800 |
 | Wide photo master | `Photo` or `Title & Photo` built-in frame | 2:1 | 2400 x 1200 |
-| Full-canvas figure | `Blank` or `Title Only` inside margins | 16:9 | 2688 x 1512 |
+| Full-figure 16:9 schematic | `Title Only` below the title (cover: `Title & Bullets` below title and subtitle) | 16:9 | 2688 x 1512 |
 
 **Overflow rule:** Never shrink fonts or add hand-placed text boxes to squeeze text in. If a slide overflows in Gate 4, return to Gate 2, tighten `deck.md` or split the slide, and rebuild.
 
@@ -54,4 +54,10 @@ Run the cross-platform validator after Gate 2:
 
 ```bash
 python3 scripts/build_keynote.py --check demos/31-str/deck.md
+```
+
+To see which master and figure box each slide will get, without opening Keynote:
+
+```bash
+python3 scripts/build_keynote.py demos/31-str/deck.md --dry-run
 ```

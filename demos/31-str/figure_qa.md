@@ -65,3 +65,31 @@ Notes:
 | 13 | Figure used ASCII `>=`. | Changed to ≥. | PASS |
 
 `figures/src/prepare_paper_figures.py` was rerun after removing slide 9 from it, so rerunning the script does not overwrite the new schematic.
+
+## Gemini figures (2026-12-31, evening, CST)
+
+The schematic figures were replaced by images generated directly by web Gemini in the white infographic style of the earlier spleen deck (16:9, 2688 x 1512). The Pillow scripts that drew the old square schematics were removed from this folder; `figures/src/prepare_paper_figures.py` stays for the real paper figures. Prompts and the chat link are in `figures/PROMPTS.md`. Real paper figures are unchanged.
+
+Reviewer: executor. Each new image was opened and checked for spelling, numbers and terms against `deck.md`, invented data or fake charts, stray prompt text, and arrow direction. Gemini had already redrawn about 20 images for such problems before delivery.
+
+| Slide | File | Source | Size | Check result |
+|---|---|---|---|---|
+| 1 | `figures/slide01.png` | Gemini infographic | 2688 x 1512 | PASS: title and labels spelled correctly; "1 to 6 bp motifs", PN_T2T and 72 paired genomes match deck.md; no data chart |
+| 2 | `figures/slide02.png` | Gemini infographic | 2688 x 1512 | PASS: slippage, linkage break and clonal vs sexual panels match the slide; no numbers beyond "1 to 6 bp motifs" |
+| 3 | `figures/slide03.png` | Gemini infographic | 2688 x 1512 | PASS: three stages and two gates in order; PRJNA1021789 matches deck.md |
+| 4 | `figures/slide04.png` | Gemini infographic | 2688 x 1512 | PASS with note: H1 and H2 marked primary and supporting as in deck.md; cluster dots are unlabelled sketches, not data |
+| 5 | `figures/slide05.png` | real paper figure, unchanged | 1600 x 1600 | PASS (earlier check): Cipriani 2008 Fig. 2B, 1600 x 1600 |
+| 6 | `figures/slide06.png` | real paper figure, unchanged | 1600 x 1600 | PASS (earlier check): Zhang 2025 Fig. 2, 1600 x 1600 |
+| 7 | `figures/slide07.png` | Gemini infographic, corrected redraw | 2688 x 1512 | PASS: stray caption line "Paired long-read and short-read icons" is gone in the corrected file; 72 paired genomes, PRJNA1021789, 26 more pairs, 24 Pinot noir clones and 9 Plastivigne cultivars match deck.md |
+| 8 | `figures/slide08.png` | Gemini infographic | 2688 x 1512 | PASS: TRGT (Dolzhenko 2024), inquiSTR (De Coster 2026) and nine VIVC SSR markers match deck.md |
+| 9 | `figures/slide09.png` | Gemini infographic | 2688 x 1512 | PASS: concordance ≥ 0.90, r² ≥ 0.90, < 80 bp and 50% match deck.md; ConSTRain, HipSTR, Verbiest 2025, Aliyev 2026 |
+| 10 | `figures/slide10.png` | Gemini infographic | 2688 x 1512 | PASS with note: spectrum curves have no axes or values and are labelled by comparison type; 24 Pinot noir clones and "fewer than 10" match deck.md |
+| 11 | `figures/slide11.png` | Gemini infographic | 2688 x 1512 | PASS with note: the side-by-side STR and SNP structure panels are drawn as stacked bars with no axis or values; they read as a sketch, but check on the render that they are not taken as measured ancestry |
+| 12 | `figures/slide12.png` | Gemini infographic | 2688 x 1512 | PASS: within-heterozygote beta-binomial test, WASP, flanking SNP conditioning and independent genotype count match deck.md |
+| 13 | `figures/slide13.png` | Gemini infographic | 2688 x 1512 | PASS: fewer than 20 eSTRs, fewer than 50% retained, projects 05, 06, 17 and 13 match deck.md |
+
+Gemini chat: https://gemini.google.com/app/c8f705ea5ee0a869
+
+Gate 3 result for the new figures: PASS, 13 of 13, with the notes above.
+
+Rebuild pending: the Keynote decks (`deck.pdf`) and the README preview images still show the old square figures and layout. They will be rebuilt in Keynote on the Mac with the new 16:9 layout, and `render_qa.md` will get a new render review after that.

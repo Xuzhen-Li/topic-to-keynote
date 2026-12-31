@@ -65,3 +65,31 @@ Notes:
 | 11 | Ignatieva 2025 Fig. 9 has many dense tracks. Every panel spans nearly the full width, so cropping one panel would enlarge the text only slightly. | Replaced with an original conceptual schematic, `figures/src/slide11.py`, covering haplotype recombination, relative age, and TAD boundaries. No panel crop was used in this demo. | PASS: white background, flat, labels ≥ 38 px, marked schematic. |
 
 `figures/src/prepare_paper_figures.py` was rerun after removing slide 11 from it, so rerunning the script does not overwrite the new schematic.
+
+## Gemini figures (2026-12-31, evening, CST)
+
+The schematic figures were replaced by images generated directly by web Gemini in the white infographic style of the earlier spleen deck (16:9, 2688 x 1512). The Pillow scripts that drew the old square schematics were removed from this folder; `figures/src/prepare_paper_figures.py` stays for the real paper figures. Prompts and the chat link are in `figures/PROMPTS.md`. Real paper figures are unchanged.
+
+Reviewer: executor. Each new image was opened and checked for spelling, numbers and terms against `deck.md`, invented data or fake charts, stray prompt text, and arrow direction. Gemini had already redrawn about 20 images for such problems before delivery.
+
+| Slide | File | Source | Size | Check result |
+|---|---|---|---|---|
+| 1 | `figures/slide01.png` | Gemini infographic | 2688 x 1512 | PASS: inversion, breakpoints, false flip, graph bubble and suppressed recombination match the slide; PN_T2T |
+| 2 | `figures/slide02.png` | Gemini infographic | 2688 x 1512 | PASS: 37 blocks and 1,506 sunflowers (Todesco 2020), 73 assemblies and 1,769 inversions (Zhou 2023) match deck.md |
+| 3 | `figures/slide03.png` | real paper figure, unchanged | 1600 x 1600 | PASS (earlier check): Zhou 2019 Fig. 5 preprint, 1600 x 1600 |
+| 4 | `figures/slide04.png` | real paper figure, unchanged | 1600 x 1600 | PASS (earlier check): Tattini 2015 Fig. 1, 1600 x 1600 |
+| 5 | `figures/slide05.png` | Gemini infographic | 2688 x 1512 | PASS: KING kinship < 0.354 and < 0.0884 match deck.md |
+| 6 | `figures/slide06.png` | Gemini infographic | 2688 x 1512 | PASS: PRJEB123002, MAF ≥ 0.05, 429 of 547 accessions and four re-called WGS panels match deck.md; flow keeps the two call sets apart |
+| 7 | `figures/slide07.png` | real paper figure, unchanged | 1600 x 1600 | PASS (earlier check): Liu 2024 Fig. 1, 1600 x 1600 |
+| 8 | `figures/slide08.png` | Gemini infographic | 2688 x 1512 | PASS: about 130 assemblies, ≥ 50 kb, SyRI and minigraph-cactus, BioSample check match deck.md |
+| 9 | `figures/slide09.png` | Gemini infographic | 2688 x 1512 | PASS: PanGenie, 72 genomes PRJNA1021789, MAF ≥ 0.05, ≥ 90% and below 75% match deck.md |
+| 10 | `figures/slide10.png` | Gemini infographic | 2688 x 1512 | PASS: three local PCA clusters AA, AB, BB; 1,000 matched windows and p < 0.01 match deck.md; clusters are unlabelled points |
+| 11 | `figures/slide11.png` | Gemini infographic | 2688 x 1512 | PASS: Ignatieva 2025, SINGER, inverted repeats and Peng 2026 TAD boundaries match deck.md |
+| 12 | `figures/slide12.png` | Gemini infographic | 2688 x 1512 | PASS: chr2 alternatives (deletion, cnLOH, assembly error) left open; chr11 table of read identities is drawn empty, no invented rows; coordinates marked unverified |
+| 13 | `figures/slide13.png` | Gemini infographic | 2688 x 1512 | PASS: ≥ 80% candidate failure, European wild sylvestris without T2T assembly, unverified chr11 coordinates match deck.md |
+
+Gemini chat: https://gemini.google.com/app/c8f705ea5ee0a869
+
+Gate 3 result for the new figures: PASS, 13 of 13, with the notes above.
+
+Rebuild pending: the Keynote decks (`deck.pdf`) and the README preview images still show the old square figures and layout. They will be rebuilt in Keynote on the Mac with the new 16:9 layout, and `render_qa.md` will get a new render review after that.
