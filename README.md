@@ -77,4 +77,4 @@ topic-to-keynote/
 
 ## License
 
-Code and original material are released under MIT. See [LICENSE](LICENSE). Third-party paper figures retain the licences recorded in each demo's `materials.md`. Three existing demo figures are CC BY-NC-ND 4.0; see CC BY-NC-ND 4.0; see [the pending figure licence decision](docs/FIGURE_LICENSE_DECISIONS.md).
+Code and original material are released under MIT. See [LICENSE](LICENSE). Third-party paper figures retain the licences recorded in each demo's `materials.md`. Three existing demo figures are CC BY-NC-ND 4.0. See [the pending figure licence decision](docs/FIGURE_LICENSE_DECISIONS.md).
