@@ -52,9 +52,9 @@ Generated schematics are 16:9 (`2688 x 1512 px`) and carry their own English tit
 | Slide | Master | Text on the slide | Figure box (fitted, aspect kept, centred) | Moved to presenter notes |
 |---|---|---|---|---|
 | Cover (slide 1) | `Title & Bullets` | Native title and subtitle at the top; bullet placeholder cleared | Inside `x 96..1824`, `y 290..984` (1728 x 694). A 16:9 image fits as about `1234 x 694` | Key Bullets |
-| Other slides | `Title Only` | Native title at the top, unchanged size | Inside `x 96..1824`, `y 200..984` (1728 x 784). A 16:9 image fits as about `1394 x 784` | Subtitle and Key Bullets |
+| Other slides | `Title Only` | Native title and subtitle at the top, unchanged size | Inside `x 96..1824`, `y 268..984` (1728 x 716). A 16:9 image fits as about `1273 x 716` | Key Bullets |
 
 The slide title stays at its native master size and position. It is not enlarged, and no second title is added, because the figure already shows its own title. Square figures (real paper figures, `1600 x 1600`) keep the `Title, Bullets & Photo` layout with bullets on the left.
 
-The y positions 200 and 290 are estimates from the sampled title and subtitle bands (title near y 61, subtitle near y 188 with height 66). Check them on the first Mac render and adjust the two constants in the script if the title or subtitle touches the figure.
+The Mac render on 2026-12-31 showed that `Title Only` displays its subtitle under the title, with the subtitle text ending near y 249. A figure starting at y 200 covered it, so content slides now start at y 268. The cover subtitle ends near y 249 as well, so y 290 stays.
 

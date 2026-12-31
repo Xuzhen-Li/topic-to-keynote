@@ -37,3 +37,23 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
 
 ## 第 3 轮
 重新导出后复查第 12、13 页，问题已消除，其余页不变。结论：PASS。deck.md sha256 `778329935d5ec1f9c07a9d5683dad23738830166b17de12f3b4b1ba93adbaefd`，deck.pdf sha256 `0f765f6220355f497047380ca0704576b6b8c7e2e9aecdc63a4ec56d00d7ae43`。
+
+## 第 4 轮（2026-12-31 晚，Gemini 16:9 示意图，Keynote 重新导出后逐页检查）
+
+检查对象：Mac `final_r4` 首次构建（提交 1a53b96）和修正后的 `final_r5` 构建。PDF 拷回 box 后用 poppler 按 72 dpi 逐页导出 PNG。
+
+`final_r4`：`Title Only` 会把副标题画在标题下方（副标题文字约在 y 191 到 249）。16:9 内容图从 y 200 开始，盖住了副标题。封面副标题在 y 249 结束，图从 y 290 开始，封面正常。
+
+修正：`scripts/build_keynote.py` 的 `FULL16_CONTENT_BOX` 改为 `(96, 268, 1728, 716)`，内容页 16:9 图从 y 268 开始，落在副标题下方，底边仍到 y 984。拟合后约为 `(323.6, 268, 1272.9 x 716)`。封面框不变。
+
+`final_r5` 复查 13 页：
+- 封面和第 2、5、6、8 到 13 页：标题和副标题完整可见，副标题与图之间有空隙，没有重叠。
+- 没有残留的占位文字。要点只出现在论文图页（第 3、4、7 页）左侧，16:9 页的要点已移到演讲者备注。
+- 16:9 图在左右边距 96 以内，底边不超过 y 984。左右各 90 px、底部 60 px 没有非白像素。
+- 第 3、4、7 页是真实论文图，与仓库里上一版 `deck.pdf` 的对应页逐像素相同。
+
+结论：PASS。
+
+- `deck.key`（Mac final_r5）: `d693da58f5cac357ce379a81c0157d0af6cf6d71301782f45c096cd91dd6d4bd`
+- `deck.pdf`（Mac final_r5）: `7584068f8c96ffc0259c2a49605abc4c513986c035778bc2ed136322d5680ecc`
+- `deck.md`: `778329935d5ec1f9c07a9d5683dad23738830166b17de12f3b4b1ba93adbaefd`

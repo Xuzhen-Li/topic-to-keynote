@@ -229,7 +229,9 @@ NATIVE_PHOTO_BOX = (960.0, 100.0, 860.0, 880.0)
 # 16:9 full-figure slides. Content slides use Title Only: the native title stays at the top
 # and the figure fills the area below it. The cover uses Title & Bullets so the title and
 # subtitle stay at the top; its bullets are cleared from the canvas and moved to notes.
-FULL16_CONTENT_BOX = (96.0, 200.0, 1728.0, 784.0)   # x 96..1824, y 200..984
+# Title Only shows its subtitle under the title (subtitle text ends near y 249), so the
+# figure starts at y 268, below the subtitle. Starting at y 200 covered the subtitle.
+FULL16_CONTENT_BOX = (96.0, 268.0, 1728.0, 716.0)   # x 96..1824, y 268..984
 FULL16_COVER_BOX = (96.0, 290.0, 1728.0, 694.0)     # x 96..1824, y 290..984, below the subtitle
 
 
@@ -992,8 +994,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     shown = "title + subtitle on slide"
                     moved = "bullets" if s.bullets else "none"
                 else:
-                    shown = "title on slide"
-                    moved = "subtitle + bullets" if s.subtitle and s.bullets else ("subtitle" if s.subtitle else ("bullets" if s.bullets else "none"))
+                    shown = "title + subtitle on slide"
+                    moved = "bullets" if s.bullets else "none"
             elif fig and kind == "square":
                 if s.master == "Title":
                     box = "not placed (Title master)"
