@@ -1,0 +1,27 @@
+# 16:9 figure slide template
+
+The slide below uses the default 16:9 layout. Metadata lines must appear before
+the first content field. To show only a titled 16:9 figure at a larger size,
+change Master to Blank; the native title, subtitle, and bullets then move to
+presenter notes. Write the verified sources before using this template.
+For a declared figure that has not arrived yet, Gate 2 reports a warning.
+
+## Slide 02 - Calibrated loci enter population analysis
+
+- **Master:** Title Only
+- **Figure Slot:** Full-figure 16:9 schematic (16:9, 2688 x 1512 px)
+- **Figure Source:** `figures/slide02.png`
+
+### Subtitle
+Only loci supported by paired long and short reads are retained
+
+### Key Bullets
+- Compare short-read and long-read genotypes on the same samples.
+- Keep the strata that meet the calibration criteria.
+- Carry calibrated loci into the population comparison.
+
+### Footer
+Source: record the verified citation or accession here.
+
+### Speaker Notes
+先通过配对样本确认哪些位点能可靠分型，后面的群体比较只用这些位点。

@@ -30,9 +30,9 @@ All measurements come from the built-in Apple Keynote **Classic White** theme sa
 
 ## Approved custom image-frame exceptions (inside 96 px margins)
 
-Because Keynote locks the aspect ratio of native photo placeholders, two margin-safe custom image slots are permitted on top of the `Title & Bullets` master:
+Because Keynote locks the aspect ratio of native photo placeholders, the following two margin-safe custom image slots are permitted on top of the `Title & Bullets` master. The default 16:9 infographic slot and the optional figure-only `Blank` slot are described below.
 
-1. **Right vertical slot (`3:4`, source `1200 x 1600 px`):** Narrow the native bullet box slightly on the left column and place a newly created vertical image frame on the right, aligned to the `96 px` right margin. Use when a slide has 3 to 4 bullets plus a vertical workflow or mechanism schematic.
+1. **Right vertical slot (`3:4`, source `1200 x 1600 px`):** Narrow the native bullet box slightly on the left column and place a newly created vertical image frame on the right, aligned to the `96 px` right margin. Use when a slide has 2 to 4 bullets plus a vertical paper figure or photo.
 2. **Bottom horizontal slot (`3:1`, source `2400 x 800 px`):** Keep 2 short bullets across the upper text box and place a newly created wide horizontal image frame below them, spanning between the `96 px` left and right margins. Use for timelines, genomic locus tracks, or linear pipelines.
 
 ## Summary of target figure aspect ratios
@@ -58,3 +58,14 @@ The slide title stays at its native master size and position. It is not enlarged
 
 The Mac render on 2026-12-31 showed that `Title Only` displays its subtitle under the title, with the subtitle text ending near y 249. A figure starting at y 200 covered it, so content slides now start at y 268. The cover subtitle ends near y 249 as well, so y 290 stays.
 
+### Optional figure-only layout
+
+The default 16:9 layout repeats the title in the native slide header and inside the figure. For a dense figure that already contains the correct title, declare `- **Master:** Blank` before the first content subheading of that slide.
+
+| Slide | Master | Text on the slide | Figure box | Moved to presenter notes |
+|---|---|---|---|---|
+| Any 16:9 slide explicitly set to `Blank` | `Blank` | Figure only | Inside `x 96..1824`, `y 96..984`; a 16:9 image fits as about `1578.7 x 888` at `(170.7, 96)` | Title, Subtitle, Key Bullets; Footer and Speaker Notes are also kept there |
+
+This is about 24% larger in each dimension than the default content-slide figure. The default layout remains unchanged unless `Blank` is declared. Confirm this optional layout on the first Keynote render.
+
+On `Title, Bullets & Photo`, the title, subtitle, and bullets occupy the left column (`x = 96`, width `768`). Keep English titles to roughly 36 characters because a two-line title can sit very close to the subtitle.

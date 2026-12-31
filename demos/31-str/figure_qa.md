@@ -1,5 +1,7 @@
 # Gate 3 Figure QA Log: demos/31-str
 
+> Current figures: 16:9 schematics generated directly by web Gemini, plus the real paper figures listed in `materials.md`. The opening rounds below are historical records of the earlier square figures. See the latest sections at the end for the current review.
+
 Inspect every figure individually before Keynote layout. Academic standard: real paper figures or script plots first; drawn schematics must use pure white background, flat 2D lines, muted palette, clean sans-serif labels (no dark backgrounds, glow, gradients, 3D, or decorative art), legible text, zero fabricated numbers, exact slot ratio.
 
 All schematics were drawn with Pillow scripts in `figures/src/`. No image-generation model was used. Every file is 1600 x 1600 (1:1), matching the square photo slot. Slide 1 uses the Title master, which does not place a figure; `slide01.png` is still drawn and checked.
@@ -92,4 +94,9 @@ Gemini chat: https://gemini.google.com/app/c8f705ea5ee0a869
 
 Gate 3 result for the new figures: PASS, 13 of 13, with the notes above.
 
-Rebuild pending: the Keynote decks (`deck.pdf`) and the README preview images still show the old square figures and layout. They will be rebuilt in Keynote on the Mac with the new 16:9 layout, and `render_qa.md` will get a new render review after that.
+Both demo decks were subsequently rebuilt on the Mac on 2026-12-31, and the exported PDFs were reviewed in `render_qa.md`.
+
+
+## Follow-up figure review (2027-01-01, CST)
+
+Reviewed the current figures in the exported PDF. Existing images were retained. Pending redraw prompts and conditional replacements for CC BY-NC-ND paper figures are listed in `figures/GEMINI_JOBS.md`. See `review_log.md` for the slide-by-slide findings.
