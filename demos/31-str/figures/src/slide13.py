@@ -8,7 +8,7 @@ def box(x0, y0, x1, y1, text, fill, edge, size=42, bold=False):
     c.text(((x0 + x1) / 2, (y0 + y1) / 2), text, size=size, bold=bold)
 
 # decision 1
-box(380, 60, 1220, 230, "Calibration admits >= 50%\nof loci?", PALE_ORANGE, ORANGE, size=46, bold=True)
+box(380, 60, 1220, 230, "Calibration admits ≥ 50%\nof loci?", PALE_ORANGE, ORANGE, size=46, bold=True)
 c.arrow((600, 230), (380, 360), width=4, head=26)
 c.arrow((1000, 230), (1220, 360), width=4, head=26)
 c.text((430, 290), "Yes", size=40, fill=GREEN, bold=True)
@@ -18,7 +18,7 @@ box(860, 360, 1540, 540, "Long-read-only\nSTR atlas", PALE_GRAY, DGRAY, size=46,
 
 # decision 2
 c.arrow((410, 540), (410, 680), width=4, head=26)
-box(60, 680, 900, 850, "Significant eSTR >= 20?", PALE_ORANGE, ORANGE, size=46, bold=True)
+box(60, 680, 900, 850, "Significant eSTR ≥ 20?", PALE_ORANGE, ORANGE, size=46, bold=True)
 c.arrow((300, 850), (240, 980), width=4, head=26)
 c.arrow((660, 850), (760, 980), width=4, head=26)
 c.text((200, 910), "Yes", size=40, fill=GREEN, bold=True)

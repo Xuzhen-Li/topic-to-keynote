@@ -55,3 +55,13 @@ Notes:
 - Guo 2025 Fig. 5 was cropped from the preprint but not placed: the bioRxiv banner overlaps panel A, and no slide needs it.
 - Paper-figure credits and licences are in the speaker notes of slides 3, 4, 7 and 11, and in `materials.md`.
 - `python3 scripts/build_keynote.py demos/17-inversions/deck.md --check`: 0 errors, 0 warnings; every slide resolves its figure.
+
+## Gate 4 round 1 revisions (2026-12-31)
+
+| Slide | Finding in Keynote render | Action | Current decision |
+|---|---|---|---|
+| 6 | The schematic repeated four WGS accession numbers. | Replaced them with a description of four re-called WGS panels; kept PRJEB123002; changed the inequality to ≥. | PASS |
+| 8, 9, 13 | Figures used ASCII `>=`. | Changed to ≥. | PASS |
+| 11 | Ignatieva 2025 Fig. 9 has many dense tracks. Every panel spans nearly the full width, so cropping one panel would enlarge the text only slightly. | Replaced with an original conceptual schematic, `figures/src/slide11.py`, covering haplotype recombination, relative age, and TAD boundaries. No panel crop was used in this demo. | PASS: white background, flat, labels ≥ 38 px, marked schematic. |
+
+`figures/src/prepare_paper_figures.py` was rerun after removing slide 11 from it, so rerunning the script does not overwrite the new schematic.

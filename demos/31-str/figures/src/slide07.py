@@ -3,10 +3,10 @@ from style import Canvas, BLUE, ORANGE, GREEN, DGRAY, INK, PALE_BLUE, PALE_ORANG
 
 c = Canvas(1600, 1600)
 tiers = [
-    ("Reference", ["PN_T2T", "GCF_030704535.1"], PALE_BLUE, BLUE),
-    ("Paired truth", ["72 paired: PRJNA1021789", "26 paired: PRJNA1219332"], PALE_BLUE, BLUE),
-    ("Clonal long reads", ["24 Pinot noir clones", "PRJEB106155", "9 HiFi: PRJEB100755"], PALE_GREEN, GREEN),
-    ("WGS panels + RNA-seq", ["PRJNA393611, PRJNA994294", "PRJEB95058", "PRJNA1244791, PRJEB107006"], PALE_ORANGE, ORANGE),
+    ("Reference", ["PN_T2T", "Complete reference genome"], PALE_BLUE, BLUE),
+    ("Paired truth", ["72 paired genomes (PRJNA1021789)", "26 additional paired genomes"], PALE_BLUE, BLUE),
+    ("Clonal long reads", ["24 Pinot noir clones", "9 Plastivigne HiFi genomes"], PALE_GREEN, GREEN),
+    ("WGS panels + RNA-seq", ["Three population WGS panels", "Two RNA-seq datasets"], PALE_ORANGE, ORANGE),
 ]
 x_left, box_r = 60, 1000
 top, bh, gap = 60, 300, 40
@@ -33,6 +33,6 @@ c.arrow((bus, (ay0 + ay1) / 2), (ax0, (ay0 + ay1) / 2), fill=DGRAY, width=4, hea
 # excluded
 ey0, ey1 = 1400, 1550
 c.rrect([60, ey0, 1540, ey1], fill=PALE_GRAY, outline=DGRAY, width=4, r=16)
-c.text((100, (ey0 + ey1) / 2), "Excluded: PRJEB123002 (pre-called, MAF >= 0.05)", size=42, anchor="lm")
+c.text((100, (ey0 + ey1) / 2), "Excluded: pre-called dataset (MAF ≥ 0.05)", size=42, anchor="lm")
 c.cross(1450, (ey0 + ey1) / 2, s=30, fill=ORANGE, width=8)
 c.save("slide07.png")

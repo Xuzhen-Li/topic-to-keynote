@@ -4,7 +4,7 @@ from style import Canvas, BLUE, ORANGE, GREEN, DGRAY, INK, PALE_BLUE, PALE_GREEN
 c = Canvas(1600, 1600)
 steps = [
     ("~130 assemblies", PALE_BLUE, BLUE),
-    ("SyRI and minigraph-cactus\ninversions >= 50 kb", PALE_BLUE, BLUE),
+    ("SyRI and minigraph-cactus\ninversions ≥ 50 kb", PALE_BLUE, BLUE),
     ("Remove project 28 HMM-Flagger masks\nand project 29 false flips", PALE_ORANGE, ORANGE),
     ("Long-read spanning breakpoint\nvalidation (BioSample verified)", PALE_GREEN, GREEN),
 ]

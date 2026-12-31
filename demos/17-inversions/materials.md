@@ -19,11 +19,11 @@
 | 4 | Distinct read and assembly signatures separate real inversions from scaffolding and assembly-flip artifacts (filtered via P28 and P29). | Tattini 2015 `doi:10.3389/fbioe.2015.00092`; Project 28 & 29 | real paper figure | `figures/slide04.png`: Tattini et al. 2015, Front Bioeng Biotechnol, Fig. 1 (copy from `vitis-open-directions/figures/verified_20261224/S18_commons_sv_detection_signatures.png`) | CC BY 4.0 | placed |
 | 5 | Three harmonised sample panels from project 08 match distinct population-genetic tasks (`panel_dedup_clone`, `panel_unrelated_2nd`, `panel_single_callset`). | Project 08 README & Project 17 README | schematic | `figures/slide05.png` (to be drawn, journal style) | Original | schematic_ready |
 | 6 | Hard data rule: never merge pre-called `PRJEB123002` (MAF >= 0.05; 429/547 reuse Dong 2023) with re-called WGS panels. | `PRJEB123002`; `PRJNA393611`; `PRJNA994294`; `PRJEB95058`; `PRJNA388292` | schematic | `figures/slide06.png` (to be drawn, journal style) | Original | schematic_ready |
-| 7 | Locked reference and graph backbone: PN_T2T (`uhad061`), grapevine pangenome (`s41588-024-01967-5`), and graph inversion calling (Romain 2026). | PN_T2T `doi:10.1093/hr/uhad061` (`GCF_030704535.1`); Pangenome `doi:10.1038/s41588-024-01967-5`; Romain 2026 `doi:10.1093/nargab/lqag125` | real paper figure | `figures/slide07.png`: Liu et al. 2024, Nat Genet, Fig. 1 (`/workspace/t2k-realfigs/liu2024_fig1.png`) | CC BY-NC-ND 4.0 | placed |
+| 7 | Locked reference and graph backbone: PN_T2T (`uhad061`), grapevine pangenome (`s41588-024-01967-5`), and graph inversion calling (Romain 2026). | Shi 2023, PN_T2T `doi:10.1093/hr/uhad061` (`GCF_030704535.1`); Liu 2024, pangenome `doi:10.1038/s41588-024-01967-5`; Romain 2026 `doi:10.1093/nargab/lqag125` | real paper figure | `figures/slide07.png`: Liu et al. 2024, Nat Genet, Fig. 1 (`/workspace/t2k-realfigs/liu2024_fig1.png`) | CC BY-NC-ND 4.0 | placed |
 | 8 | Step 1 discovers >= 50 kb inversions with SyRI and minigraph-cactus on ~130 assemblies, filters P28/P29 artifacts, and validates breakpoints with long reads. | Project 17 README (AM06, AM18) & `06_project_17.md` | schematic | `figures/slide08.png` (to be drawn, journal style) | Original | schematic_ready |
 | 9 | Step 2 calibrates PanGenie graph genotypes (AM07) on 72 paired genomes (`PRJNA1021789`): requires >= 90% concordance, stops if < 75%. | `PRJNA1021789`; Project 17 README (AM07) & `06_project_17.md` | schematic | `figures/slide09.png` (to be drawn, journal style) | Original | schematic_ready |
 | 10 | Step 3 tests classic three-cluster local PCA (AA/AB/BB), F_ST, and inversion-SNP LD against 1,000 matched same-arm control windows. | Project 17 README & `06_project_17.md` | schematic | `figures/slide10.png` (to be drawn, journal style) | Original | schematic_ready |
-| 11 | Step 4 tests recombination suppression on the project 10 ARG (Ignatieva 2025), estimates relative age (SINGER), and checks 3D TAD boundaries (Peng 2026). | Ignatieva 2025 `doi:10.1093/molbev/msaf190`; Peng 2026 `doi:10.1002/advs.202521838` | real paper figure | `figures/slide11.png`: Ignatieva et al. 2025, MBE, Fig. 9 (10q22.3 inversion, ARG clades and age estimate), from PMC12400028 | CC BY 4.0 | placed |
+| 11 | Step 4 tests recombination suppression on the project 10 ARG (Ignatieva 2025), estimates relative age (SINGER), and checks 3D TAD boundaries (Peng 2026). | Ignatieva 2025 `doi:10.1093/molbev/msaf190`; Peng 2026 `doi:10.1002/advs.202521838` | schematic (replaces paper figure) | `figures/slide11.png`, drawn by `figures/src/slide11.py`. Replaces Ignatieva et al. 2025, MBE, Fig. 9 (CC BY 4.0), whose labels were too small in projection. | Original | drawn |
 | 12 | Single-case discipline: chr2 keeps deletion, cnLOH, and assembly error open; chr11 awaits preregistered read-identity table; coordinates `[待确认]`. | Project 17 README (`[待确认]` coordinates) | schematic | `figures/slide12.png` (to be drawn, journal style) | Original | schematic_ready |
 | 13 | Pre-locked stop rules (>= 80% artifact -> P29 audit; low-MAF -> breakpoint/TAD note), European wild *sylvestris* limitation, and `[待确认]` items. | Project 17 README & `06_project_17.md` | schematic | `figures/slide13.png` (to be drawn, journal style) | Original | schematic_ready |
 
@@ -56,8 +56,22 @@ Schematics were drawn with Pillow scripts in `figures/src/` (one script per figu
 | 8 | `figures/slide08.png` | schematic | Original drawing for this repo (MIT). |
 | 9 | `figures/slide09.png` | schematic | Original drawing for this repo (MIT). |
 | 10 | `figures/slide10.png` | schematic | Original drawing for this repo (MIT). Clusters are schematic, not measured values. |
-| 11 | `figures/slide11.png` | real paper figure | Ignatieva A et al. The length of haplotype blocks and signals of structural variation in reconstructed genealogies. Molecular Biology and Evolution (2025). Fig. 9. doi:10.1093/molbev/msaf190. CC BY 4.0. |
+| 11 | `figures/slide11.png` | schematic | Original drawing for this repo (MIT). Conceptual schematic, no measured data. Replaces Ignatieva A et al. 2025, Molecular Biology and Evolution, Fig. 9 (doi:10.1093/molbev/msaf190; CC BY 4.0), which was too small to read in projection. |
 | 12 | `figures/slide12.png` | schematic | Original drawing for this repo (MIT). Matrix cells give expected patterns, not measurements. |
 | 13 | `figures/slide13.png` | schematic | Original drawing for this repo (MIT). |
 
 Guo et al. 2025 Fig. 5 (preprint CC BY-NC-ND 4.0) was cropped from the preprint page but not placed: the bioRxiv licence banner overlaps the top of panel A, and no slide in the current deck is about that figure. The crop stays outside the repo in `/workspace/t2k-gate3-work/`.
+
+## Identifiers moved off the slides after Gate 4 round 1 (2026-12-31)
+
+Slides now cite papers as author and year. The full DOIs and the accessions removed from the screen are kept here and in the corresponding Speaker Notes.
+
+| Slide | DOIs moved to Speaker Notes | Accessions moved to Speaker Notes |
+|---|---|---|
+| 1 | none | `GCF_030704535.1` (PN_T2T reference) |
+| 2 | Todesco 2020, `doi:10.1038/s41586-020-2467-6`; Zhou 2023, `doi:10.1038/s41467-023-37004-y` | none |
+| 3 | Wang 2026, `doi:10.1038/s41477-026-02442-1`; Khan 2026, `doi:10.1038/s41597-026-06910-3` | `PRJNA1524368` (2.29 Mb supergene project) |
+| 4 | Tattini 2015, `doi:10.3389/fbioe.2015.00092` | none |
+| 6 | none | `PRJNA393611` (population WGS (476)); `PRJNA994294` (population WGS (324)); `PRJEB95058` (population WGS (205)); `PRJNA388292` (population WGS) |
+| 7 | Shi 2023 (PN_T2T), `doi:10.1093/hr/uhad061`; Liu 2024 (grapevine pangenome), `doi:10.1038/s41588-024-01967-5`; Romain 2026, `doi:10.1093/nargab/lqag125` | `GCF_030704535.1` (PN_T2T reference) |
+| 11 | Ignatieva 2025, `doi:10.1093/molbev/msaf190`; Peng 2026, `doi:10.1002/advs.202521838` | none |

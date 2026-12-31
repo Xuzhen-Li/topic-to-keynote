@@ -4,6 +4,7 @@ Each paper figure is kept unmodified and only scaled (LANCZOS) and centred on a
 white 1600 x 1600 canvas, so the file matches the 1:1 photo slot.
 Zhou 2019 Fig. 5 is cropped from the bioRxiv preprint page (CC BY-NC-ND 4.0),
 not from the subscription published article.
+Slide 11 is now an original schematic, drawn by slide11.py.
 Sources and licences are recorded in ../materials.md.
 """
 from pathlib import Path
@@ -17,7 +18,6 @@ SOURCES = {
     "slide03.png": WORK / "zhou2019_fig5_preprint.png",          # Zhou 2019 preprint Fig. 5, CC BY-NC-ND 4.0
     "slide04.png": WORK / "oa" / "tattini_repo.png",             # Tattini 2015 Fig. 1, CC BY 4.0
     "slide07.png": Path("/workspace/t2k-realfigs/liu2024_fig1.png"),  # Liu 2024 Fig. 1, CC BY-NC-ND 4.0
-    "slide11.png": WORK / "oa" / "msaf190f9.jpg",                # Ignatieva 2025 Fig. 9, CC BY 4.0
 }
 
 

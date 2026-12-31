@@ -37,5 +37,5 @@ for i, (lab, col) in enumerate(classes):
 c.rrect([120, 1160, 1480, 1500], fill=PALE_GREEN, outline=GREEN, width=4, r=16)
 c.text((800, 1240), "Calibration gate", size=48, bold=True)
 c.text((800, 1325), "72 paired genomes (PRJNA1021789)", size=42)
-c.text((800, 1410), ">= 90% concordance: pass      < 75%: stop", size=42, fill=DGRAY)
+c.text((800, 1410), "≥ 90% concordance: pass      < 75%: stop", size=42, fill=DGRAY)
 c.save("slide09.png")

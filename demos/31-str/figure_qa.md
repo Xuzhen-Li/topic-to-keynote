@@ -54,3 +54,14 @@ Notes:
 - Smallest text drawn by the scripts is 32 px on a 1600 px canvas.
 - Paper-figure credits and licences are in the speaker notes of slides 5, 6 and 9, and in `materials.md`.
 - `python3 scripts/build_keynote.py demos/31-str/deck.md --check`: 0 errors, 0 warnings; every slide resolves its figure.
+
+## Gate 4 round 1 revisions (2026-12-31)
+
+| Slide | Finding in Keynote render | Action | Current decision |
+|---|---|---|---|
+| 5 | Cipriani 2008 Fig. 2 panel C was too small to read when projected. | Cropped panel B only (SSR VVS2, an established cultivar identity marker) from source pixels (8, 226, 586, 440) and enlarged it to the full width. Cropping a panel does not alter the content of the figure. Attribution remains CC BY 2.0. | PASS: allele labels and marker name are readable. |
+| 7 | The schematic repeated eleven data accessions. | Kept PRJNA1021789 and replaced the other accessions with descriptions; changed the inequality to ≥. | PASS |
+| 9 | Verbiest 2025 Fig. 4 is a single connected matrix workflow with small labels. Cropping one part would break the workflow, and the original figure does not show the calibration thresholds. | Replaced with an original schematic, `figures/src/slide09.py`, showing long-read truth, short-read calls, and the calibration gate. | PASS: white background, flat, labels ≥ 38 px, no invented data. |
+| 13 | Figure used ASCII `>=`. | Changed to ≥. | PASS |
+
+`figures/src/prepare_paper_figures.py` was rerun after removing slide 9 from it, so rerunning the script does not overwrite the new schematic.

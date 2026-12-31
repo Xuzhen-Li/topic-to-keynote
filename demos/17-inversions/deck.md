@@ -8,13 +8,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Megabase-scale inversions suppress heterozygote recombination and lock coadapted alleles.
-- Existing grapevine SV catalogues count assembly calls without filtering flip artifacts.
-- Graph genotyping and ARG tests resolve inversion frequency, age, and maintenance.
+- Megabase-scale inversions suppress recombination in heterozygotes and keep coadapted alleles together.
+- Existing grapevine catalogues count inversions between assemblies without filtering out assembly flips.
+- Graph genotyping and ancestral recombination graphs let us ask how common inversions are and how they persist.
 
-**Footer / Boundary:** Reference: GCF_030704535.1; public data only; each inversion treated as one locus.
+**Footer / Boundary:** Reference: PN_T2T; public data only; each inversion treated as one locus.
 
-**Speaker Notes:** 大家好，今天汇报葡萄群体大片段染色体倒位的研究方案。兆碱基尺度的大倒位在杂合个体里能压制局部重组，把一组共适应等位基因锁在一起。葡萄里最近已经有人在组装序列间数过倒位，但既没扣掉组装翻转假阳性，也没在千人群体里分型和验证重组抑制。我们这套方案先做严格去伪，再用泛基因组图分型，结合祖先重组图把葡萄大倒位的频率、年龄和维持机制讲清楚。
+**Speaker Notes:** 大家好，今天汇报葡萄群体大片段染色体倒位的研究方案。兆碱基尺度的大倒位在杂合个体里能压制局部重组，把一组共适应等位基因锁在一起。葡萄里最近已经有人在组装序列间数过倒位，但既没扣掉组装翻转假阳性，也没在千人群体里分型和验证重组抑制。我们这套方案先做严格去伪，再用泛基因组图分型，结合祖先重组图把葡萄大倒位的频率、年龄和维持机制讲清楚。 补充数据编号：PN_T2T reference GCF_030704535.1。
 
 ## Slide 2 - Cross-species benchmarks: sunflower and rice
 
@@ -22,13 +22,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Todesco 2020 (doi:10.1038/s41586-020-2467-6) mapped 37 non-recombining blocks in 1,506 sunflowers.
-- Zhou 2023 (doi:10.1038/s41467-023-37004-y) indexed 1,769 inversions across 73 rice assemblies.
-- Both pair assembly discovery with population genotyping, LD suppression, and local PCA.
+- Todesco 2020 found 37 large haplotype blocks that rarely recombine among 1,506 sunflowers.
+- In rice, Zhou 2023 compared 73 genome assemblies and catalogued 1,769 inversions.
+- Both studies then genotyped populations and checked linkage disequilibrium and local PCA for each inversion.
 
 **Footer / Boundary:** Cross-species benchmarks frame our analysis; all grapevine metrics are ours to compute.
 
-**Speaker Notes:** 在动手之前，我们先拿两篇植物标杆工作定好验收标准。野生向日葵里，Todesco 2020 在 1,506 份群体中锁定了 37 个不重组单倍型块，证明大倒位可以充当生态适应超基因；亚洲稻里，Zhou 2023 用 73 份组装建出 1,769 个非冗余倒位索引，把断点重复、LD 升高和基因表达串成一条线。这两篇共同说明：只数组装里的倒位远远不够，必须把群体分型、局部 PCA 和重组抑制一起坐实。
+**Speaker Notes:** 在动手之前，我们先拿两篇植物标杆工作定好验收标准。野生向日葵里，Todesco 2020 在 1,506 份群体中锁定了 37 个不重组单倍型块，证明大倒位可以充当生态适应超基因；亚洲稻里，Zhou 2023 用 73 份组装建出 1,769 个非冗余倒位索引，把断点重复、LD 升高和基因表达串成一条线。这两篇共同说明：只数组装里的倒位远远不够，必须把群体分型、局部 PCA 和重组抑制一起坐实。 References: Todesco 2020, doi:10.1038/s41586-020-2467-6; Zhou 2023, doi:10.1038/s41467-023-37004-y.
 
 ## Slide 3 - Overlap audit and project reframing
 
@@ -36,13 +36,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Wang 2026 (doi:10.1038/s41477-026-02442-1) counted SyRI inversions across 24 Vitis species.
-- Khan 2026 (doi:10.1038/s41597-026-06910-3) reported Mb-scale inversions in Cabernet Sauvignon.
-- PRJNA1524368 targets a 2.29 Mb supergene; this study measures genome-wide frequency and age.
+- Wang 2026 used SyRI to count inversions among assemblies of 24 Vitis species.
+- Khan 2026 described Mb-scale inversions in Cabernet Sauvignon; another project studies a 2.29 Mb supergene.
+- We go further and measure how frequent inversions are across the genome and how old they are.
 
 **Footer / Boundary:** Audit date: 2026-12-28; rerun overlap check before execution; preprints provisional.
 
-**Speaker Notes:** 2026 年 12 月 28 日的撞车复查帮我们把研究定位切得很准。Wang 2026 用 SyRI 统计了 24 个葡萄属物种组装间的结构变异，Khan 2026 报道了赤霞珠里的兆碱基倒位，PRJNA1524368 则聚焦单个 2.29 Mb 的倒位超基因。既然「组装目录」已经有人写了，我们就果断转向他们没做的三件事：先清掉组装翻转伪影，再在群体里测频率和分化，最后检验重组抑制与相对年龄。 Figure credit: Zhou et al. 2019, Nature Plants 5:965-979, Fig. 5, from bioRxiv preprint 10.1101/508119 v2, CC BY-NC-ND 4.0.
+**Speaker Notes:** 2026 年 12 月 28 日的撞车复查帮我们把研究定位切得很准。Wang 2026 用 SyRI 统计了 24 个葡萄属物种组装间的结构变异，Khan 2026 报道了赤霞珠里的兆碱基倒位，PRJNA1524368 则聚焦单个 2.29 Mb 的倒位超基因。既然「组装目录」已经有人写了，我们就果断转向他们没做的三件事：先清掉组装翻转伪影，再在群体里测频率和分化，最后检验重组抑制与相对年龄。 Figure credit: Zhou et al. 2019, Nature Plants 5:965-979, Fig. 5, from bioRxiv preprint 10.1101/508119 v2, CC BY-NC-ND 4.0. References: Wang 2026, doi:10.1038/s41477-026-02442-1; Khan 2026, doi:10.1038/s41597-026-06910-3.
 
 ## Slide 4 - SV detection signatures and artifact risk
 
@@ -50,13 +50,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Read pairs, split reads, and assemblies leave distinct inversion signatures (Tattini 2015).
-- Unfiltered SyRI calls mix real inversions with scaffolding and assembly-flip artifacts.
-- Project 28 HMM-Flagger masks and project 29 same-genotype audits remove false flips first.
+- Tattini 2015 showed that read pairs, split reads, and assemblies each reveal inversions in a distinct way.
+- Raw SyRI calls mix real inversions with errors from scaffolding and flipped assemblies.
+- Before any population analysis, projects 28 and 29 remove error-prone regions and false flips.
 
-**Footer / Boundary:** Tattini 2015 (doi:10.3389/fbioe.2015.00092, CC BY 4.0); filtered candidates only.
+**Footer / Boundary:** Tattini 2015 (CC BY 4.0); filtered candidates only.
 
-**Speaker Notes:** 为什么不能直接拿 SyRI 报出来的倒位往下做？从 Tattini 2015 这张经典的信号图可以看到，双端读长方向异常、跨断点裂解读长和从头组装各自有对应的倒位信号，但在高杂合植物基因组里，脚手架拼装翻转非常容易伪装成大倒位。所以我们在进群体之前，必须先扣掉课题 28 的 HMM-Flagger 错误掩膜，再用课题 29 的同基因型比对把假翻转全部筛出去。 Figure credit: Tattini et al. 2015, Frontiers in Bioengineering and Biotechnology 3:92, Fig. 1, CC BY 4.0.
+**Speaker Notes:** 为什么不能直接拿 SyRI 报出来的倒位往下做？从 Tattini 2015 这张经典的信号图可以看到，双端读长方向异常、跨断点裂解读长和从头组装各自有对应的倒位信号，但在高杂合植物基因组里，脚手架拼装翻转非常容易伪装成大倒位。所以我们在进群体之前，必须先扣掉课题 28 的 HMM-Flagger 错误掩膜，再用课题 29 的同基因型比对把假翻转全部筛出去。 Figure credit: Tattini et al. 2015, Frontiers in Bioengineering and Biotechnology 3:92, Fig. 1, CC BY 4.0. References: Tattini 2015, doi:10.3389/fbioe.2015.00092.
 
 ## Slide 5 - Harmonised sample panels from project 08
 
@@ -64,9 +64,9 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- panel_dedup_clone removes clonal duplicates using KING kinship < 0.354.
-- panel_unrelated_2nd (KING < 0.0884) is the primary panel for SFS, LD, and selection.
-- panel_single_callset re-calls variants from raw reads with one unified pipeline.
+- First, we remove duplicate clones by retaining samples with KING kinship < 0.354.
+- For frequency spectra, linkage disequilibrium, and selection, we use the stricter KING cutoff of < 0.0884.
+- A third panel recalls variants from raw reads with one pipeline, so all samples are genotyped alike.
 
 **Footer / Boundary:** Sample panels inherited from project 08; clones removed before population stats.
 
@@ -78,9 +78,9 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- PRJEB123002 is filtered at MAF >= 0.05 and reuses Dong 2023 reads for 429 of 547 accessions.
-- Never merge PRJEB123002 with re-called WGS for SFS, rare-variant, load, STR, or CNV work.
-- Population WGS draws from PRJNA393611, PRJNA994294, PRJEB95058, and PRJNA388292.
+- The pre-called PRJEB123002 set kept only MAF ≥ 0.05, and 429 of its 547 accessions reuse Dong 2023 reads.
+- We never merge this set with re-called data for frequency spectra, rare variants, load, STRs, or CNVs.
+- Our population calls come from four WGS panels, each re-called from the original reads.
 
 **Footer / Boundary:** Pre-called and re-called datasets stay strictly separate from start to finish.
 
@@ -92,13 +92,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Align assemblies to PN_T2T (GCF_030704535.1; doi:10.1093/hr/uhad061).
-- Build graph genotypes on the grapevine pangenome (doi:10.1038/s41588-024-01967-5).
-- Follow Romain 2026 (doi:10.1093/nargab/lqag125) for graph-based inversion detection.
+- We align every assembly to PN_T2T, the complete grapevine reference published by Shi 2023.
+- We build graph genotypes on the grapevine pangenome of Liu 2024.
+- To detect inversions in the graph, we follow the method of Romain 2026.
 
 **Footer / Boundary:** Public references and locked tool versions only.
 
-**Speaker Notes:** 参考骨架和核心工具在开跑前全部锁死。所有组装比对统一落到 PN_T2T（GCF_030704535.1）上；泛基因组图构建依托已发表的葡萄泛基因组框架；基于图的倒位检测与表征遵循 Romain 2026 的方法规范。生产阶段全部在项目目录内锁定工具版本，不裸调外部脚本。 Figure credit: Liu et al. 2024, Nature Genetics 56:2804-2814, Fig. 1, CC BY-NC-ND 4.0.
+**Speaker Notes:** 参考骨架和核心工具在开跑前全部锁死。所有组装比对统一落到 PN_T2T（GCF_030704535.1）上；泛基因组图构建依托已发表的葡萄泛基因组框架；基于图的倒位检测与表征遵循 Romain 2026 的方法规范。生产阶段全部在项目目录内锁定工具版本，不裸调外部脚本。 Figure credit: Liu et al. 2024, Nature Genetics 56:2804-2814, Fig. 1, CC BY-NC-ND 4.0. References: Shi 2023 (PN_T2T), doi:10.1093/hr/uhad061; Liu 2024 (grapevine pangenome), doi:10.1038/s41588-024-01967-5; Romain 2026, doi:10.1093/nargab/lqag125.
 
 ## Slide 8 - Step 1: dual-caller discovery and breakpoint validation
 
@@ -106,9 +106,9 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Call >= 50 kb inversions with SyRI and minigraph-cactus on ~130 assemblies (AM06).
-- Subtract project 28 error masks and project 29 same-genotype false flips.
-- Validate every candidate breakpoint with spanning long reads (AM18); verify BioSample IDs.
+- We run SyRI and minigraph-cactus on about 130 assemblies and keep inversions of ≥ 50 kb that both find.
+- From these we subtract assembly-error regions and false flips detected between samples of the same genotype.
+- A breakpoint survives only if long reads span it and the sample identity matches.
 
 **Footer / Boundary:** Never assume a long-read run carries the reference genotype if its BioSample differs.
 
@@ -120,13 +120,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Calibrate PanGenie graph genotypes (AM07) on 72 paired genomes (PRJNA1021789).
-- Require >= 90% long-versus-short concordance on polymorphic inversions (MAF >= 0.05).
-- Classify deduplicated samples as AA, AB, BB, or undetermined; stop if concordance < 75%.
+- We calibrate PanGenie graph genotypes on 72 genomes sequenced with both long and short reads (PRJNA1021789).
+- For common inversions (MAF ≥ 0.05), we expect short and long reads to agree in ≥ 90% of cases.
+- Each sample is called AA, AB, BB, or undetermined, and we stop if concordance falls below 75%.
 
 **Footer / Boundary:** Clones removed before population genotyping; stop rule locked prior to pilot.
 
-**Speaker Notes:** 第二步在把分型推向千人短读长群体之前，先过 72 对配对长短读长的校准关。我们在 PRJNA1021789 上考核 PanGenie 的断点图分型准确率：多态大倒位（MAF >= 0.05）的长短读长一致性必须达到 90% 以上才放行，并把去重个体分到 AA、AB、BB 或无法判定四类。如果短读长断点分型一致性普遍掉到 75% 以下，就立刻止损，不硬做群体频率叙事。
+**Speaker Notes:** 第二步在把分型推向千人短读长群体之前，先过 72 对配对长短读长的校准关。我们在 PRJNA1021789 上考核 PanGenie 的断点图分型准确率：多态大倒位（MAF ≥ 0.05）的长短读长一致性必须达到 90% 以上才放行，并把去重个体分到 AA、AB、BB 或无法判定四类。如果短读长断点分型一致性普遍掉到 75% 以下，就立刻止损，不硬做群体频率叙事。
 
 ## Slide 10 - Step 3: frequency, local PCA, and matched controls
 
@@ -134,13 +134,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Check classic three-cluster local PCA (AA, AB, BB) inside each polymorphic inversion.
-- Measure arrangement frequency, F_ST, and inversion-SNP LD in panel_unrelated_2nd.
-- Compare against 1,000 matched non-inverted windows on the same arm (p < 0.01).
+- Inside each polymorphic inversion, we look for three local PCA clusters representing AA, AB, and BB.
+- In the unrelated panel, we measure how frequent each arrangement is, its FST, and its linkage to nearby SNPs.
+- We then compare the inversion with 1,000 matched non-inverted windows on the same chromosome arm (p < 0.01).
 
 **Footer / Boundary:** Matched controls preserve chromosome arm, GC content, repeat density, and background recombination.
 
-**Speaker Notes:** 第三步在主面板 panel_unrelated_2nd 里检验群体分化和局部重组抑制。每个真倒位都当作一个独立位点，先看倒位内部的局部 PCA 能不能分出经典的 AA、AB、BB 三个单倍型簇，再算不同排布间的频率、F_ST 和连锁不平衡 r 方。为了防止基因组背景混杂，每个倒位都和同一染色体臂上、GC 含量、重复密度及背景重组率匹配的 1,000 个非倒位窗口做置换比较，经验 p 值小于 0.01 才算显著。
+**Speaker Notes:** 第三步在主面板 panel_unrelated_2nd 里检验群体分化和局部重组抑制。每个真倒位都当作一个独立位点，先看倒位内部的局部 PCA 能不能分出经典的 AA、AB、BB 三个单倍型簇，再算不同排布间的频率、FST 和连锁不平衡 r 方。为了防止基因组背景混杂，每个倒位都和同一染色体臂上、GC 含量、重复密度及背景重组率匹配的 1,000 个非倒位窗口做置换比较，经验 p 值小于 0.01 才算显著。
 
 ## Slide 11 - Step 4: recombination suppression, age, and 3D context
 
@@ -148,13 +148,13 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Test recombination suppression on the project 10 ARG following Ignatieva 2025 (MBE).
-- Estimate relative inversion age with SINGER; validate all ARG candidates by long reads.
-- Test breakpoint inverted repeats and TAD boundary distance using Peng 2026 (Adv Sci).
+- Following Ignatieva 2025, we test for suppressed recombination using the ancestral recombination graph.
+- SINGER estimates the relative age of each inversion, and long reads must confirm every candidate.
+- We also check breakpoints for inverted repeats and measure their distance to TAD boundaries from Peng 2026.
 
-**Footer / Boundary:** Ignatieva 2025 (doi:10.1093/molbev/msaf190); Peng 2026 (doi:10.1002/advs.202521838).
+**Footer / Boundary:** Ignatieva 2025; Peng 2026.
 
-**Speaker Notes:** 第四步往机制和演化时间纵深推进。我们接入课题 10 构建的祖先重组图，按 Ignatieva 2025 的思路用长单倍型块检验重组抑制，并用 SINGER 估算倒位单倍型的相对年龄；任何从 ARG 挑出来的候选区段，仍然必须回过头做长读长断点验证。同时，我们会检验断点前后 5 kb 的反向重复富集情况，并结合 Peng 2026 的葡萄三维基因组，看看真倒位断点是不是系统性避开了 TAD 边界。 Figure credit: Ignatieva et al. 2025, Molecular Biology and Evolution, Fig. 9, CC BY 4.0.
+**Speaker Notes:** 第四步往机制和演化时间纵深推进。我们接入课题 10 构建的祖先重组图，按 Ignatieva 2025 的思路用长单倍型块检验重组抑制，并用 SINGER 估算倒位单倍型的相对年龄；任何从 ARG 挑出来的候选区段，仍然必须回过头做长读长断点验证。同时，我们会检验断点前后 5 kb 的反向重复富集情况，并结合 Peng 2026 的葡萄三维基因组，看看真倒位断点是不是系统性避开了 TAD 边界。 Figure: original schematic of recombination, age, and TAD tests. References: Ignatieva 2025, doi:10.1093/molbev/msaf190; Peng 2026, doi:10.1002/advs.202521838.
 
 ## Slide 12 - Single-case discipline: chr2 and chr11
 
@@ -162,9 +162,9 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Chr2 PN_T2T vs cultivar case keeps three causes open: deletion, cnLOH, or assembly error.
-- Chr11 candidate waits on the preregistered read-identity decision table.
-- Exact genomic coordinates for both cases remain marked [待确认] until locked.
+- The chr2 difference between PN_T2T and a cultivar could still be a deletion, cnLOH, or an assembly error.
+- For the chr11 candidate, we will decide among explanations using our preregistered table of read identities.
+- Until both cases are locked, their exact coordinates stay marked [待确认].
 
 **Footer / Boundary:** No single explanation assumed before spanning-read and depth validation.
 
@@ -176,9 +176,9 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Key Bullets:**
 
-- Pivot to an artifact audit if >= 80% of candidates fail same-genotype validation.
-- European wild sylvestris lacks T2T assemblies; its frequencies rely on short-read breakpoints.
-- Unknown chr11 coordinates and CLR threshold citation stay marked [待确认] until verified.
+- If ≥ 80% of candidates fail validation within the same genotype, we switch to an audit of assembly artifacts.
+- European wild sylvestris has no T2T assembly yet, so its inversion frequencies rely on short reads.
+- The chr11 coordinates and the citation for the CLR threshold remain [待确认] until we verify them.
 
 **Footer / Boundary:** Scope ends at validated inversions, population frequency/LD, ARG suppression, and TAD breakpoint audit.
 
