@@ -1,6 +1,6 @@
 # Gemini figure jobs: demos/17-inversions
 
-Status: slide 9 replaced on 2027-01-01 after visual QA. Slide 11 is still pending a corrected redraw. Slides 3 and 7 remain conditional.
+Status: slides 9 and 11 replaced on 2027-01-01 after visual QA. Slides 3 and 7 remain conditional.
 
 Use web Gemini in image mode, one prompt per image. For the first image, attach an existing Gemini figure from this demo only as a style reference, and use the same chat for the rest of the deck.
 
@@ -34,7 +34,7 @@ Bottom: Pass: concordance ≥ 90% | Stop: concordance < 75%
 
 ## Slide 11: `slide11.png`
 
-Status: **pending**. 左栏和右栏文字重复，断点附近的反向重复看起来像普通箭头，信息不够集中。
+Status: **replaced** on 2027-01-01 with the corrected redraw. Inside the inversion, the lower haplotype is the reverse of the upper one, and the arrows point in opposite directions. Previous reason: 左栏和右栏文字重复，断点附近的反向重复看起来像普通箭头，信息不够集中。
 
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。

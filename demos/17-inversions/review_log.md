@@ -56,3 +56,9 @@ Remaining ① blockers: 0. The marked scientific unknowns still require confirma
 | 9 | Replaced with a Gemini candidate that passed visual QA. Slide text was not changed. The 75% to 90% action remains [待确认]. |
 | 11 | Not replaced. The candidate did not show the inversion on one haplotype. |
 | 3, 7 | Paper figures unchanged, waiting for Jason. |
+
+## Slide 11 figure replacement (2027-01-01, CST)
+
+| Slide | Note |
+|---|---|
+| 11 | Replaced with the corrected Gemini redraw. The inversion is now visible as a reversed haplotype. Slide text was not changed. |
