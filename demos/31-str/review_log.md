@@ -19,3 +19,16 @@ Three mandatory review rounds across three independent perspectives: Scientific 
 - **Rounds completed:** 3 (all 3 perspectives in every round)
 - **Remaining ① blockers:** 0
 - **Status:** PASS (ready for Gate 3 Figure QA)
+
+
+## Follow-up review (2027-01-01, CST)
+
+Reviewer: Grok Bot executor. Round 1 of this follow-up read all 13 slides and their speaker notes and inspected the exported PDF. Round 2 compared the findings with the material dossier and figure records. The deck text, figures, and exported PDF were not changed, so the previously reviewed PDF still matches this deck. The suggestions below are pending the next Mac build.
+
+| Slide | Finding | Disposition |
+|---|---|---|
+| 5, 6 | The English titles wrap onto two lines in the 768 px left column; on slide 6 the title is very close to the subtitle. | Suggested shorter titles for the next Keynote build: slide 5, `STR studies in grapevine`; slide 6, `STR benchmarks in three crops`. |
+| 5, 6 | The paper-figure credits are only in presenter notes. | Add `Cipriani 2008, Fig. 2B` and `Zhang 2025, Fig. 2` to the respective visible subtitles at the next rebuild, or otherwise show the credit on the projected slide. |
+| 3 | The three-stage design introduces catalogue, calibration, and comparison; slides 8 to 13 expand these into five steps. | Mention this correspondence in the speaker notes at the next revision if the audience is likely to find the numbering confusing. |
+| 6 | The Zhang 2025 figure is recorded as CC BY-NC-ND 4.0. | Left unchanged pending an owner decision. A conditional replacement prompt is in `figures/GEMINI_JOBS.md`. |
+| 9, 10, 11 | Slide 9 repeats labels; slide 10 draws unmeasured distribution curves; slide 11 draws unmeasured ancestry-like bars. | Queued redraw prompts in `figures/GEMINI_JOBS.md`. Existing images remain in use until replacements pass QA. |

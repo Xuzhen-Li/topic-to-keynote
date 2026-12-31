@@ -66,12 +66,13 @@ topic-to-keynote/
 ├── README.md                 this file
 ├── USAGE.md / USAGE.zh.md    how to run the four gates, English and Chinese
 ├── skill/SKILL.md            the gated agent skill
-├── templates/                one-slide script template and Classic White master geometry
+├── templates/                slide script templates and Classic White master geometry
 ├── scripts/                  Markdown to Keynote validator and builder
+├── tests/                    cross-platform regression tests
 ├── demos/                    worked examples (31-str, 17-inversions) with 4 gate files each
 └── docs/DESIGN_NOTES.md      why these rules exist
 ```
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Code and original material are released under MIT. See [LICENSE](LICENSE). Third-party paper figures retain the licences recorded in each demo's `materials.md`; some existing demo figures are CC BY-NC-ND 4.0.

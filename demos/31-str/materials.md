@@ -1,5 +1,7 @@
 # Gate 1 Material Dossier: Genome-Wide STR Variation in Grapevine (Project 31)
 
+> Current figure record: see the section `Gate 3 figure record (2026-12-31)` below. The per-slide table and initial drawing briefs preserve the original Gate 1 plan, including some obsolete ratios and preparation notes. Current generation prompts are in `figures/PROMPTS.md`; pending redraws are in `figures/GEMINI_JOBS.md`.
+
 ## Run Metadata
 - **Occasion:** Project proposal (open research direction 31)
 - **Audience:** Plant genomics and evolutionary biology researchers

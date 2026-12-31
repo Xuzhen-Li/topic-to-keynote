@@ -54,3 +54,33 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
 - `deck.key`（Mac final_r5）: `664cf97cbd753ea4efac90ff39a971b6cf4d90265a96acf456bef4bfcdaa9ba5`
 - `deck.pdf`（Mac final_r5）: `2c7ffc9d33ace928edfe74bd8cb42d2091cedfd18174cac3eda6b8cdc4c2d695`
 - `deck.md`: `a720b675aba097a5560375e6170c6527d64dc69f56b5378ee543cff96f91e40c`
+
+
+## 第 5 轮（2027-01-01，box 上复查现有 PDF）
+
+复查对象为仓库中现有的 13 页 PDF，未重新构建。文稿、图片和 PDF 均未改动。复查发现：16:9 图与页面标题重复，图宽约为画布的三分之二；部分论文图页的英文标题折成两行，靠近副标题；论文图出处只在演讲者备注中。详细建议见 `review_log.md` 的 2027-01-01 复查记录。以上为保留的改进项，不改变上一轮对重叠和导出结果的记录。
+
+下方清单记录本次复查时的文稿、全部配图和 PDF。可用 `python3 scripts/build_keynote.py demos/31-str/deck.md --verify-manifest demos/31-str/render_qa.md` 核对。
+
+```json delivery-manifest
+{
+  "version": 1,
+  "files": {
+    "deck.md": "a720b675aba097a5560375e6170c6527d64dc69f56b5378ee543cff96f91e40c",
+    "figures/slide01.png": "867c1e207c0c9ac1a3be484baaf0ac109e706c9c9a2dc2e306487b73f63acd90",
+    "figures/slide02.png": "65b050e6ac819b897bf9cbfcc93105973bbfa55383f7c114d182195d58e5dc3e",
+    "figures/slide03.png": "05f43af282343a74880a67ae2eae6b5930076c2d3610d9f5cd99d4327e067d68",
+    "figures/slide04.png": "28560ca62ad9631db50b06340d6159165b5452bc6158ed7ff8e38653688e3057",
+    "figures/slide05.png": "ccfa5cdf400447a8866c69b25fa3f7b5e7176cd2bf403dac547c2c8503fe10e6",
+    "figures/slide06.png": "1751fb1ae9a3852ce7c44a53fbc1012478ff861a9ec45c07191cbc5defc5fe01",
+    "figures/slide07.png": "e75dd65319b3384de5682028f5407ca4551beb39bf0e0a83610e79d4cb871cdf",
+    "figures/slide08.png": "cd3780c9b788b89a5f5a8d5904d5cfcadb199c249d2248d5534cdf16f305b830",
+    "figures/slide09.png": "bdfc365bca7ee47dd391838a1735de3e928e2931695c4af9745aab96e81ffbdf",
+    "figures/slide10.png": "4fb984f2b7bf09f448fb9c8fb325c117f0ea7e5d395ea75ac9c50cfac8da339d",
+    "figures/slide11.png": "1500a29dfa5788003180fa2491115ef119da614fa319054ce234c3526a950788",
+    "figures/slide12.png": "0fc017fa127fa43527233d1c941e3c6a91fe21c73a870d3139a72540d5457140",
+    "figures/slide13.png": "23cef91416afeaf20bd382695d6d83cb90e4936ab4f7e8f668dddf02c56f45b4",
+    "deck.pdf": "2c7ffc9d33ace928edfe74bd8cb42d2091cedfd18174cac3eda6b8cdc4c2d695"
+  }
+}
+```

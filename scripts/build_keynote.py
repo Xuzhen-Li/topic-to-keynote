@@ -233,11 +233,17 @@ NATIVE_PHOTO_BOX = (960.0, 100.0, 860.0, 880.0)
 # figure starts at y 268, below the subtitle. Starting at y 200 covered the subtitle.
 FULL16_CONTENT_BOX = (96.0, 268.0, 1728.0, 716.0)   # x 96..1824, y 268..984
 FULL16_COVER_BOX = (96.0, 290.0, 1728.0, 694.0)     # x 96..1824, y 290..984, below the subtitle
+# Optional figure-only layout: the author explicitly selects Blank and the image carries its
+# own title. All four safe margins are 96 px; the native slide text moves to presenter notes.
+FULL16_BLANK_BOX = (96.0, 96.0, 1728.0, 888.0)
 
 
-def planned_figure_frame(kind: str, path: Optional[Path], slide_index: int = 0) -> Optional[Dict[str, float]]:
+def planned_figure_frame(kind: str, path: Optional[Path], slide_index: int = 0, master: str = "") -> Optional[Dict[str, float]]:
     if path and kind == "full16":
-        box = FULL16_COVER_BOX if slide_index == 1 else FULL16_CONTENT_BOX
+        if master == "Blank":
+            box = FULL16_BLANK_BOX
+        else:
+            box = FULL16_COVER_BOX if slide_index == 1 else FULL16_CONTENT_BOX
         size = image_pixel_size(path)
         iw, ih = size if size else (16.0, 9.0)
         x, y, w, h = fit_in_box(float(iw), float(ih), *box)
@@ -342,6 +348,11 @@ def parse_deck_md(path: Path, figures_dir: Optional[Path] = None) -> List[Slide]
             cur_idx = int(m.group(1))
             cur_inline_title = (m.group(2) or "").strip()
             cur_lines = []
+        elif cur_idx is not None and re.match(r"^##\s+", line.strip()):
+            # A new level-2 section ends the previous slide. Malformed slide headings
+            # are reported by structural_checks(); other sections are not slide text.
+            chunks.append((cur_idx, cur_inline_title, cur_lines))
+            cur_idx = None
         elif cur_idx is not None:
             if line.strip() == "---":
                 continue
@@ -388,7 +399,9 @@ def parse_deck_md(path: Path, figures_dir: Optional[Path] = None) -> List[Slide]
                 elif m_key == "figure slot":
                     slide.figure_slot = "" if m_val.lower() == "none" else m_val
                 elif m_key == "figure source":
-                    slide.figure_source = m_val.strip(chr(96))
+                    quoted = re.match(r"^`([^`]+)`(?:\s.*)?$", m_val)
+                    value = quoted.group(1).strip() if quoted else m_val.strip(chr(96))
+                    slide.figure_source = "" if value.lower() == "none" else value
                 continue
 
             mh = h3_field_re.match(stripped)
@@ -441,22 +454,126 @@ def extract_identifiers(text: str) -> Dict[str, List[str]]:
     return found
 
 
+AI_FILLER_RE = re.compile(
+    r"\b(?:leverag(?:e|es|ed|ing)|empowers?|empowering|seamless(?:ly)?|robust|"
+    r"comprehensive|cutting-edge|unlock(?:s|ed|ing)?|streamlin(?:e|es|ed|ing)|"
+    r"one-stop|effortlessly|paradigm shift)\b",
+    re.IGNORECASE,
+)
+META_RE = re.compile(
+    r"\b(?:this talk|this presentation|in this presentation|worked demo|nothing invented)\b"
+    r"|^(?:今天汇报|本次汇报|本报告)",
+    re.IGNORECASE,
+)
+
+
+def structural_checks(deck_path: Path) -> List[str]:
+    errors: List[str] = []
+    valid = re.compile(r"^##\s+Slide\s+(\d+)(?:\s*[-:]\s*(.*))?$", re.IGNORECASE)
+    for n, line in enumerate(deck_path.read_text(encoding="utf-8").splitlines(), start=1):
+        s = line.strip()
+        if re.match(r"^#{1,6}\s*Slide\b", s, re.IGNORECASE) and not valid.match(s):
+            errors.append(
+                f"Line {n}: unrecognized slide heading {s!r}; use '## Slide N - Title' or '## Slide N'"
+            )
+    return errors
+
+
 def check_deck(
     deck_path: Path,
     slides: List[Slide],
-    min_bullets: int = 3,
-    max_bullets: int = 5,
+    min_bullets: int = 2,
+    max_bullets: int = 4,
     max_bullet_chars: int = 110,
+    figures_dir: Optional[Path] = None,
+    require_figures: bool = False,
 ) -> Tuple[List[str], List[str]]:
     errors: List[str] = []
     warnings: List[str] = []
 
+    errors.extend(structural_checks(deck_path))
     if not slides:
         errors.append("No '## Slide N' sections found.")
         return errors, warnings
 
-    for s in slides:
+    seen: Dict[int, int] = {}
+    for position, s in enumerate(slides, start=1):
         tag = f"Slide {s.index:02d}"
+        if s.index in seen:
+            errors.append(f"{tag}: duplicate slide number (positions {seen[s.index]} and {position})")
+        else:
+            seen[s.index] = position
+        if s.index != position:
+            warnings.append(
+                f"{tag}: slide is at position {position}; number slides consecutively from 1"
+            )
+
+        fig, kind = resolve_figure(s, deck_path, figures_dir)
+        if s.figure_source:
+            src = Path(s.figure_source)
+            candidates = [src if src.is_absolute() else deck_path.parent / src]
+            if figures_dir:
+                candidates.append(figures_dir / src.name)
+            if not any(c.is_file() for c in candidates):
+                fallback = f"; using {fig.name} instead" if fig else ""
+                msg = f"{tag}: Figure Source not found: {s.figure_source}{fallback}"
+                (errors if require_figures or fig else warnings).append(msg)
+        if not fig and (s.figure_slot or s.figure_source):
+            msg = f"{tag}: declared figure is missing"
+            (errors if require_figures else warnings).append(msg)
+        if fig:
+            declared = s.figure_slot.lower()
+            expected = ""
+            if "16:9" in declared:
+                expected = "full16"
+            elif "3:4" in declared:
+                expected = "tall"
+            elif "3:1" in declared:
+                expected = "wide"
+            elif "1:1" in declared:
+                expected = "square"
+            if expected and kind != expected:
+                errors_target = errors if require_figures else warnings
+                errors_target.append(
+                    f"{tag}: Figure Slot declares '{s.figure_slot}', but {fig.name} resolves as '{kind}'"
+                )
+            if fig.suffix.lower() in (".png", ".jpg", ".jpeg"):
+                size = image_pixel_size(fig)
+                if not size or size[0] <= 0 or size[1] <= 0:
+                    errors.append(f"{tag}: cannot read raster image dimensions: {fig.name}")
+                elif kind == "full16" and size[0] < 1280:
+                    warnings.append(
+                        f"{tag}: {fig.name} is only {size[0]} px wide; use a higher-resolution 16:9 image"
+                    )
+            if s.master == "Title":
+                warnings.append(f"{tag}: Title master does not place {fig.name}")
+        elif s.master == "Blank" and s.explicit_master:
+            msg = f"{tag}: Blank master selected but no figure was found"
+            (errors if require_figures else warnings).append(msg)
+
+        if s.title and not re.search(r"[\u3400-\u9fff]", s.title):
+            words = len(s.title.split())
+            if words > 10:
+                warnings.append(f"{tag}: title has {words} words (maximum 10)")
+        if s.master == "Title, Bullets & Photo" and fig:
+            # Observed in the demo renders: the 768 px left column usually wraps
+            # English titles longer than about 36 characters.
+            if len(s.title) > 36 and not re.search(r"[\u3400-\u9fff]", s.title):
+                warnings.append(
+                    f"{tag}: title has {len(s.title)} characters; above 36 it may wrap in the left column "
+                    "of Title, Bullets & Photo"
+                )
+
+        visible = [s.title, s.subtitle, *s.bullets, s.footer]
+        all_text = "\n".join([*visible, s.speaker_notes])
+        filler = sorted({m.group(0).lower() for m in AI_FILLER_RE.finditer(all_text)})
+        if filler:
+            warnings.append(f"{tag}: wording to review for AI filler: {', '.join(filler)}")
+        meta = sorted({m.group(0) for value in [*visible, s.speaker_notes] for m in META_RE.finditer(value)})
+        if meta:
+            warnings.append(f"{tag}: meta wording to review: {', '.join(meta)}")
+        if "[待确认]" in all_text:
+            warnings.append(f"{tag}: contains unverified content marked [待确认]")
         if s.master not in CLASSIC_WHITE_MASTERS:
             errors.append(f"{tag}: unknown Classic White master '{s.master}'")
         if not s.title:
@@ -633,7 +750,7 @@ function run(argv) {
     for (let i = 0; i < layouts.length; i++) {
       if (layouts[i].name().toLowerCase() === low) return layouts[i];
     }
-    return layouts.length > 0 ? layouts[0] : null;
+    throw new Error("Classic White master not found: " + name);
   }
 
   function applyLayout(slide, layout) {
@@ -706,10 +823,11 @@ function run(argv) {
       doc.slides.push(slide);
     }
 
+    const figureOnly = s.master === "Blank" && s.figureSlotKind === "full_16x9" && !!s.figurePath;
     let titleItem = null;
     try {
       titleItem = slide.defaultTitleItem();
-      if (titleItem && s.title) titleItem.objectText = s.title;
+      if (titleItem && s.title && !figureOnly) titleItem.objectText = s.title;
     } catch (e) {}
 
     let bodyItem = null;
@@ -719,7 +837,13 @@ function run(argv) {
     let subtitleItem = null;
     const notesPrefix = [];
 
-    if (s.master === "Title") {
+    if (figureOnly) {
+      // The generated figure already carries its title. Keep every Markdown text block
+      // for the speaker, and do not add native text over the image.
+      notesPrefix.push("[Slide title] " + s.title);
+      if (s.subtitle) notesPrefix.push("[Subtitle] " + s.subtitle);
+      subtitleWhere = s.subtitle ? "notes (figure-only Blank master)" : "none";
+    } else if (s.master === "Title") {
       // Title master: title + subtitle only.
       // The area directly under the title is defaultBodyItem, the subtitle placeholder.
       // The small box lower on the slide is not used.
@@ -949,6 +1073,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--app", default=None, help="Keynote app name override (default: auto-detect Keynote Creator Studio / Keynote)")
     parser.add_argument("--check", action="store_true", help="Validate deck.md only; do not launch Keynote")
     parser.add_argument("--dry-run", action="store_true", help="Print the per-slide layout plan (master, figure box, text moved to notes) without launching Keynote")
+    parser.add_argument("--require-figures", action="store_true", help="Require declared figures and reject declared slot mismatches (use before building)")
+    parser.add_argument("--manifest", action="store_true", help="Print a JSON checksum manifest of the deck and its figures; do not launch Keynote")
+    parser.add_argument("--verify-manifest", type=Path, default=None, help="Verify a previously saved JSON manifest against current deck, figures and included exports")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on warnings as well as errors")
     parser.add_argument("--max-bullet-chars", type=int, default=110, help="Warn when a bullet exceeds N chars (default: 110)")
     args = parser.parse_args(argv)
@@ -959,7 +1086,29 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     raw_text = args.deck.read_text(encoding="utf-8")
     slides = parse_deck_md(args.deck, args.figures)
-    errors, warnings = check_deck(args.deck, slides, max_bullet_chars=args.max_bullet_chars)
+
+    if args.manifest or args.verify_manifest:
+        current = delivery_manifest(args.deck, slides, args.figures)
+        if args.verify_manifest:
+            try:
+                saved = load_manifest(args.verify_manifest)
+            except (OSError, ValueError) as exc:
+                print(f"ERROR: cannot read manifest: {exc}", file=sys.stderr)
+                return 2
+            changed = verify_manifest(args.deck, saved, current, args.figures)
+            if changed:
+                for item in changed:
+                    print(f"[STALE] {item}")
+                return 1
+            print("Manifest matches current deck, figures and recorded exports.")
+            return 0
+        print(json.dumps(current, ensure_ascii=False, indent=2))
+        return 0
+
+    errors, warnings = check_deck(
+        args.deck, slides, max_bullet_chars=args.max_bullet_chars,
+        figures_dir=args.figures, require_figures=args.require_figures,
+    )
     identifiers = extract_identifiers(raw_text)
 
     print(f"Deck: {args.deck}")
@@ -988,9 +1137,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             fig, kind = resolve_figure(s, args.deck, args.figures)
             slot = classify_figure_slot(s)
             if fig and kind == "full16":
-                fr = planned_figure_frame(kind, fig, s.index)
+                fr = planned_figure_frame(kind, fig, s.index, s.master)
                 box = f"({fr['x']},{fr['y']} {fr['width']}x{fr['height']})"
-                if s.index == 1:
+                if s.master == "Blank":
+                    shown = "figure only (title inside figure)"
+                    moved = "title + subtitle + bullets"
+                elif s.index == 1:
                     shown = "title + subtitle on slide"
                     moved = "bullets" if s.bullets else "none"
                 else:
@@ -1058,7 +1210,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "speakerNotes": s.speaker_notes,
                 "figurePath": str(p) if (p := resolve_figure(s, args.deck, args.figures)[0]) else None,
                 "figureSlotKind": classify_figure_slot(s),
-                "figureFrame": planned_figure_frame(s.figure_kind, resolve_figure(s, args.deck, args.figures)[0], s.index),
+                "figureFrame": planned_figure_frame(s.figure_kind, resolve_figure(s, args.deck, args.figures)[0], s.index, s.master),
                 "figureFallbackFrame": photo_fallback_frame(resolve_figure(s, args.deck, args.figures)[0]) if s.figure_kind == "square" else None,
             }
             for s in slides
@@ -1081,7 +1233,34 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(proc.stderr or proc.stdout, file=sys.stderr)
             return proc.returncode
 
-        print("\nKeynote build succeeded:")
+        build_failures: List[str] = []
+        try:
+            build_report = json.loads(proc.stdout.strip())
+            placements = build_report.get("placement", [])
+            if len(placements) != len(slides):
+                build_failures.append(
+                    f"Keynote reported {len(placements)} slides; expected {len(slides)}"
+                )
+            for entry, row in zip(payload["slides"], placements):
+                state = str(row.get("figure", ""))
+                if entry["figurePath"] and (
+                    state in ("none", "failed", "skipped on Title master")
+                    or state.startswith("failed:")
+                    or state.startswith("fallback image move failed:")
+                ):
+                    build_failures.append(f"Slide {int(entry['index']):02d}: figure {state}")
+        except (ValueError, TypeError, AttributeError, KeyError):
+            build_failures.append("Keynote did not return a readable placement report")
+        if not out_key.exists():
+            build_failures.append(f"Keynote file missing: {out_key}")
+        if not out_pdf.is_file():
+            build_failures.append(f"PDF export missing: {out_pdf}")
+        if build_failures:
+            print("\nKeynote build finished with problems; outputs were kept for inspection:")
+            for failure in build_failures:
+                print(f"  [ERROR] {failure}")
+        else:
+            print("\nKeynote build succeeded:")
         print(proc.stdout.strip())
         try:
             report = json.loads(proc.stdout.strip())
@@ -1097,7 +1276,60 @@ def main(argv: Optional[List[str]] = None) -> int:
         if out_pdf.is_file():
             print(f"  .pdf: {out_pdf} (sha256: {sha256_file(out_pdf)})")
 
-    return 0
+    return 1 if build_failures else 0
+
+
+def portable_path(path: Path, base: Path) -> str:
+    return Path(os.path.relpath(path.resolve(), base.resolve())).as_posix()
+
+
+def delivery_manifest(deck_path: Path, slides: List[Slide], figures_dir: Optional[Path]) -> Dict:
+    base = deck_path.resolve().parent
+    files: Dict[str, str] = {}
+
+    def add(path: Path) -> None:
+        files[portable_path(path, base)] = sha256_file(path)
+
+    add(deck_path)
+    for s in slides:
+        fig = resolve_figure_path(s, deck_path, figures_dir)
+        if fig:
+            add(fig)
+    pdf = base / "deck.pdf"
+    if pdf.is_file():
+        add(pdf)
+    return {"version": 1, "files": files}
+
+
+def load_manifest(path: Path) -> Dict:
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".md":
+        blocks = re.findall(
+            r"\x60\x60\x60(?:json)? delivery-manifest\n(.*?)\x60\x60\x60",
+            text, re.S,
+        )
+        if not blocks:
+            # Markdown fenced blocks use the info string: json delivery-manifest
+            raise ValueError("no fenced json delivery-manifest block found")
+        text = blocks[-1]
+    data = json.loads(text)
+    if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("files"), dict):
+        raise ValueError("expected a version 1 delivery manifest")
+    return data
+
+
+def verify_manifest(deck_path: Path, saved: Dict, current: Dict, figures_dir: Optional[Path]) -> List[str]:
+    changes: List[str] = []
+    old = saved["files"]
+    new = current["files"]
+    for name in sorted(set(old) | set(new)):
+        if name not in old:
+            changes.append(f"{name}: not recorded in manifest")
+        elif name not in new:
+            changes.append(f"{name}: missing or no longer used")
+        elif old[name] != new[name]:
+            changes.append(f"{name}: SHA-256 changed")
+    return changes
 
 
 if __name__ == "__main__":

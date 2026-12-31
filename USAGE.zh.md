@@ -27,12 +27,14 @@
 
 ## 3. 每页 Markdown 的五个固定块
 
-单页模板见 [templates/deck_page.md.example](templates/deck_page.md.example)。`deck.md` 每页包含：
+论文图页模板见 [templates/deck_page.md.example](templates/deck_page.md.example)，16:9 示意图页模板见 [templates/deck_figure.md.example](templates/deck_figure.md.example)。`deck.md` 每页包含：
 1. **Title**：简短具体的页标题（不超过 10 个英文词）。
 2. **Subtitle**：一句话点明本页结论或范围。
 3. **Key Bullets**：2 至 4 条具体科学陈述，每条不超过 110 字符。
 4. **Footer / Boundary**：已核验的出处、登录号与范围边界。
-5. **Speaker Notes**：像人讲话的中文演讲备注，把数字、 caveats 和过渡放进备注。
+5. **Speaker Notes**：像人讲话的中文演讲备注，把数字、限制条件和页面之间的过渡放进备注。
+
+Footer / Boundary 写入演讲者备注，不显示在投影页面上。论文图可在页面副标题中标注作者和年份，完整出处与许可写进演讲者备注。`Title, Bullets & Photo` 页面的英文标题尽量控制在约 36 个字符内。
 
 ## 4. 图位比例与 Classic White 排版红线
 
@@ -42,6 +44,7 @@
 | 右侧竖图位 | `Title & Bullets` + 右侧版心内新建图框 | 3:4 | 1200 x 1600 |
 | 下方横图位 | `Title & Bullets` + 下方版心内新建图框 | 3:1 | 2400 x 800 |
 | 宽幅图母版 | `Photo` 或 `Title & Photo` 原生图框 | 2:1 | 2400 x 1200 |
+| 可选的 16:9 纯图页 | 明确指定 `Blank`，标题由图片本身提供 | 16:9 | 2688 x 1512 |
 | 16:9 整幅示意图 | `Title Only`，图放在标题下方（封面用 `Title & Bullets`，图放在标题和副标题下方） | 16:9 | 2688 x 1512 |
 
 **溢出红线**：严禁缩字号或手摆文本框硬塞。Gate 4 查出文字溢出或拥挤，一律退回 Gate 2 删字或拆页，再重新生成。
@@ -59,3 +62,17 @@ python3 scripts/build_keynote.py --check demos/31-str/deck.md
 ```bash
 python3 scripts/build_keynote.py demos/31-str/deck.md --dry-run
 ```
+
+Gate 2 时图片可能尚未生成，因此已声明但缺失的图片只报警告。重复页码和无法识别的幻灯片标题会报错。
+
+## 6. 构建与交付核对
+
+```bash
+python3 scripts/build_keynote.py demos/31-str/deck.md --check --require-figures
+python3 scripts/build_keynote.py demos/31-str/deck.md --out /path/to/new-build-directory
+python3 scripts/build_keynote.py demos/31-str/deck.md --verify-manifest demos/31-str/render_qa.md
+```
+
+第一条命令检查通过 `Figure Source` 或 `Figure Slot` 声明的图片；只按文件名自动匹配的图片，还要用 `--dry-run` 对照 `materials.md`。第二条命令在 macOS 上生成 Keynote 和 PDF，不会覆盖已有文件。第三条命令核对最近一次记录的渲染版本与当前文稿、图片和 PDF 是否一致。检查完新 PDF 后，用 `--manifest` 输出新的校验清单。
+
+网页版 Gemini 暂时无法画图时，把提示词留在 `figures/GEMINI_JOBS.md`，保留现有图片，等新图通过检查后再替换。

@@ -19,3 +19,17 @@ Three mandatory review rounds across three independent perspectives: Scientific 
 - **Rounds completed:** 3 (all 3 perspectives in every round)
 - **Remaining ① blockers:** 0
 - **Status:** PASS (ready for Gate 3 Figure QA)
+
+
+## Follow-up review (2027-01-01, CST)
+
+Reviewer: Grok Bot executor. Round 1 of this follow-up read all 13 slides and their speaker notes and inspected the exported PDF. Round 2 compared the findings with the material dossier and figure records. The deck text, figures, and exported PDF were not changed, so the previously reviewed PDF still matches this deck. The suggestions below are pending the next Mac build.
+
+| Slide | Finding | Disposition |
+|---|---|---|
+| 3, 4, 7 | Paper credits appear only in presenter notes. Slide 3 uses a background figure from Zhou 2019 rather than Wang 2026 or Khan 2026. | For the next rebuild, name the displayed figure in the visible subtitle, especially `Background: Zhou 2019, Fig. 5` on slide 3. |
+| 4, 7 | The English titles wrap onto two lines and sit close to the subtitles. | Suggested shorter titles: slide 4, `Inversion signals and artifacts`; slide 7, `Reference and core tools`. |
+| 9 | The slide specifies passing at ≥ 90% and stopping below 75%, but does not say what happens between 75% and 90%. | Left unchanged because neither the deck nor the dossier defines that interval. The speaker should decide this before treating the rule as complete. [待确认] |
+| 12, 13 | The dossier marks chr2/chr11 coordinates and the CLR citation as `[待确认]`. The deck describes them as unverified in words. | Keep these items explicitly unverified in the next revision and restore the `[待确认]` marker in the speaker notes. |
+| 3, 7 | The Zhou 2019 and Liu 2024 figures are recorded as CC BY-NC-ND 4.0. The Zhou image was cropped from a preprint page. | Left unchanged pending an owner decision. Conditional replacement prompts are in `figures/GEMINI_JOBS.md`. |
+| 9, 11 | The figures repeat labels and contain small text at projected size. | Queued redraw prompts in `figures/GEMINI_JOBS.md`. Existing images remain in use until replacements pass QA. |
