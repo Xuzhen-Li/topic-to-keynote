@@ -1,5 +1,7 @@
 # topic-to-keynote
 
+English | [中文](README.zh.md)
+
 A repeatable way to go from a talk topic to a clean Apple Keynote deck, enforced by four hard quality gates so the sources, script, figures, and final layout are each verified before moving on.
 
 ## Why Apple Classic White, not hand-made layouts
