@@ -1,0 +1,23 @@
+## Slide 04
+
+- **Master:** Title, Bullets & Photo
+- **Figure Slot:** Native square photo placeholder (1:1, 1600 x 1600 px)
+- **Figure Source:** `figures/fig04_calibration_curve.png` (script-generated from paired samples)
+
+### Title
+Short-read genotyping must pass paired calibration
+
+### Subtitle
+Admit only motif and length strata verified against long reads
+
+### Key Bullets
+- Benchmark short-read calls against 72 paired PacBio HiFi samples (PRJNA1021789)
+- Stratify loci by motif length (2 to 6 bp) and total allele length
+- Require held-out genotype concordance >= 0.90 and allele-length r^2 >= 0.90
+- Drop any stratum that fails concordance or correlates with read depth
+
+### Footer
+Source: PRJNA1021789; ConSTRain (Verbiest 2025, doi:10.1038/s42003-025-08837-8) | Scope: calibration gate before population calls
+
+### Speaker Notes
+这一页交代短读长分型的准入门槛。我们不会把全基因组所有串联重复直接放进群体分析，而是先用 PRJNA1021789 里 72 份同时具备长短读长的葡萄样本做配对校准。按基序长度和总等位基因长度分层，只有基因型一致性和长度相关系数都达到 0.90 以上、且不受测序深度和读长批次影响的层才允许进入下一步；不达标的层直接剔除，不事后放宽标准。

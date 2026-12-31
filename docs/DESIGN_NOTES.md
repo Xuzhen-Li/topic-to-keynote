@@ -1,0 +1,30 @@
+# Design Notes
+
+This note records why `topic-to-keynote` is structured the way it is, based on real failures encountered while assembling long scientific Keynote decks.
+
+## 1. Why Apple Classic White
+
+When an AI agent or a script builds slides from scratch with absolute coordinates, the same defects appear repeatedly:
+- Small body fonts (14 to 16 pt) paired with huge empty gaps.
+- Inconsistent margins, misaligned headers, and decorative boxes that look synthetic.
+- Temptation to shrink font size whenever a slide holds too many bullets.
+
+Apple's built-in **Classic White** theme solves typography, hierarchy, line height, and contrast at the master level. By restricting Stage 4 to Classic White's 17 named masters on a 1920 x 1080 canvas with 96 px margins, every slide inherits a coherent visual baseline automatically.
+
+## 2. Why two custom image-frame exceptions exist
+
+Keynote locks the aspect ratio of native photo placeholders on built-in masters. On `Title, Bullets & Photo`, the built-in photo slot sits at `(960, 100)` with dimensions `860 x 880` (nearly 1:1 square).
+
+Scientific figures are often tall workflows (`3:4`) or wide genomic tracks and timelines (`3:1`). Forcing a `3:1` track into a `1:1` square either crops the data or shrinks it into illegibility.
+
+Therefore, the skill allows exactly one controlled exception: on `Title & Bullets`, the layout builder may slightly narrow or shorten the native bullet box inside the 96 px margins and insert a newly created image frame in the freed region, using either `3:4` on the right or `3:1` across the bottom. All text still stays inside the native master text box at native font size.
+
+## 3. Lessons from building a 110-slide research proposal deck
+
+Several hard rules in `skill/SKILL.md` come directly from iterating on a real multi-part postdoc research proposal deck:
+
+1. **Separate writing from layout completely.** Trying to edit scientific prose while debugging Keynote coordinates wastes time and introduces silent text drift. Making `deck.md` the single source of truth lets the writer (or web Gemini) polish the argument cleanly before layout begins.
+2. **Treat overflow as a writing bug.** Every time a slide overflowed and was "fixed" by shrinking the font, readability suffered. Sending overflow back to Stage 3 forces tighter bullets and clearer claims.
+3. **Keep scientific talks strictly about science.** Earlier drafts of research proposals sometimes drifted into target-journal lists or authorship-order speculation. Those lines add zero scientific value and distract reviewers. The skill excludes journal-target and authorship chatter by default, focusing instead on scientific questions, hypotheses, data resources, quantitative gates, and stop rules.
+4. **Match image generation ratio to slot before generating.** Generating figures first and cropping them later ruins labels. Specifying the slot ratio (`1:1`, `3:4`, `3:1`, `2:1`, or `16:9`) in the `deck.md` slide index guarantees clean placement on the first pass.
+5. **Do not stall on figure style samples.** Requiring a manual style-approval loop before batch figure generation slows down iteration without improving scientific clarity. Using the image model's default style with strict QA (legible text, real data, zero fabrication) produces usable schematics much faster.
