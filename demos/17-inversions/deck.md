@@ -32,7 +32,7 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 ## Slide 3 - Overlap audit and project reframing
 
-**Subtitle:** Move beyond assembly counting to population dynamics
+**Subtitle:** Background: Zhou 2019, Fig. 5 (CC BY-NC-ND 4.0)
 
 **Key Bullets:**
 
@@ -42,11 +42,11 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Footer / Boundary:** Audit date: 2026-12-28; rerun overlap check before execution; preprints provisional.
 
-**Speaker Notes:** 2026 年 12 月 28 日的撞车复查帮我们把研究定位切得很准。Wang 2026 用 SyRI 统计了 24 个葡萄属物种组装间的结构变异，Khan 2026 报道了赤霞珠里的兆碱基倒位，PRJNA1524368 则聚焦单个 2.29 Mb 的倒位超基因。既然「组装目录」已经有人写了，我们就果断转向他们没做的三件事：先清掉组装翻转伪影，再在群体里测频率和分化，最后检验重组抑制与相对年龄。 Figure credit: Zhou et al. 2019, Nature Plants 5:965-979, Fig. 5, from bioRxiv preprint 10.1101/508119 v2, CC BY-NC-ND 4.0. References: Wang 2026, doi:10.1038/s41477-026-02442-1; Khan 2026, doi:10.1038/s41597-026-06910-3.
+**Speaker Notes:** 2026 年 12 月 28 日的撞车复查帮我们把研究定位切得很准。Wang 2026 用 SyRI 统计了 24 个葡萄属物种组装间的结构变异，Khan 2026 报道了赤霞珠里的兆碱基倒位，PRJNA1524368 则聚焦单个 2.29 Mb 的倒位超基因。既然「组装目录」已经有人写了，我们就果断转向他们没做的三件事：先清掉组装翻转伪影，再在群体里测频率和分化，最后检验重组抑制与相对年龄。 右侧这张是 Zhou 2019 的背景图。 Figure credit: Zhou et al. 2019, Nature Plants 5:965-979, Fig. 5, from bioRxiv preprint 10.1101/508119 v2, CC BY-NC-ND 4.0. References: Wang 2026, doi:10.1038/s41477-026-02442-1; Khan 2026, doi:10.1038/s41597-026-06910-3.
 
-## Slide 4 - SV detection signatures and artifact risk
+## Slide 4 - Inversion signals and artifacts
 
-**Subtitle:** Why raw assembly flips cannot enter population analysis
+**Subtitle:** Figure: Tattini 2015, Fig. 1 (CC BY 4.0)
 
 **Key Bullets:**
 
@@ -86,9 +86,9 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Speaker Notes:** 这里单独划一条红线：绝不能把不同来源的变异集硬拼在一起。PRJEB123002 这套预检数据集提前做了 MAF 大于等于 0.05 的过滤，而且 547 份材料里有 429 份复用了 Dong 2023 的测序读长。如果把它和重检 WGS 混在一起，位点频率谱、稀有变异和遗传负荷全会失真。我们的群体短读长统一从 PRJNA393611、PRJNA994294、PRJEB95058 和 PRJNA388292 这几套原始数据出发。
 
-## Slide 7 - Reference genome, pangenome, and core tools
+## Slide 7 - Reference and core tools
 
-**Subtitle:** Public backbone locked before discovery
+**Subtitle:** Figure: Liu 2024, Fig. 1 (CC BY-NC-ND 4.0)
 
 **Key Bullets:**
 
@@ -123,10 +123,11 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 - We calibrate PanGenie graph genotypes on 72 genomes sequenced with both long and short reads (PRJNA1021789).
 - For common inversions (MAF ≥ 0.05), we expect short and long reads to agree in ≥ 90% of cases.
 - Each sample is called AA, AB, BB, or undetermined, and we stop if concordance falls below 75%.
+- Action when concordance is at least 75% but below 90%: [待确认]
 
 **Footer / Boundary:** Clones removed before population genotyping; stop rule locked prior to pilot.
 
-**Speaker Notes:** 第二步在把分型推向千人短读长群体之前，先过 72 对配对长短读长的校准关。我们在 PRJNA1021789 上考核 PanGenie 的断点图分型准确率：多态大倒位（MAF ≥ 0.05）的长短读长一致性必须达到 90% 以上才放行，并把去重个体分到 AA、AB、BB 或无法判定四类。如果短读长断点分型一致性普遍掉到 75% 以下，就立刻止损，不硬做群体频率叙事。
+**Speaker Notes:** 第二步在把分型推向千人短读长群体之前，先过 72 对配对长短读长的校准关。我们在 PRJNA1021789 上考核 PanGenie 的断点图分型准确率：多态大倒位（MAF ≥ 0.05）的长短读长一致性必须达到 90% 以上才放行，并把去重个体分到 AA、AB、BB 或无法判定四类。如果短读长断点分型一致性普遍掉到 75% 以下，就立刻止损，不硬做群体频率叙事。 如果一致性达到 75% 但不到 90%，现有方案资料没有规定具体怎么做，这一点还要确认 [待确认]。
 
 ## Slide 10 - Step 3: frequency, local PCA, and matched controls
 
@@ -168,7 +169,7 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Footer / Boundary:** No single explanation assumed before spanning-read and depth validation.
 
-**Speaker Notes:** 这一页专门展示两个具体单案例的审慎原则：在读长验证拍板之前，绝不先入为主选单一解释。2 号染色体上 PN_T2T 和某个栽培品种之间的差异区段，我们同时保留缺失、拷贝数中性的杂合性丢失和组装错误三种可能，用深度、杂合度和跨越读长逐项排除。11 号染色体的候选区段则等待预注册里的读长身份判定表裁决，两处精确坐标目前都老实标为「待确认」。
+**Speaker Notes:** 这一页专门展示两个具体单案例的审慎原则：在读长验证拍板之前，绝不先入为主选单一解释。2 号染色体上 PN_T2T 和某个栽培品种之间的差异区段，我们同时保留缺失、拷贝数中性的杂合性丢失和组装错误三种可能，用深度、杂合度和跨越读长逐项排除。11 号染色体的候选区段则等待预注册里的读长身份判定表裁决，两处精确坐标目前都老实标为「待确认」。 2 号和 11 号染色体候选区段的精确坐标：[待确认]。
 
 ## Slide 13 - Stop rules, limitations, and scope boundary
 
@@ -182,4 +183,4 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 **Footer / Boundary:** Scope ends at validated inversions, population frequency/LD, ARG suppression, and TAD breakpoint audit.
 
-**Speaker Notes:** 最后把止损方案和透明局限交代清楚。如果 80% 以上的候选大倒位在同基因型审计里被证伪为组装假翻转，我们立刻收手，直接并入课题 29 做一份扎实的组装倒位伪影审计；如果真倒位全是低频私有变异，就收束为断点机制与三维染色质约束研究。局限也要明说：欧洲野生葡萄目前缺染色体级组装，它的倒位频率只能靠短读长断点分型来估计；11 号染色体坐标和 CLR 阈值文献在核验前一律保持「待确认」。
+**Speaker Notes:** 最后把止损方案和透明局限交代清楚。如果 80% 以上的候选大倒位在同基因型审计里被证伪为组装假翻转，我们立刻收手，直接并入课题 29 做一份扎实的组装倒位伪影审计；如果真倒位全是低频私有变异，就收束为断点机制与三维染色质约束研究。局限也要明说：欧洲野生葡萄目前缺染色体级组装，它的倒位频率只能靠短读长断点分型来估计；11 号染色体坐标和 CLR 阈值文献在核验前一律保持「待确认」。 11 号染色体候选区段坐标和 CLR 阈值文献：[待确认]。

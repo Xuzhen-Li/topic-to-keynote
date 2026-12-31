@@ -32,3 +32,17 @@ Reviewer: Grok Bot executor. Round 1 of this follow-up read all 13 slides and th
 | 3 | The three-stage design introduces catalogue, calibration, and comparison; slides 8 to 13 expand these into five steps. | Mention this correspondence in the speaker notes at the next revision if the audience is likely to find the numbering confusing. |
 | 6 | The Zhang 2025 figure is recorded as CC BY-NC-ND 4.0. | Left unchanged pending an owner decision. A conditional replacement prompt is in `figures/GEMINI_JOBS.md`. |
 | 9, 10, 11 | Slide 9 repeats labels; slide 10 draws unmeasured distribution curves; slide 11 draws unmeasured ancestry-like bars. | Queued redraw prompts in `figures/GEMINI_JOBS.md`. Existing images remain in use until replacements pass QA. |
+
+## Applied revisions (2027-01-01, CST)
+
+The preceding follow-up record preserves the findings as first observed. No ① blockers remained from the original three review rounds.
+
+| Slide | Change |
+|---|---|
+| 5, 6 | Shortened titles now fit on one line. Slide 6 uses 'STR benchmarks in three plants' rather than the previously suggested 'three crops', because Arabidopsis is a model plant. |
+| 5, 6 | Visible subtitles now show the paper, figure number, and licence of each displayed figure. The previous subtitles remain available in Git history. |
+| 3 | Speaker notes explain how the three stages expand into five steps: catalogue, calibration, and tests of the three hypotheses. |
+| 6 | Zhang 2025 remains unchanged pending a decision; see [figure licence decisions](../../docs/FIGURE_LICENSE_DECISIONS.md). |
+| 9, 10, 11 | Existing figures remain in use. Redraws are still pending in [GEMINI_JOBS.md](figures/GEMINI_JOBS.md). |
+
+Remaining ① blockers: 0.

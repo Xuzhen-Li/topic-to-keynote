@@ -87,3 +87,35 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
   }
 }
 ```
+
+## 第 6 轮（2027-01-01，box 上更新过渡版 PDF）
+
+- 在上一版 Mac Keynote 导出的 PDF 上，用 PyMuPDF 更新第 3、4、7 页。标题现均为单行，副标题显示论文图出处和许可。已检查修改后的页面，没有重叠或裁切。
+- 原 PDF 嵌入的是字体子集。缺少的字形使用 Liberation Serif Bold 或 Liberation Sans Bold，因此部分文字字体与其他页不同。这不是新的 Keynote 导出。
+- 前后对比：其余页面的渲染结果不变，全部 13 页嵌入的图片数据不变。
+- Mac 上原有的 deck.key 仍是之前的版本。最终交付前需在 macOS 上从当前 deck.md 重新构建 .key 并导出 PDF，然后检查全部页面并追加新的校验清单。
+- docs/preview/17-inversions-slide03.png 已从新 PDF 重新生成。第 9、12、13 页的本轮修改只涉及不直接显示在页面上的要点或演讲者备注，因此这些 PDF 页面保持不变。
+- 结论：过渡版 PDF 与当前文稿的可见文字一致；Keynote 最终导出待完成。
+
+```json delivery-manifest
+{
+  "version": 1,
+  "files": {
+    "deck.md": "22ebef4456a9323a479dc6d26d5b45eaad30ef86b683866b68c4b00c14289f57",
+    "figures/slide01.png": "42dce83d34e470df4ced97b1a335dfeb2828d0b1cbfb4412cf6d8b375e2287f6",
+    "figures/slide02.png": "87358d185f8201741257fed3b424d050179607343fde9ffbd1b68a1bd6527793",
+    "figures/slide03.png": "9bf06e273e85e00e4e37eb6496d5ac95b185566fa76da5adbf2e5db7b0223acc",
+    "figures/slide04.png": "e9c6cf3b7989ebb57738b4d3bcad8dd121fe8277b67c43fff0210bbce418b66e",
+    "figures/slide05.png": "a6c4a695d9c4edb1cb92f927deb9e3e58f312dce64567c301e18c84613b12203",
+    "figures/slide06.png": "100f3bee95f845a850b286dd700d4e196107dbade507059b3819ea51bcadc36e",
+    "figures/slide07.png": "98e4620611bf3434ebab5b8e8a90585455dc4fb565aba901eba642c45889b6f2",
+    "figures/slide08.png": "ff72b2323ca93a39922b87060efe43326a248a7634c17dad6a9e42d9680f467e",
+    "figures/slide09.png": "c6934f043436de0f82fa623748bb4b3957f4f604a4c89a82f0cc7e24d003a8fd",
+    "figures/slide10.png": "51c629de425e384c86380563fce7469295847833dd7a32fb2d27a3ca96d01e37",
+    "figures/slide11.png": "24f79a8e3521a09e9fac3d354c8053151efe17320371d67c7b7e58df707ee781",
+    "figures/slide12.png": "a37bc3eaa1915a5a9ce47ce5301e51622ecb4172c4966841fd2dd40c6a7cef0a",
+    "figures/slide13.png": "e39899945674092f70beb535f0a0cb0fcc67c19f47f74692f6a7208b4eea7dd1",
+    "deck.pdf": "3ff7361ca3dc5b2856b38af40b68738c0eea4e426f9e378aa5caa6b3fffc23ae"
+  }
+}
+```

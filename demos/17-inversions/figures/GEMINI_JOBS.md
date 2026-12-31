@@ -82,14 +82,14 @@ Status: **conditional**. 现有 Liu 2024 图为 CC BY-NC-ND 4.0。仅在所有�
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
 
-【页面主题】Reference genome, pangenome, and core tools
+【页面主题】Reference and core tools
 【绘制要求】期刊级白底信息图式科研示意图，沿用此前脾脏报告和所附参考图的画法：图顶放英文标题，清晰分面板，用精细的生物学插画表现科学内容。配色与参考图一致，深蓝灰标题、蓝、青绿、暖橙和自然的葡萄叶与果实颜色。画布 2688×1512 像素。不要深色背景、发光、3D 或圆角方框流程图。
 
 【画法说明，不要写进图里】
 左边画一条完整的葡萄染色体，多段较短的组装序列与它对齐。中间画葡萄泛基因组图，共享路径在一个位置分成两个分支后重新汇合。右边画同一图结构的放大区域，其中一条分支包含反向序列，测序读长跨越两个连接处。不要仿绘已有论文图。
 
 【允许出现在图内的英文文字】
-Reference genome, pangenome, and core tools
+Reference and core tools
 Left: PN_T2T reference | Shi 2023
 Middle: Grapevine pangenome | Liu 2024
 Right: Graph-based inversion detection | Romain 2026

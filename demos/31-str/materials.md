@@ -81,3 +81,5 @@ Slides now cite papers as author and year. The full DOIs and the accessions remo
 | 10 | Kim 2026 (bioRxiv), `doi:10.64898/2026.11.23.762899` | `PRJEB106155` (24 Pinot noir clones) |
 | 11 | none | `PRJEB123002` (pre-called set, kept separate) |
 | 12 | none | `PRJNA1244791` (Cabernet Sauvignon trio RNA-seq); `PRJEB107006` (Plastivigne 16 cultivars RNA-seq) |
+
+Licence decision pending: [FIGURE_LICENSE_DECISIONS.md](../../docs/FIGURE_LICENSE_DECISIONS.md) lists all three CC BY-NC-ND 4.0 figures across the two demos and the replacement options. The current figures have not been replaced.

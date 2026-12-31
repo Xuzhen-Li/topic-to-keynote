@@ -82,14 +82,14 @@ Status: **conditional**. 现有 Zhang 2025 图为 CC BY-NC-ND 4.0。仅在所有
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
 
-【页面主题】Cross-species benchmarks in Arabidopsis, olive, and rice
+【页面主题】STR benchmarks in three plants
 【绘制要求】期刊级白底信息图式科研示意图，沿用此前脾脏报告和所附参考图的画法：图顶放英文标题，清晰分面板，用精细的生物学插画表现科学内容。配色与参考图一致，深蓝灰标题、蓝、青绿、暖橙和自然的葡萄叶与果实颜色。画布 2688×1512 像素。不要深色背景、发光、3D 或圆角方框流程图。
 
 【画法说明，不要写进图里】
 从左到右画拟南芥、橄榄枝和水稻植株，各配一小段染色体。拟南芥染色体上的重复序列位于基因附近，旁边画出转录本；橄榄染色体上标出多处重复序列；水稻染色体上的重复序列与一段 mRNA 相连。三部分是文献概念概述，不仿绘任何原论文图，不画数据图。
 
 【允许出现在图内的英文文字】
-Cross-species benchmarks in Arabidopsis, olive, and rice
+STR benchmarks in three plants
 Left: Arabidopsis | Zhang 2025 | Gene expression and splicing
 Middle: Olive | Xia 2026 | 117,119 STRs in 212 accessions
 Right: Rice | Tan 2025 | Expression-associated STRs

@@ -42,7 +42,7 @@ Slide script for grapevine open direction 31 (Apple Classic White, 13 slides). E
 
 **Footer / Boundary:** Hard rule: genotype in population panels only where paired calibration holds.
 
-**Speaker Notes:** 整个设计分三步走，而且每一步都有硬门槛。第一步，先在 PN_T2T 参考基因组上用长读长组装把 1 到 6 bp 基序的 STR 目录建出来。第二步，拿 PRJNA1021789 里 72 份同时有长读长和短读长的配对样本，按基序和重复阵列长度分层做校准，看看短读长到底在哪条线以内可信。第三步，只让校准过关的位点进入下游，去检验克隆和有性突变谱、群体结构以及顺式等位特异表达。 补充数据编号：PN_T2T reference GCF_030704535.1。
+**Speaker Notes:** 这三个阶段在后面展开为五个步骤：第一步建目录，第二步做校准，第三到第五步检验三个假设。 整个设计分三步走，而且每一步都有硬门槛。第一步，先在 PN_T2T 参考基因组上用长读长组装把 1 到 6 bp 基序的 STR 目录建出来。第二步，拿 PRJNA1021789 里 72 份同时有长读长和短读长的配对样本，按基序和重复阵列长度分层做校准，看看短读长到底在哪条线以内可信。第三步，只让校准过关的位点进入下游，去检验克隆和有性突变谱、群体结构以及顺式等位特异表达。 补充数据编号：PN_T2T reference GCF_030704535.1。
 
 ## Slide 4 - Three testable hypotheses
 
@@ -58,9 +58,9 @@ Slide script for grapevine open direction 31 (Apple Classic White, 13 slides). E
 
 **Speaker Notes:** 围绕这套数据，我们锁定三个可检验的假设。主假设 H1 问的是：无性克隆积累的体细胞 STR 突变，和野生有性群体里的 STR 多态性，在步长分布、扩增还是收缩偏向以及基序偏好上有没有系统差异。H2 检验校准后的 STR 基因型能不能还原 SNP 群体结构，同时把 SNP 分不开的近缘克隆分开。H3 是辅助目标，检验杂合个体里两条染色体的 STR 长度差，能不能独立解释旁边基因的等位特异表达。
 
-## Slide 5 - Overlap audit: an open gap in grapevine
+## Slide 5 - STR studies in grapevine
 
-**Subtitle:** Published grapevine repeat studies stop at identity markers
+**Subtitle:** Figure: Cipriani 2008, Fig. 2B (CC BY 2.0)
 
 **Key Bullets:**
 
@@ -72,9 +72,9 @@ Slide script for grapevine open direction 31 (Apple Classic White, 13 slides). E
 
 **Speaker Notes:** 我们刚在 2026 年 12 月 28 日做过一轮撞车检索。葡萄里已发表的文献，像 Cipriani 2008 和 VIVC 数据库，都只把九个经典 SSR 当品种身份证用，全基因组 STR 长度变异和 eSTR 在葡萄里目前是零撞车。邻近能借力的新工作是 Peng 2026 的葡萄三维基因组，后面检查 eSTR 调控区时可以拿来对照。当然，正式开跑前我们还会再查一遍最新文献。 Figure credit: Cipriani et al. 2008, BMC Plant Biology 8:127, Fig. 2B (cropped), CC BY 2.0. References: Cipriani 2008, doi:10.1186/1471-2229-8-127; Peng 2026, doi:10.1002/advs.202521838.
 
-## Slide 6 - Cross-species benchmarks in Arabidopsis, olive, and rice
+## Slide 6 - STR benchmarks in three plants
 
-**Subtitle:** Three plant studies define the analytical blueprint
+**Subtitle:** Figure: Zhang 2025, Fig. 2 (CC BY-NC-ND 4.0)
 
 **Key Bullets:**
 
