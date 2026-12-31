@@ -30,7 +30,7 @@ SHA-256 of the files in this folder:
 - `slide08.png`: `ff72b2323ca93a39922b87060efe43326a248a7634c17dad6a9e42d9680f467e`
 - `slide09.png`: `2501ee4750607b4c4e9d8a966be03fcf2f00cab3b332227c2e9921ede4f92677`
 - `slide10.png`: `51c629de425e384c86380563fce7469295847833dd7a32fb2d27a3ca96d01e37`
-- `slide11.png`: `24f79a8e3521a09e9fac3d354c8053151efe17320371d67c7b7e58df707ee781`
+- `slide11.png`: `2106902d85bbbc86837e839271e904929d8a969c58389e9349d9ea89fb25227f`
 - `slide12.png`: `a37bc3eaa1915a5a9ce47ce5301e51622ecb4172c4966841fd2dd40c6a7cef0a`
 - `slide13.png`: `e39899945674092f70beb535f0a0cb0fcc67c19f47f74692f6a7208b4eea7dd1`
 
@@ -191,3 +191,11 @@ Slide 9 was replaced with a Gemini candidate that passed visual QA. The prompt t
 | Slide | File | sha256 |
 |---|---|---|
 | 9 | `slide09.png` | `2501ee4750607b4c4e9d8a966be03fcf2f00cab3b332227c2e9921ede4f92677` |
+
+## Slide 11 corrected redraw (2027-01-01, CST)
+
+`slide11.png` was replaced with the corrected Gemini redraw. Chat: https://gemini.google.com/app/a228ee903b72bc0b
+
+| Slide | File | sha256 |
+|---|---|---|
+| 11 | `slide11.png` | `2106902d85bbbc86837e839271e904929d8a969c58389e9349d9ea89fb25227f` |

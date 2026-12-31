@@ -112,3 +112,11 @@ Re-checked the incoming candidates at full size before replacing the files.
 | 9 | `figures/slide09.png` | PASS. PanGenie standard and inverted paths, 72 paired genomes, PRJNA1021789, MAF ≥ 0.05, AA, AB, BB and undetermined, pass at concordance ≥ 90%, stop below 75%. The 75% to 90% action remains [待确认] in deck.md and is not filled in on the figure. |
 | 11 | `figures/slide11.png` | Unchanged. The incoming candidate failed because the inverted segment did not reverse one haplotype. A corrected redraw was not available. |
 | 3, 7 | paper figures | Unchanged. CC BY-NC-ND 4.0, waiting for Jason. |
+
+## Slide 11 corrected redraw (2027-01-01, CST)
+
+Checked `17-inversions-slide11-candidate_v2.png` at full size and in crops.
+
+| Slide | File | Decision |
+|---|---|---|
+| 11 | `figures/slide11.png` | PASS. Inside the inversion, the upper haplotype reads orange, teal, orange, blue, purple, with an arrow to the right. The lower haplotype reads purple, blue, orange, teal, orange, with an arrow to the left. The lower order is the reverse of the upper order. Crossing lineage ribbons are outside the inverted segment. The SINGER tree separates two haplotype groups. Right panel shows opposite arrows at the breakpoint repeats and a distance marker toward a chromatin loop. Note, not a blocker: the long-read confirmation panel still draws a mirrored sequence on one chromosome, and the reads below do not clearly span a breakpoint. This was already recorded as a suggestion on the earlier candidate. |
