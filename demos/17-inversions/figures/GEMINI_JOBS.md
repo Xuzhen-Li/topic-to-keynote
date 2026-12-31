@@ -1,6 +1,6 @@
 # Gemini figure jobs: demos/17-inversions
 
-Status: pending. No replacement image has been generated yet.
+Status: slide 9 replaced on 2027-01-01 after visual QA. Slide 11 is still pending a corrected redraw. Slides 3 and 7 remain conditional.
 
 Use web Gemini in image mode, one prompt per image. For the first image, attach an existing Gemini figure from this demo only as a style reference, and use the same chat for the rest of the deck.
 
@@ -11,7 +11,7 @@ Use web Gemini in image mode, one prompt per image. For the first image, attach 
 
 ## Slide 9: `slide09.png`
 
-Status: **pending**. 图中重复文字多，Consensus 检查门槛分散，页面小字难以在投影中阅读。
+Status: **replaced** on 2027-01-01. The accepted candidate keeps AA, AB, BB and undetermined, and the 90% and 75% rules. Previous reason: 图中重复文字多，Consensus 检查门槛分散，页面小字难以在投影中阅读。
 
 ````text
 请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。

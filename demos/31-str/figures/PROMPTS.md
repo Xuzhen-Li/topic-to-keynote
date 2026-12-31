@@ -30,9 +30,9 @@ SHA-256 of the files in this folder:
 - `slide04.png`: `28560ca62ad9631db50b06340d6159165b5452bc6158ed7ff8e38653688e3057`
 - `slide07.png`: `e75dd65319b3384de5682028f5407ca4551beb39bf0e0a83610e79d4cb871cdf`
 - `slide08.png`: `cd3780c9b788b89a5f5a8d5904d5cfcadb199c249d2248d5534cdf16f305b830`
-- `slide09.png`: `bdfc365bca7ee47dd391838a1735de3e928e2931695c4af9745aab96e81ffbdf`
-- `slide10.png`: `4fb984f2b7bf09f448fb9c8fb325c117f0ea7e5d395ea75ac9c50cfac8da339d`
-- `slide11.png`: `1500a29dfa5788003180fa2491115ef119da614fa319054ce234c3526a950788`
+- `slide09.png`: `7384ad2ca7a42c02122bd538e3deb126fa8c52c2c75317ed3dfa2ae05e075f04`
+- `slide10.png`: `e9defedfbee1b50b54f3f9e826b8a75278fcd55e682169364796481be8ba1dd5`
+- `slide11.png`: `c7bffd04edf4118e5b967e03363579dcc674357bf2a466a7f821768a19a4382d`
 - `slide12.png`: `0fc017fa127fa43527233d1c941e3c6a91fe21c73a870d3139a72540d5457140`
 - `slide13.png`: `23cef91416afeaf20bd382695d6d83cb90e4936ab4f7e8f668dddf02c56f45b4`
 
@@ -206,3 +206,13 @@ SHA-256 of the files in this folder:
 【下段】Calibrated loci hand off to projects 05 (gene presence), 06 (resistance genes), and 17 (inversions), each with a small genomic icon.
 【底部】Scope ends at catalogue, calibrated genotypes, and H1 to H3; somatic SNPs belong to project 13.
 ````
+
+## Replacement figures (2027-01-01, CST)
+
+Slides 9, 10 and 11 were replaced with Gemini candidates that passed visual QA. The prompt text for those candidates is the job text in `GEMINI_JOBS.md`. Slide 6 was not replaced.
+
+| Slide | File | sha256 |
+|---|---|---|
+| 9 | `slide09.png` | `7384ad2ca7a42c02122bd538e3deb126fa8c52c2c75317ed3dfa2ae05e075f04` |
+| 10 | `slide10.png` | `e9defedfbee1b50b54f3f9e826b8a75278fcd55e682169364796481be8ba1dd5` |
+| 11 | `slide11.png` | `c7bffd04edf4118e5b967e03363579dcc674357bf2a466a7f821768a19a4382d` |

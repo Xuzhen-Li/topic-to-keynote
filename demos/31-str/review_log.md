@@ -46,3 +46,10 @@ The preceding follow-up record preserves the findings as first observed. No ① 
 | 9, 10, 11 | Existing figures remain in use. Redraws are still pending in [GEMINI_JOBS.md](figures/GEMINI_JOBS.md). |
 
 Remaining ① blockers: 0.
+
+## Figure replacement (2027-01-01, CST)
+
+| Slide | Note |
+|---|---|
+| 9, 10, 11 | Replaced with Gemini candidates that passed visual QA. Slide text was not changed. |
+| 6 | Paper figure unchanged, waiting for Jason. |

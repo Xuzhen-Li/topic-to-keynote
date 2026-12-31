@@ -102,3 +102,13 @@ Both demo decks were subsequently rebuilt on the Mac on 2026-12-31, and the expo
 Reviewed the current figures in the exported PDF. Existing images were retained. Pending redraw prompts and conditional replacements for CC BY-NC-ND paper figures are listed in `figures/GEMINI_JOBS.md`. See `review_log.md` for the slide-by-slide findings.
 
 All figure files were retained unchanged when the visible credits were added on 2027-01-01. CC BY-NC-ND figures awaiting a decision are listed in [FIGURE_LICENSE_DECISIONS.md](../../docs/FIGURE_LICENSE_DECISIONS.md).
+
+## Replacement review (2027-01-01, CST)
+
+Re-checked the incoming candidates at full size before replacing the files.
+
+| Slide | File | Decision |
+|---|---|---|
+| 9 | `figures/slide09.png` | PASS. PanGenie standard and inverted paths, 72 paired genomes, PRJNA1021789, MAF ≥ 0.05, AA, AB, BB and undetermined, pass at concordance ≥ 90%, stop below 75%. The 75% to 90% action remains [待确认] in deck.md and is not filled in on the figure. |
+| 11 | `figures/slide11.png` | Unchanged. The incoming candidate failed because the inverted segment did not reverse one haplotype. A corrected redraw was not available. |
+| 3, 7 | paper figures | Unchanged. CC BY-NC-ND 4.0, waiting for Jason. |

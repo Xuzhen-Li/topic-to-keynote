@@ -115,3 +115,32 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
   }
 }
 ```
+
+## Replacement render review (2027-01-01, CST)
+
+The PDF was updated on Linux by replacing the embedded figure on the changed slides of the previous Keynote export. It is an interim PDF. A fresh Keynote build on macOS is still needed.
+
+Changed slides: 9, 10 and 11. The new figures sit in the same box as before, `(323.0, 268.0, 1595.9, 984.0)`. Title and subtitle stay above the figure and do not overlap it. Other pages are pixel-identical to the previous PDF, including the paper-figure slides.
+
+```json delivery-manifest
+{
+  "version": 1,
+  "files": {
+    "deck.md": "8e48edcfb8f672957895771776cc47665826bb89fb297bf1d6b7fdb6cb19cd1b",
+    "figures/slide01.png": "867c1e207c0c9ac1a3be484baaf0ac109e706c9c9a2dc2e306487b73f63acd90",
+    "figures/slide02.png": "65b050e6ac819b897bf9cbfcc93105973bbfa55383f7c114d182195d58e5dc3e",
+    "figures/slide03.png": "05f43af282343a74880a67ae2eae6b5930076c2d3610d9f5cd99d4327e067d68",
+    "figures/slide04.png": "28560ca62ad9631db50b06340d6159165b5452bc6158ed7ff8e38653688e3057",
+    "figures/slide05.png": "ccfa5cdf400447a8866c69b25fa3f7b5e7176cd2bf403dac547c2c8503fe10e6",
+    "figures/slide06.png": "1751fb1ae9a3852ce7c44a53fbc1012478ff861a9ec45c07191cbc5defc5fe01",
+    "figures/slide07.png": "e75dd65319b3384de5682028f5407ca4551beb39bf0e0a83610e79d4cb871cdf",
+    "figures/slide08.png": "cd3780c9b788b89a5f5a8d5904d5cfcadb199c249d2248d5534cdf16f305b830",
+    "figures/slide09.png": "7384ad2ca7a42c02122bd538e3deb126fa8c52c2c75317ed3dfa2ae05e075f04",
+    "figures/slide10.png": "e9defedfbee1b50b54f3f9e826b8a75278fcd55e682169364796481be8ba1dd5",
+    "figures/slide11.png": "c7bffd04edf4118e5b967e03363579dcc674357bf2a466a7f821768a19a4382d",
+    "figures/slide12.png": "0fc017fa127fa43527233d1c941e3c6a91fe21c73a870d3139a72540d5457140",
+    "figures/slide13.png": "23cef91416afeaf20bd382695d6d83cb90e4936ab4f7e8f668dddf02c56f45b4",
+    "deck.pdf": "783e4a40e1b1d015ae17e70285bf595af2af041ba78de73e0cabff754c5dc7fb"
+  }
+}
+```
