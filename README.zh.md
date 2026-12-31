@@ -6,7 +6,9 @@
 
 ## 预览
 
-用这套方法做的两个示例，题目来自葡萄开放课题。都是在 Keynote 里用 Classic White 主题生成，再导出 PDF。
+> **待决定：** 示例中有三张 CC BY-NC-ND 4.0 图片，目前均保留原样。见 [图片清单和替换方案](docs/FIGURE_LICENSE_DECISIONS.md)。
+
+用这套方法做的两个示例，题目来自葡萄开放课题。最初都在 Keynote 里用 Classic White 主题生成，再导出 PDF。当前 PDF 包含在 Linux 上做的过渡性文字修改，记录见各示例的 render_qa.md；最终字体和演讲者备注仍需在 Keynote 中重新生成。
 
 | 31 · STR variation ([PDF](demos/31-str/deck.pdf)) | 17 · Large inversions ([PDF](demos/17-inversions/deck.pdf)) |
 |---|---|
@@ -75,4 +77,4 @@ topic-to-keynote/
 
 ## 许可协议
 
-代码和原创内容采用 MIT 许可，详见 [LICENSE](LICENSE)。第三方论文图保留各示例 `materials.md` 中记录的许可；现有示例中有部分图片为 CC BY-NC-ND 4.0。
+代码和原创内容采用 MIT 许可，详见 [LICENSE](LICENSE)。第三方论文图保留各示例 `materials.md` 中记录的许可；现有示例中有三张图片为 CC BY-NC-ND 4.0，见 [待决定的图片许可事项](docs/FIGURE_LICENSE_DECISIONS.md)。

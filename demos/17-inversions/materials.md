@@ -77,3 +77,5 @@ Slides now cite papers as author and year. The full DOIs and the accessions remo
 | 6 | none | `PRJNA393611` (population WGS (476)); `PRJNA994294` (population WGS (324)); `PRJEB95058` (population WGS (205)); `PRJNA388292` (population WGS) |
 | 7 | Shi 2023 (PN_T2T), `doi:10.1093/hr/uhad061`; Liu 2024 (grapevine pangenome), `doi:10.1038/s41588-024-01967-5`; Romain 2026, `doi:10.1093/nargab/lqag125` | `GCF_030704535.1` (PN_T2T reference) |
 | 11 | Ignatieva 2025, `doi:10.1093/molbev/msaf190`; Peng 2026, `doi:10.1002/advs.202521838` | none |
+
+Licence decision pending: [FIGURE_LICENSE_DECISIONS.md](../../docs/FIGURE_LICENSE_DECISIONS.md) lists all three CC BY-NC-ND 4.0 figures across the two demos and the replacement options. The current figures have not been replaced.

@@ -84,3 +84,34 @@ Build in Apple Keynote (Classic White), export PDF, render every page to PNG, an
   }
 }
 ```
+
+## 第 6 轮（2027-01-01，box 上更新过渡版 PDF）
+
+- 在上一版 Mac Keynote 导出的 PDF 上，用 PyMuPDF 更新第 5、6 页。标题现均为单行，副标题显示论文图出处和许可。已检查修改后的页面，没有重叠或裁切。
+- 原 PDF 嵌入的是字体子集。缺少的字形使用 Liberation Serif Bold 或 Liberation Sans Bold，因此部分文字字体与其他页不同。这不是新的 Keynote 导出。
+- 前后对比：其余页面的渲染结果不变，全部 13 页嵌入的图片数据不变。
+- Mac 上原有的 deck.key 仍是之前的版本。最终交付前需在 macOS 上从当前 deck.md 重新构建 .key 并导出 PDF，然后检查全部页面并追加新的校验清单。
+- 结论：过渡版 PDF 与当前文稿的可见文字一致；Keynote 最终导出待完成。
+
+```json delivery-manifest
+{
+  "version": 1,
+  "files": {
+    "deck.md": "8e48edcfb8f672957895771776cc47665826bb89fb297bf1d6b7fdb6cb19cd1b",
+    "figures/slide01.png": "867c1e207c0c9ac1a3be484baaf0ac109e706c9c9a2dc2e306487b73f63acd90",
+    "figures/slide02.png": "65b050e6ac819b897bf9cbfcc93105973bbfa55383f7c114d182195d58e5dc3e",
+    "figures/slide03.png": "05f43af282343a74880a67ae2eae6b5930076c2d3610d9f5cd99d4327e067d68",
+    "figures/slide04.png": "28560ca62ad9631db50b06340d6159165b5452bc6158ed7ff8e38653688e3057",
+    "figures/slide05.png": "ccfa5cdf400447a8866c69b25fa3f7b5e7176cd2bf403dac547c2c8503fe10e6",
+    "figures/slide06.png": "1751fb1ae9a3852ce7c44a53fbc1012478ff861a9ec45c07191cbc5defc5fe01",
+    "figures/slide07.png": "e75dd65319b3384de5682028f5407ca4551beb39bf0e0a83610e79d4cb871cdf",
+    "figures/slide08.png": "cd3780c9b788b89a5f5a8d5904d5cfcadb199c249d2248d5534cdf16f305b830",
+    "figures/slide09.png": "bdfc365bca7ee47dd391838a1735de3e928e2931695c4af9745aab96e81ffbdf",
+    "figures/slide10.png": "4fb984f2b7bf09f448fb9c8fb325c117f0ea7e5d395ea75ac9c50cfac8da339d",
+    "figures/slide11.png": "1500a29dfa5788003180fa2491115ef119da614fa319054ce234c3526a950788",
+    "figures/slide12.png": "0fc017fa127fa43527233d1c941e3c6a91fe21c73a870d3139a72540d5457140",
+    "figures/slide13.png": "23cef91416afeaf20bd382695d6d83cb90e4936ab4f7e8f668dddf02c56f45b4",
+    "deck.pdf": "15db1e6ae619ace231dcbe6902954f1f64ce506c433f2403af2de766c3d9c729"
+  }
+}
+```

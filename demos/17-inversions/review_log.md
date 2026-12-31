@@ -33,3 +33,18 @@ Reviewer: Grok Bot executor. Round 1 of this follow-up read all 13 slides and th
 | 12, 13 | The dossier marks chr2/chr11 coordinates and the CLR citation as `[待确认]`. The deck describes them as unverified in words. | Keep these items explicitly unverified in the next revision and restore the `[待确认]` marker in the speaker notes. |
 | 3, 7 | The Zhou 2019 and Liu 2024 figures are recorded as CC BY-NC-ND 4.0. The Zhou image was cropped from a preprint page. | Left unchanged pending an owner decision. Conditional replacement prompts are in `figures/GEMINI_JOBS.md`. |
 | 9, 11 | The figures repeat labels and contain small text at projected size. | Queued redraw prompts in `figures/GEMINI_JOBS.md`. Existing images remain in use until replacements pass QA. |
+
+## Applied revisions (2027-01-01, CST)
+
+The preceding follow-up record preserves the findings as first observed. No ① blockers remained from the original three review rounds.
+
+| Slide | Change |
+|---|---|
+| 3, 4, 7 | Visible subtitles now show the paper, figure number, and licence of each displayed figure. Slide 3 identifies Zhou 2019 as a background figure. |
+| 4, 7 | Shortened titles now fit on one line. |
+| 9 | Neither the project 17 specification nor the Project 17 README defines an action for concordance of at least 75% and below 90%. Added an explicit [待确认] bullet and speaker note. As with the other bullets on this 16:9 slide, the builder moves this text into presenter notes. |
+| 12, 13 | Restored explicit [待确认] markers for the unverified coordinates and CLR citation in the speaker notes. |
+| 3, 7 | Zhou 2019 and Liu 2024 remain unchanged pending a decision; see [figure licence decisions](../../docs/FIGURE_LICENSE_DECISIONS.md). |
+| 9, 11 | Existing figures remain in use. Redraws are still pending in [GEMINI_JOBS.md](figures/GEMINI_JOBS.md). |
+
+Remaining ① blockers: 0. The marked scientific unknowns still require confirmation.
