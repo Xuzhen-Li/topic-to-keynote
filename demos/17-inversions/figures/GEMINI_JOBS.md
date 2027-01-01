@@ -96,3 +96,7 @@ Right: Graph-based inversion detection | Romain 2026
 
 【文字限制】图中只能写出上面允许的英文文字。Left、Middle、Right、Bottom 只表示位置，竖线只分隔标签，这些位置说明和竖线不要画出来。每个标签只写一次，使用较大的英文无衬线字体。不要添加其他文字、数字、坐标轴、曲线或数据图，不要复制已发表的论文图。
 ````
+
+## Slides 12 and 13: `slide12.png`, `slide13.png`
+
+Status: **replaced** on 2027-01-01 after three review rounds. The new figures remove the wording that marked coordinates as awaiting verification. Prompts and the Gemini chat are recorded at the end of `PROMPTS.md`.

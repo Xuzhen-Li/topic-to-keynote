@@ -31,8 +31,8 @@ SHA-256 of the files in this folder:
 - `slide09.png`: `2501ee4750607b4c4e9d8a966be03fcf2f00cab3b332227c2e9921ede4f92677`
 - `slide10.png`: `51c629de425e384c86380563fce7469295847833dd7a32fb2d27a3ca96d01e37`
 - `slide11.png`: `131f57d0bd5d813f5a3eb66378128c0894a8b6009d971af8b2e4ba9e79fe6238`
-- `slide12.png`: `a37bc3eaa1915a5a9ce47ce5301e51622ecb4172c4966841fd2dd40c6a7cef0a`
-- `slide13.png`: `e39899945674092f70beb535f0a0cb0fcc67c19f47f74692f6a7208b4eea7dd1`
+- `slide12.png`: `4e72ba49309707f30eeefb615bf8d94729472c288d302ddede08449bf3f7ec53`
+- `slide13.png`: `0a78c04c2aa07496910b86d18f85bafed70a99924a6ceba46d80f59141e32e0d`
 
 ## Prompts
 
@@ -207,3 +207,53 @@ Slide 9 was replaced with a Gemini candidate that passed visual QA. The prompt t
 | Slide | File | sha256 |
 |---|---|---|
 | 11 | `slide11.png` | `131f57d0bd5d813f5a3eb66378128c0894a8b6009d971af8b2e4ba9e79fe6238` |
+
+## Slides 12 and 13 redraw (2027-01-01, CST)
+
+Both figures were redrawn with web Gemini to match the current slide text. Chat: https://gemini.google.com/app/e32332cbf490cac6
+
+| Slide | File | sha256 |
+|---|---|---|
+| 12 | `slide12.png` | `4e72ba49309707f30eeefb615bf8d94729472c288d302ddede08449bf3f7ec53` |
+| 13 | `slide13.png` | `0a78c04c2aa07496910b86d18f85bafed70a99924a6ceba46d80f59141e32e0d` |
+
+### Redraw prompt for slide 12
+
+````text
+请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
+
+【页面主题】Single-Case Discipline: chr2 and chr11
+【绘制要求】沿用此前脾脏报告的白底信息图风格，并参考所附的风格图。白色背景，扁平，细线，低饱和色，不要发光、暗底、渐变或 3D。图顶放英文标题，分面板，用葡萄叶片、葡萄串、染色体和测序 reads 等生物学插画直接表现科学内容。画布 2688×1512 像素。
+
+【画法说明，不要写进图里】
+左右两栏。左栏直接画 PN_T2T 和栽培品种的两条染色体，两条之间有一个差异区段，下方画三个并列的染色体示意：一个是该区段缺失，一个是拷贝数不变但杂合位点变成相同颜色，一个是两个片段被错误拼接。三个示意地位相同，各自标一个问号，不选中任何一个。旁边放葡萄叶片。右栏画 chr11 染色体，旁边是跨越断点的长读长和一个没有填入内容的空白表格。右栏不要让任何一个解释看起来已经成立。两栏共享底部的一条浅色细线区域，画一条长读长跨越两个断点。chr2 差异区段和 chr11 候选区段都不要标注坐标。
+
+【允许出现在图内的英文文字】
+Single-Case Discipline: chr2 and chr11
+Left: chr2: PN_T2T versus a cultivar | Deletion ? | cnLOH ? | Assembly error ?
+Right: chr11 candidate | Spanning long reads | Preregistered table of read identities
+Bottom: Coordinates reported after spanning-read validation fixes the loci | No single explanation before read and depth validation
+
+【文字限制】图中只能写出上面允许的英文文字。Left、Middle、Right、Bottom 只表示位置，竖线只分隔标签，这些位置说明和竖线不要画出来。每个标签只写一次，使用较大、清晰的英文无衬线字体。不要添加其他文字、数字、坐标、坐标轴、曲线或数据图，不要复制已发表的论文图。整张图不能出现 unverified、pending、[待确认] 或其他表示“未核实”“待确认”的字样（不分大小写），也不要画警告标志。
+````
+
+### Redraw prompt for slide 13
+
+````text
+请直接生成一张 16:9 高清科研示意图（直接出图，不要做 PPT 演示文稿，不要输出大段文字稿，不要画假数据图，不要用破折号）。
+
+【页面主题】Stop Rules, Limitations, and Scope Boundary
+【绘制要求】沿用此前脾脏报告的白底信息图风格，并参考所附的风格图。白色背景，扁平，细线，低饱和色，不要发光、暗底、渐变或 3D。图顶放英文标题，分面板，用葡萄叶片、葡萄串、染色体和测序 reads 等生物学插画直接表现科学内容。画布 2688×1512 像素。
+
+【画法说明，不要写进图里】
+三栏，再加一条底部区域。左栏画同一基因型的两条葡萄染色体，其中一条的一个区段发生可疑翻转，并从这里用箭头指向组装伪影审查；区分这只是满足停止条件时的转向。中间栏画一串欧洲野生葡萄，旁边是几段不连续的基因组片段和一段倒位染色体上较短的 reads。右栏画 chr11，长读长横跨两个断点，另有两条 CLR 读长与它们并排，作为辅助证据。底部横向画出一致性决策：一致性达到 90% 的候选进入群体分型，低于 90% 的候选在入口前停止，用停止符号挡住。不要画具体坐标。
+
+【允许出现在图内的英文文字】
+Stop Rules, Limitations, and Scope Boundary
+Left: Stop rule | ≥ 80% of candidates fail same-genotype validation | Audit assembly artifacts
+Middle: European wild sylvestris | No T2T assembly yet | Inversion frequencies from short reads
+Right: chr11 and CLR reads | Coordinates reported after spanning-read validation fixes the locus | CLR reads: supporting evidence only
+Bottom: Concordance ≥ 90%: population short-read genotyping | Concordance < 90%: excluded from population short-read genotyping | Population-wide concordance < 75%: stop population short-read genotyping
+
+【文字限制】图中只能写出上面允许的英文文字。Left、Middle、Right、Bottom 只表示位置，竖线只分隔标签，这些位置说明和竖线不要画出来。每个标签只写一次，使用较大、清晰的英文无衬线字体。不要添加其他文字、数字、坐标、坐标轴、曲线或数据图，不要复制已发表的论文图。整张图不能出现 unverified、pending、[待确认] 或其他表示“未核实”“待确认”的字样（不分大小写），也不要画警告标志。
+````

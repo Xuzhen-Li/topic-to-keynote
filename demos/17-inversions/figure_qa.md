@@ -128,3 +128,16 @@ Checked `17-inversions-slide11-candidate_v3.png` at full size and in crops.
 | Slide | File | Decision |
 |---|---|---|
 | 11 | `figures/slide11.png` | PASS. Left panel still shows the inversion: upper segment orange, teal, orange, blue, purple with a right arrow; lower segment purple, blue, orange, teal, orange with a left arrow. Crossing ribbons stay outside the inverted segment. Long-read panel: one forward reference, middle orange, teal, orange, blue, purple, dashed lines at both breakpoints. Four long reads extend past both dashed lines. Between those lines each read reads purple, blue, orange, teal, orange, the reverse of the reference middle, and a left arrow marks that reversal. The flanks of the reads match the reference flanks. The SINGER tree and the right panel match the previous accepted drawing. |
+
+## Slides 12 and 13 redraw review (2027-01-01, CST)
+
+Candidates: slide 12 sha256 `4e72ba49309707f30eeefb615bf8d94729472c288d302ddede08449bf3f7ec53`; slide 13 sha256 `0a78c04c2aa07496910b86d18f85bafed70a99924a6ceba46d80f59141e32e0d`. Both are 2688 x 1512.
+
+| Round | Slide | Check | Decision |
+|---|---|---|---|
+| 1 | 12 | Scientific content at full size and in crops. chr2 keeps deletion, cnLOH and assembly error side by side, each with a question mark. cnLOH shows two identical chromosome copies. chr11 spanning reads cover both breakpoints, and their middle segments are reversed relative to the reference. | PASS |
+| 1 | 13 | Scientific content at full size and in crops. The same-genotype stop rule remains ≥ 80%. European wild sylvestris frequencies rely on short reads. Concordance ≥ 90% enters population short-read genotyping; concordance < 90% is excluded; population-wide concordance < 75% stops population short-read genotyping. CLR reads are supporting evidence only. | PASS |
+| 2 | 12, 13 | Consistency with deck.md and the redraw request. Coordinates are reported after spanning-read validation. No coordinates or data charts were added. None of unverified, pending or [待确认] appears. The empty chr11 table is the decision-table icon, as in the previous figure, and its caption names it; it contains no invented read calls. The blank octagons on slide 13 are stop symbols, and each has a caption stating the rule. | PASS |
+| 3 | 12, 13 | Projected size, about 1273 x 716. Both figures have white backgrounds, flat drawings, thin lines and muted colours. Labels are spelled correctly, readable and not repeated within either figure. Polish note, not a blocker: the deletion icon on slide 12 retains a connecting line across the missing segment, and the CLR reads on slide 13 do not show the reversed internal segments drawn above them. | PASS |
+
+Remaining blockers: 0.
