@@ -123,11 +123,11 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 - We calibrate PanGenie graph genotypes on 72 genomes sequenced with both long and short reads (PRJNA1021789).
 - For common inversions (MAF ≥ 0.05), we expect short and long reads to agree in ≥ 90% of cases.
 - Each sample is called AA, AB, BB, or undetermined, and we stop if concordance falls below 75%.
-- Action when concordance is at least 75% but below 90%: [待确认]
+- If concordance is at least 75% but below 90%, those loci do not enter population short-read genotyping.
 
 **Footer / Boundary:** Clones removed before population genotyping; stop rule locked prior to pilot.
 
-**Speaker Notes:** 第二步在把分型推向千人短读长群体之前，先过 72 对配对长短读长的校准关。我们在 PRJNA1021789 上考核 PanGenie 的断点图分型准确率：多态大倒位（MAF ≥ 0.05）的长短读长一致性必须达到 90% 以上才放行，并把去重个体分到 AA、AB、BB 或无法判定四类。如果短读长断点分型一致性普遍掉到 75% 以下，就立刻止损，不硬做群体频率叙事。 如果一致性达到 75% 但不到 90%，现有方案资料没有规定具体怎么做，这一点还要确认 [待确认]。
+**Speaker Notes:** 第二步在把分型推向千人短读长群体之前，先过 72 对配对长短读长的校准关。我们在 PRJNA1021789 上考核 PanGenie 的断点图分型准确率：多态大倒位（MAF ≥ 0.05）的长短读长一致性必须达到 90% 以上才放行，并把去重个体分到 AA、AB、BB 或无法判定四类。如果短读长断点分型一致性普遍掉到 75% 以下，就立刻止损，不硬做群体频率叙事。 如果一致性达到 75% 但不到 90%，这些位点不进入群体短读长分型，因为方案只允许一致性达到 90% 以上的多态倒位进入后续群体分型；低于 75% 才触发停止短读长群体分型。
 
 ## Slide 10 - Step 3: frequency, local PCA, and matched controls
 
@@ -165,11 +165,11 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 - The chr2 difference between PN_T2T and a cultivar could still be a deletion, cnLOH, or an assembly error.
 - For the chr11 candidate, we will decide among explanations using our preregistered table of read identities.
-- Until both cases are locked, their exact coordinates stay marked as unverified.
+- Exact coordinates are not stated; each case is reported only after spanning-read validation.
 
 **Footer / Boundary:** No single explanation assumed before spanning-read and depth validation.
 
-**Speaker Notes:** 这一页专门展示两个具体单案例的审慎原则：在读长验证拍板之前，绝不先入为主选单一解释。2 号染色体上 PN_T2T 和某个栽培品种之间的差异区段，我们同时保留缺失、拷贝数中性的杂合性丢失和组装错误三种可能，用深度、杂合度和跨越读长逐项排除。11 号染色体的候选区段则等待预注册里的读长身份判定表裁决，两处精确坐标目前都老实标为「待确认」。 2 号和 11 号染色体候选区段的精确坐标：[待确认]。
+**Speaker Notes:** 这一页专门展示两个具体单案例的审慎原则：在读长验证拍板之前，绝不先入为主选单一解释。2 号染色体上 PN_T2T 和某个栽培品种之间的差异区段，我们同时保留缺失、拷贝数中性的杂合性丢失和组装错误三种可能，用深度、杂合度和跨越读长逐项排除。11 号染色体的候选区段则等待预注册里的读长身份判定表裁决，两处精确坐标在跨越读长验证锁定之前不写入讲稿，也不给出具体数字。
 
 ## Slide 13 - Stop rules, limitations, and scope boundary
 
@@ -179,8 +179,8 @@ Slide script for grapevine open direction 17 (Apple Classic White, 13 slides). E
 
 - If ≥ 80% of candidates fail validation within the same genotype, we switch to an audit of assembly artifacts.
 - European wild sylvestris has no T2T assembly yet, so its inversion frequencies rely on short reads.
-- The chr11 coordinates and the citation for the CLR threshold remain unverified until we check them.
+- The chr11 coordinates are not stated, and CLR reads are used only as supporting evidence.
 
 **Footer / Boundary:** Scope ends at validated inversions, population frequency/LD, ARG suppression, and TAD breakpoint audit.
 
-**Speaker Notes:** 最后把止损方案和透明局限交代清楚。如果 80% 以上的候选大倒位在同基因型审计里被证伪为组装假翻转，我们立刻收手，直接并入课题 29 做一份扎实的组装倒位伪影审计；如果真倒位全是低频私有变异，就收束为断点机制与三维染色质约束研究。局限也要明说：欧洲野生葡萄目前缺染色体级组装，它的倒位频率只能靠短读长断点分型来估计；11 号染色体坐标和 CLR 阈值文献在核验前一律保持「待确认」。 11 号染色体候选区段坐标和 CLR 阈值文献：[待确认]。
+**Speaker Notes:** 最后把止损方案和透明局限交代清楚。如果 80% 以上的候选大倒位在同基因型审计里被证伪为组装假翻转，我们立刻收手，直接并入课题 29 做一份扎实的组装倒位伪影审计；如果真倒位全是低频私有变异，就收束为断点机制与三维染色质约束研究。局限也要明说：欧洲野生葡萄目前缺染色体级组装，它的倒位频率只能靠短读长断点分型来估计；11 号染色体候选区段的精确坐标不在这里给出。CLR 读长只作为旁证，不引用未经核实的 CLR 阈值文献。

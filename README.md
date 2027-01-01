@@ -6,7 +6,7 @@ A repeatable way to go from a talk topic to a clean Apple Keynote deck, enforced
 
 ## Preview
 
-> **Decision needed:** three demo figures are CC BY-NC-ND 4.0 and remain in place. See [the figures and replacement options](docs/FIGURE_LICENSE_DECISIONS.md).
+> **Decision:** Jason decided on 2027-01-01 to keep the three CC BY-NC-ND 4.0 demo figures, used as they are, with their credits. See [the figure licence decision](docs/FIGURE_LICENSE_DECISIONS.md).
 
 Two demo decks built with this skill from grape open research topics. Each was built in Keynote with the Classic White theme, then exported to PDF. The current PDFs include interim text edits made on Linux, recorded in the render_qa.md file of each demo. A new Keynote export is still needed to restore consistent fonts and update presenter notes.
 
@@ -77,4 +77,4 @@ topic-to-keynote/
 
 ## License
 
-Code and original material are released under MIT. See [LICENSE](LICENSE). Third-party paper figures retain the licences recorded in each demo's `materials.md`. Three existing demo figures are CC BY-NC-ND 4.0. See [the pending figure licence decision](docs/FIGURE_LICENSE_DECISIONS.md).
+Code and original material are released under MIT. See [LICENSE](LICENSE). Third-party paper figures retain the licences recorded in each demo's `materials.md`. Three existing demo figures are CC BY-NC-ND 4.0. See [the figure licence decision](docs/FIGURE_LICENSE_DECISIONS.md).

@@ -68,3 +68,11 @@ Remaining ① blockers: 0. The marked scientific unknowns still require confirma
 | Slide | Note |
 |---|---|
 | 11 | Replaced with the v3 redraw. The long-read panel now shows reads spanning both breakpoints, with the inverted middle reversed. Slide text was not changed. |
+
+## Scientific details settled (2027-01-01, CST)
+
+| Slide | Decision | Basis |
+|---|---|---|
+| 9 | Concordance of at least 75% but below 90%: those loci do not enter population short-read genotyping. | Project 17 specification `06_project_17.md`: polymorphic inversions enter population genotyping only when concordance is at least 90%; short-read population genotyping stops when concordance is generally below 75%. The middle band is therefore not a pass. No new number was added. |
+| 12 | Exact chr2 and chr11 coordinates are not stated. | Project 17 `STATUS.md` leaves the chromosome 11 coordinates unconfirmed, and no coordinate was found in the project record. |
+| 13 | chr11 coordinates are not stated. CLR reads are described only as supporting evidence, with no threshold citation. | `STATUS.md` records the CLR threshold citation as unconfirmed, and records one PN40024 CLR run as side evidence only. |
